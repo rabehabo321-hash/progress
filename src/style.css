@@ -1526,4 +1526,77 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     display: block;
     height: 258px;
     width: 300px;
-                           }
+}
+
+/* ---- entry screen: the robot alone, the greeting, one way in ---- */
+.rm-entry {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: radial-gradient(58% 46% at 50% 62%, #243034 0%, #1A2226 46%, #0E1315 100%);
+    overflow: hidden;
+}
+.rm-entry .rm-hero {
+    width: 100%;
+    max-width: 720px;
+    background: none;
+    box-shadow: none;
+    animation: rm-hero-drop 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    padding: 0;
+}
+.rm-entry .rm-hero::after { display: none; }
+.rm-entry .rm-hero-hi {
+    font-size: clamp(24px, 7vw, 40px);
+    color: #F2F8F6;
+    margin-bottom: 4px;
+}
+/* The scene frames by width, so the entry screen gives it a landscape band
+   the way the reference does: the whole robot fits, nothing is cut. */
+.rm-hero-full .rm-hero-stage {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: 0;
+}
+.rm-hero-full .rm-hero-canvas {
+    height: 100%;
+    width: 100%;
+    max-width: none;
+}
+.rm-hero-full .rm-hero-bot { height: 100%; width: 100%; }
+.rm-entry-go {
+    margin-top: 4px;
+    padding: 14px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rm-mint);
+    color: #06231A;
+    font-family: var(--rm-font);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(53, 185, 139, 0.28);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.rm-entry-go:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(53, 185, 139, 0.34); }
+.rm-entry-go:active { transform: translateY(0); }
+@media (min-width: 1024px) {
+
+    
+    .rm-hero-full .rm-hero-bot { height: min(64vh, 560px); }
+}
+
+@media (min-width: 1024px) {
+    .rm-entry .rm-hero {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+        max-width: none;
+    }
+    .rm-entry .rm-hero-hi { font-size: 44px; margin: 0 0 6px; }
+    .rm-entry .rm-hero-stage { width: min(1265px, 92vw); aspect-ratio: 1265 / 720; }
+}
