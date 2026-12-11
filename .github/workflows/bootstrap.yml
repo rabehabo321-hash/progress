@@ -1,0 +1,27 @@
+name: Unpack the source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - bootstrap.tar.gz
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: tar xzf bootstrap.tar.gz
+      - name: Commit the source
+        run: |
+          rm -f bootstrap.tar.gz
+          git config user.name "rabehabo321-hash"
+          git config user.email "rabehabo321-hash@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the progress page source"
+          git push
