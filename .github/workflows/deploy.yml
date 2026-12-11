@@ -19,18 +19,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install --no-audit --no-fund
-      - run: npm run build
-      - name: Put the Spline runtime next to the scene
+      - name: Assemble the site
         run: |
-          mkdir -p dist/spline
+          set -e
+          mkdir -p dist/assets dist/data dist/spline
+          cp index.html dist/index.html
+          cat assets/app.js.v2part* > dist/assets/app.js
+          cp assets/app.css dist/assets/app.css
+          cp data/page-data.json dist/data/page-data.json
+          curl -sSL -o dist/spline/scene.splinecode https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund @splinetool/runtime@2.0.246
           B=node_modules/@splinetool/runtime/build
           for f in runtime.standalone.webgl.js process.js process.wasm physics.js physics.wasm navmesh.js navmesh.wasm boolean.js boolean.wasm bevel.js bevel.wasm opentype.js howler.js hana-ui.js hana-ui.wasm gaussian-splat-compression.js; do
             cp "$B/$f" dist/spline/
           done
+          ls -la dist dist/assets dist/spline | head -40
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
