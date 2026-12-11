@@ -3381,26 +3381,13 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
 }
 
 
-/* The entry screen: the robot alone on a dark ground, the greeting above it and
-   one way in. It owns the root URL; the dashboard lives under /app. */
-function EntryScreen() {
-    const go = () => {
-        window.location.hash = '/app';
-        window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-    return <main className="rm-entry" aria-label="Rabe3">
-        <HeroRobot full />
-        <button type="button" className="rm-entry-go" onClick={go}>ادخل الصفحة</button>
-    </main>;
-}
-
 function Dashboard() {
     useQuranText();
     const context = api.useFileContext ? api.useFileContext() : { ready: true, isOwnerUser: false };
     const owner = context.isOwnerUser === true;
     const here = useLocation();
     const path = (here && here.pathname ? here.pathname : '/') || '/';
-    const atHome = path === '/app';
+    const atHome = path === '/' || path === '/app';
 
     const excel = useExcel();
     const today = useItems('today');
@@ -3496,11 +3483,12 @@ function Dashboard() {
             </span>
         </div>
         <nav className="file-nav" aria-label="الصفحات">
-            <NavLink to="/app" end>النهاردة</NavLink>
+            <NavLink to="/" end>النهاردة</NavLink>
             <NavLink to="/tracks">مساراتي</NavLink>
             <NavLink to="/points">نقطي</NavLink>
         </nav>
         <Routes>
+            <Route path="/" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/app" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/religion" element={<Page key="religion"><ReligionPage owner={owner} prayerlog={prayerlog} familylog={familylog} wird={wird} wirdlog={wirdlog} kahflog={kahflog} adhkar={adhkar} /></Page>} />
             <Route path="/study" element={<Page key="study"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro="كورسات وشغل التسويق، خطوة خطوة." mark="megaphone" markColor="#C2586E" placeholder="ضيف كورس أو موضوع" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه." /></Page>} />
@@ -3518,12 +3506,9 @@ function Dashboard() {
 }
 
 
-/* Route switch lives above the dashboard so the dashboard's hooks stay in a
-   component that only ever mounts on /app. Rendering the entry screen from
-   inside App used to add hooks on navigation (React error 310). */
+/* The dashboard is the whole site: the root URL opens it, and /app stays as an
+   alias so older links keep working. The robot sits inside the page as the hero,
+   with the drawn robot standing in until the scene is ready. */
 export function App() {
-    const here = useLocation();
-    const path = (here && here.pathname ? here.pathname : '/') || '/';
-    if (path === '/') return <EntryScreen />;
     return <Dashboard />;
                }
