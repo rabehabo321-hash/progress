@@ -3104,7 +3104,7 @@ function GymPage({ owner, gym, plan }: {
 }
 
 const TRACK_PLACES = [
-    { id: 'place-excel', label: 'إكسل' },
+    { id: 'place-excel', label: 'Excel' },
     { id: 'place-pbi', label: 'Power BI' },
     { id: 'place-tableau', label: 'Tableau' },
     { id: 'place-sql', label: 'SQL' },
@@ -3182,7 +3182,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
             <div className="rm-tracks">
                 <Track
                     main
-                    name="إكسل"
+                    name="Excel"
                     value={`${excel.done} من ${excel.total}`}
                     share={excel.done / excel.total}
                     note={excel.nextTitle ? `الجاي: الحلقة ${excel.nextNumber} — ${excel.nextTitle}` : `الجاي: الحلقة ${excel.nextNumber}`}
@@ -3209,14 +3209,14 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
 
         <Group label="المسار كله · 5 أماكن" heading="داتا أناليسيس">
             <Paragraph>
-                المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: <bdi>إكسل</bdi> ثم <bdi>Power BI</bdi> ثم <bdi>Tableau</bdi> (اختياري) ثم <bdi>SQL</bdi> ثم <bdi>Python</bdi>.
+                المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: <bdi>Excel</bdi> ثم <bdi>Power BI</bdi> ثم <bdi>Tableau</bdi> (اختياري) ثم <bdi>SQL</bdi> ثم <bdi>Python</bdi>.
             </Paragraph>
-            <Caption>إكسل هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.</Caption>
+            <Caption>Excel هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.</Caption>
             <PlaceJumps />
         </Group>
 
         <div id="place-excel" className="rm-anchor" />
-        <Group label="1 · فيه كورس كامل" heading="إكسل">
+        <Group label="1 · فيه كورس كامل" heading="Excel">
             <Paragraph>
                 الحلقات والمدة من صفحة الكورس على <bdi>Tera Courses</bdi>، والترتيب زي بلاي ليست يوتيوب. <TextLink href="https://www.youtube.com/playlist?list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-">افتح البلاي ليست</TextLink>
             </Paragraph>
