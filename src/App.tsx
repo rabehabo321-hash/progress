@@ -2475,7 +2475,7 @@ const SECTIONS = [
    runtime that needs its whole wasm build served beside it, which would cost a
    phone more than the whole rest of this page. The rig leans toward the
    pointer, floats while it rests, and drops in once when the page opens. */
-function HeroRobot() {
+function HeroRobot({ full = false }: { full?: boolean } = {}) {
     const stage = React.useRef<HTMLDivElement | null>(null);
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const [is3d, setIs3d] = React.useState(false);
@@ -2503,6 +2503,7 @@ function HeroRobot() {
                     const app = new mod.Application(canvas);
                     await app.load(sceneUrl);
                     if (!alive) return;
+                    window.dispatchEvent(new Event('resize'));
                     setIs3d(true);
                 })
                 .catch(() => {
@@ -2554,7 +2555,7 @@ function HeroRobot() {
         };
     }, []);
 
-    return <section className={is3d ? "rm-hero is-3d" : "rm-hero"} aria-label="أهلاً">
+    return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "")} aria-label="أهلاً">
         <p className="rm-hero-hi" dir="ltr">Hi Rabe3</p>
         <div className="rm-hero-stage" ref={stage}>
             <div className="rm-hero-3d" aria-hidden="true">
@@ -3318,13 +3319,29 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
     </>;
 }
 
+
+/* The entry screen: the robot alone on a dark ground, the greeting above it and
+   one way in. It owns the root URL; the dashboard lives under /app. */
+function EntryScreen() {
+    const go = () => {
+        window.location.hash = '/app';
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    return <main className="rm-entry" aria-label="Rabe3">
+        <HeroRobot full />
+        <button type="button" className="rm-entry-go" onClick={go}>ادخل الصفحة</button>
+    </main>;
+}
+
 export function App() {
     useQuranText();
     const context = api.useFileContext ? api.useFileContext() : { ready: true, isOwnerUser: false };
     const owner = context.isOwnerUser === true;
     const here = useLocation();
-    const atHome = (here && here.pathname ? here.pathname : '/') === '/';
+    const path = (here && here.pathname ? here.pathname : '/') || '/';
+    const atHome = path === '/app';
 
+    if (path === '/') return <EntryScreen />;
     const excel = useExcel();
     const today = useItems('today');
     const english = useItems('english');
@@ -3419,12 +3436,12 @@ export function App() {
             </span>
         </div>
         <nav className="file-nav" aria-label="الصفحات">
-            <NavLink to="/" end>النهاردة</NavLink>
+            <NavLink to="/app" end>النهاردة</NavLink>
             <NavLink to="/tracks">مساراتي</NavLink>
             <NavLink to="/points">نقطي</NavLink>
         </nav>
         <Routes>
-            <Route path="/" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
+            <Route path="/app" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/religion" element={<Page key="religion"><ReligionPage owner={owner} prayerlog={prayerlog} familylog={familylog} wird={wird} wirdlog={wirdlog} kahflog={kahflog} adhkar={adhkar} /></Page>} />
             <Route path="/study" element={<Page key="study"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro="كورسات وشغل التسويق، خطوة خطوة." mark="megaphone" markColor="#C2586E" placeholder="ضيف كورس أو موضوع" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه." /></Page>} />
             <Route path="/study/university" element={<Page key="study/university"><UniversityPage owner={owner} items={university} /></Page>} />
@@ -3438,4 +3455,4 @@ export function App() {
         </Routes>
         <Closing>الصفحة بتحفظ علّمك لوحدها. الحلقات والمدة اتأكدت من صفحة الكورس 10 ديسمبر 2026.</Closing>
     </FileCard>;
-              }
+               }
