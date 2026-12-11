@@ -3333,7 +3333,7 @@ function EntryScreen() {
     </main>;
 }
 
-export function App() {
+function Dashboard() {
     useQuranText();
     const context = api.useFileContext ? api.useFileContext() : { ready: true, isOwnerUser: false };
     const owner = context.isOwnerUser === true;
@@ -3341,7 +3341,6 @@ export function App() {
     const path = (here && here.pathname ? here.pathname : '/') || '/';
     const atHome = path === '/app';
 
-    if (path === '/') return <EntryScreen />;
     const excel = useExcel();
     const today = useItems('today');
     const english = useItems('english');
@@ -3455,4 +3454,15 @@ export function App() {
         </Routes>
         <Closing>الصفحة بتحفظ علّمك لوحدها. الحلقات والمدة اتأكدت من صفحة الكورس 10 ديسمبر 2026.</Closing>
     </FileCard>;
+}
+
+
+/* Route switch lives above the dashboard so the dashboard's hooks stay in a
+   component that only ever mounts on /app. Rendering the entry screen from
+   inside App used to add hooks on navigation (React error 310). */
+export function App() {
+    const here = useLocation();
+    const path = (here && here.pathname ? here.pathname : '/') || '/';
+    if (path === '/') return <EntryScreen />;
+    return <Dashboard />;
                }
