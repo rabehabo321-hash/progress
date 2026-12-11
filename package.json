@@ -1,0 +1,21 @@
+{
+  "name": "progress",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && mkdir -p dist/data && cp data/page-data.json dist/data/page-data.json",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@splinetool/runtime": "2.0.246",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
