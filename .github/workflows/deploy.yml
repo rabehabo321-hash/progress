@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 20
       - name: Reassemble the Quran text
-        run: cat src/quran.part*.txt > src/quran.json
+        run: cat src/quran.part*.txt | tr -d '\n' > src/quran.json
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - name: Put the Spline runtime and the scene beside the page
