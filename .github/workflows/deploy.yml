@@ -1,0 +1,46 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Put the Spline runtime next to the scene
+        run: |
+          mkdir -p dist/spline
+          B=node_modules/@splinetool/runtime/build
+          for f in runtime.standalone.webgl.js process.js process.wasm physics.js physics.wasm navmesh.js navmesh.wasm boolean.js boolean.wasm bevel.js bevel.wasm opentype.js howler.js hana-ui.js hana-ui.wasm gaussian-splat-compression.js; do
+            cp "$B/$f" dist/spline/
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
