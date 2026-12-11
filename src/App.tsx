@@ -3187,7 +3187,14 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
             <Targets items={targets} values={targetValues} owner={owner} />
         </Group>
 
-        <Group label="67 درس · 11 ساعة و40 دقيقة" heading="إكسل">
+        <Group label="المسار كله · 5 أماكن" heading="داتا أناليسيس">
+            <Paragraph>
+                المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: <bdi>إكسل</bdi> ثم <bdi>Power BI</bdi> ثم <bdi>Tableau</bdi> (اختياري) ثم <bdi>SQL</bdi> ثم <bdi>Python</bdi>.
+            </Paragraph>
+            <Caption>إكسل هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.</Caption>
+        </Group>
+
+        <Group label="1 · فيه كورس كامل" heading="إكسل">
             <Paragraph>
                 الحلقات والمدة من صفحة الكورس على <bdi>Tera Courses</bdi>، والترتيب زي بلاي ليست يوتيوب. <TextLink href="https://www.youtube.com/playlist?list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-">افتح البلاي ليست</TextLink>
             </Paragraph>
@@ -3206,6 +3213,34 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
                 </div>
             </Group>;
         })}
+
+        <Group label="2 · لسه ما بدأتش" heading="Power BI">
+            <div className="rm-card rm-empty-state">
+                <span className="rm-card-title">مكان كورسات Power BI</span>
+                <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
+            </div>
+        </Group>
+
+        <Group label="3 · اختياري" heading="Tableau">
+            <div className="rm-card rm-empty-state">
+                <span className="rm-card-title">مكان كورسات Tableau · اختياري</span>
+                <p className="rm-empty">مش شرط تكملة المسار، بيتفتح لو احتاجه شغل بعينه.</p>
+            </div>
+        </Group>
+
+        <Group label="4 · لسه ما بدأتش" heading="SQL">
+            <div className="rm-card rm-empty-state">
+                <span className="rm-card-title">مكان كورسات SQL</span>
+                <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
+            </div>
+        </Group>
+
+        <Group label="5 · لسه ما بدأتش" heading="Python">
+            <div className="rm-card rm-empty-state">
+                <span className="rm-card-title">مكان كورسات Python</span>
+                <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
+            </div>
+        </Group>
 
         <Group label="5 جمل + فويس نوت كل يوم" heading="English">
             {days.map((day) => <EnglishDay key={day} day={day} items={english.filter((item) => (item.detail || '').slice(0, 10) === day)} owner={owner} />)}
