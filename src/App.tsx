@@ -2931,6 +2931,431 @@ function Figure({ name, className }: { name: FigureName; className?: string }) {
     }, [name]);
     return <div className={className ? `rm-figure ${className}` : 'rm-figure'} ref={host} aria-hidden="true" />;
 }
+import { Callout, Caption, Closing, FileCard, Group, Header, List, NavLink, Paragraph, Route, Routes, TextLink, useLocation } from '@instinct/files';
+import { stack as hairlineStack, slow as hairlineSlow, rebuild as hairlineRebuild, sieve as hairlineSieve, rail as hairlineRail, branches as hairlineBranches } from './vendor/hairline.js';
+import { autoAnimate } from './vendor/autoanimate.js';
+import { Chart } from './vendor/frappe-charts.js';
+import PULSE from './pulse.json';
+import { SECTION_ICONS } from './icons';
+import type { SectionIconName } from './icons';
+import * as kit from '@instinct/files';
+import ADHKAR_DATA from './adhkar.json';
+
+/* The vendored drawing and animation libraries load as plain files next to this
+   one; their licences sit beside them in src/vendor. */
+const VivusCtor: any = typeof window !== 'undefined' ? (window as any).Vivus : null;
+const lottiePlayer: any = typeof window !== 'undefined' ? (window as any).lottie : null;
+
+type LiveItem = {
+    id: string;
+    title?: string;
+    detail?: string;
+    note?: string;
+    done?: boolean;
+    badge?: string;
+    url?: string;
+    start?: string;
+    end?: string;
+    pdf?: string;
+    opts?: string[];
+    answer?: number;
+};
+
+type Edits = {
+    add: (props: Record<string, unknown>, after?: string) => string;
+    update: (id: string, props: Record<string, unknown>) => void;
+    remove: (id: string) => void;
+};
+
+type KitApi = {
+    useLiveItems?: (collection: string) => LiveItem[];
+    useFileContext?: () => { ready: boolean; isOwnerUser: boolean };
+    liveListEdits?: (collection: string) => Edits;
+};
+
+const api = kit as unknown as KitApi;
+
+function useItems(collection: string): LiveItem[] {
+    const items = api.useLiveItems ? api.useLiveItems(collection) : null;
+    return Array.isArray(items) ? items : [];
+}
+
+function edits(collection: string): Edits | null {
+    return api.liveListEdits ? api.liveListEdits(collection) : null;
+}
+
+/* ---------- dates ---------- */
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function dayKey(date: Date): string {
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function stamp(date: Date): string {
+    return `${dayKey(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function isDay(value?: string): boolean {
+    return !!value && /^\d{4}-\d{2}-\d{2}$/.test(value.slice(0, 10));
+}
+
+function dayOf(value?: string): Date | null {
+    if (!isDay(value)) return null;
+    const [y, m, d] = (value as string).slice(0, 10).split('-').map(Number);
+    return new Date(y, m - 1, d);
+}
+
+function shift(date: Date, days: number): Date {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+const DAY_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+const TIME_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
+const TODAY_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function dayLabel(key: string): string {
+    const day = dayOf(key);
+    return day ? DAY_LABEL.format(day) : '';
+}
+
+function stampLabel(value?: string): string {
+    const day = dayOf(value);
+    if (!day) return '';
+    const time = (value as string).slice(11, 16);
+    if (!/^\d{2}:\d{2}$/.test(time)) return DAY_LABEL.format(day);
+    const [h, m] = time.split(':').map(Number);
+    const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+    return `${DAY_LABEL.format(day)}، ${TIME_LABEL.format(at)}`;
+}
+
+function firstNumber(text?: string): number {
+    if (!text) return 0;
+    const latin = text.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+    const match = latin.match(/\d+/);
+    return match ? Number(match[0]) : 0;
+}
+
+/* ---------- course map ---------- */
+
+type Chapter = { id: string; name: string; count: number; minutes: number };
+
+const CHAPTERS: Chapter[] = [
+    { id: 'ex-basics', name: 'الأساسيات', count: 3, minutes: 33 },
+    { id: 'ex-lookup', name: 'المعادلات الشرطية والبحث', count: 7, minutes: 70 },
+    { id: 'ex-data', name: 'التنقية وترتيب البيانات', count: 7, minutes: 62 },
+    { id: 'ex-pivot', name: 'الجداول الديناميكية', count: 4, minutes: 63 },
+    { id: 'ex-charts', name: 'الرسوم والتنسيق', count: 10, minutes: 81 },
+    { id: 'ex-dates', name: 'التواريخ والنصوص', count: 5, minutes: 44 },
+    { id: 'ex-formulas', name: 'معادلات متقدمة والتحليل', count: 11, minutes: 117 },
+    { id: 'ex-reports', name: 'التقارير والمشاريع', count: 4, minutes: 82 },
+    { id: 'ex-tools', name: 'أدوات الجداول', count: 5, minutes: 43 },
+    { id: 'ex-hacks', name: 'حيل واختصارات', count: 10, minutes: 95 },
+    { id: 'ex-macros', name: 'الماكرو', count: 1, minutes: 10 },
+];
+
+const EXCEL_LESSONS = 67;
+const LESSON_IDS = Array.from({ length: EXCEL_LESSONS }, (_, index) => `l${String(index + 1).padStart(2, '0')}`);
+
+function countDone(items: LiveItem[]): number {
+    return items.filter((item) => item.done === true).length;
+}
+
+function firstOpen(items: LiveItem[]): LiveItem | undefined {
+    return items.find((item) => item.done !== true);
+}
+
+function useExcel() {
+    const groups = CHAPTERS.map((chapter) => useItems(chapter.id));
+    const items = groups.flat();
+    const ordered = React.useMemo(
+        () => [...items].sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1))),
+        [items],
+    );
+    const byId = new Map(items.map((item) => [item.id, item]));
+    const nextId = LESSON_IDS.find((id) => byId.get(id)?.done !== true) ?? LESSON_IDS[0];
+    const next = byId.get(nextId);
+    return {
+        groups,
+        items,
+        ordered,
+        done: countDone(items),
+        total: items.length || EXCEL_LESSONS,
+        nextNumber: Number(nextId.slice(1)),
+        nextTitle: next?.title ?? '',
+    };
+}
+
+/* ---------- streak ---------- */
+
+function useActiveDays(lessons: LiveItem[], gym: LiveItem[], english: LiveItem[], plan: LiveItem[] = [], prayerlog: LiveItem[] = []): Set<string> {
+    const days = new Set<string>();
+    prayerlog.forEach((item) => {
+        if (!isDay(item.badge)) return;
+        const key = (item.badge as string).slice(0, 10);
+        const prayed = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].some((name) => String(item[name] ?? '') !== '');
+        if (prayed) days.add(key);
+    });
+    plan.forEach((item) => {
+        if (item.done === true && isDay(item.detail)) days.add((item.detail as string).slice(0, 10));
+    });
+    lessons.forEach((item) => {
+        if (item.done === true && isDay(item.badge)) days.add((item.badge as string).slice(0, 10));
+    });
+    gym.forEach((item) => {
+        if (isDay(item.badge)) days.add((item.badge as string).slice(0, 10));
+    });
+    english.forEach((item) => {
+        if (!isDay(item.detail)) return;
+        const key = (item.detail as string).slice(0, 10);
+        if (item.badge === 'voice' || item.badge === 'mistake') days.add(key);
+        else if (item.done === true) days.add(key);
+    });
+    return days;
+}
+
+function streakOf(days: Set<string>) {
+    const sorted = [...days].sort();
+    let longest = 0;
+    let run = 0;
+    let previous: string | null = null;
+    sorted.forEach((key) => {
+        const day = dayOf(key);
+        if (!day) return;
+        run = previous && dayKey(shift(dayOf(previous) as Date, 1)) === key ? run + 1 : 1;
+        longest = Math.max(longest, run);
+        previous = key;
+    });
+    const today = new Date();
+    const todayKey = dayKey(today);
+    let cursor = days.has(todayKey) ? todayKey : dayKey(shift(today, -1));
+    let current = 0;
+    while (days.has(cursor)) {
+        current += 1;
+        const day = dayOf(cursor) as Date;
+        cursor = dayKey(shift(day, -1));
+    }
+    return { current, longest, activeToday: days.has(todayKey) };
+}
+
+function weekStartOf(date: Date): Date {
+    const back = (date.getDay() + 1) % 7;
+    return shift(date, -back);
+}
+
+/* ---------- activity map, sessions, plan ---------- */
+
+const TRACKS: { key: string; name: string }[] = [
+    { key: 'excel', name: 'إكسل' },
+    { key: 'english', name: 'إنجليزي' },
+    { key: 'gym', name: 'جيم' },
+];
+
+const MAX_SESSION_MINUTES = 180;
+
+function minutesOf(value?: string): number {
+    return firstNumber(value);
+}
+
+function useActivityScores(lessons: LiveItem[], gym: LiveItem[], english: LiveItem[], plan: LiveItem[], sessions: LiveItem[], prayerlog: LiveItem[] = [], wirdlog: LiveItem[] = []) {
+    return React.useMemo(() => {
+        const scores = new Map<string, number>();
+        const bump = (key: string, amount: number) => scores.set(key, (scores.get(key) || 0) + amount);
+        lessons.forEach((item) => {
+            if (item.done === true && isDay(item.badge)) bump((item.badge as string).slice(0, 10), 1);
+        });
+        gym.forEach((item) => {
+            if (isDay(item.badge)) bump((item.badge as string).slice(0, 10), 2);
+        });
+        english.forEach((item) => {
+            if (!isDay(item.detail)) return;
+            const key = (item.detail as string).slice(0, 10);
+            if (item.badge === 'voice' || item.badge === 'mistake') bump(key, 1);
+            else if (item.done === true) bump(key, 1);
+        });
+        plan.forEach((item) => {
+            if (item.done === true && isDay(item.detail)) bump((item.detail as string).slice(0, 10), 1);
+        });
+        sessions.forEach((item) => {
+            const minutes = minutesOf(item.detail);
+            if (isDay(item.badge) && minutes > 0) bump((item.badge as string).slice(0, 10), Math.max(1, Math.round(minutes / 30)));
+        });
+        prayerlog.forEach((item) => {
+            if (isDay(item.badge) && prayerPoints(item) > 0) bump((item.badge as string).slice(0, 10), 1);
+        });
+        wirdlog.forEach((item) => {
+            if (isDay(item.badge)) bump((item.badge as string).slice(0, 10), 1);
+        });
+        return scores;
+    }, [lessons, gym, english, plan, sessions, prayerlog, wirdlog]);
+}
+
+function levelOf(score: number): number {
+    if (score <= 0) return 0;
+    if (score <= 2) return 1;
+    if (score <= 4) return 2;
+    if (score <= 7) return 3;
+    return 4;
+}
+
+function useYearCells(scores: Map<string, number>) {
+    return React.useMemo(() => {
+        const now = new Date();
+        const today = dayKey(now);
+        const cells: { key: string; level: number; future: boolean }[] = [];
+        let day = new Date(now.getFullYear(), 0, 1);
+        const end = new Date(now.getFullYear(), 11, 31);
+        while (day <= end) {
+            const key = dayKey(day);
+            cells.push({ key, level: levelOf(scores.get(key) || 0), future: key > today });
+            day = shift(day, 1);
+        }
+        return cells;
+    }, [scores]);
+}
+
+function useSessionStats(sessions: LiveItem[]) {
+    return React.useMemo(() => {
+        const today = dayKey(new Date());
+        const start = weekStartOf(new Date());
+        const now = new Date();
+        const todayByTrack = new Map<string, number>();
+        const weekByTrack = new Map<string, number>();
+        sessions.forEach((item) => {
+            const minutes = minutesOf(item.detail);
+            if (!isDay(item.badge) || minutes <= 0) return;
+            const key = (item.badge as string).slice(0, 10);
+            const track = item.title || '';
+            if (key === today) todayByTrack.set(track, (todayByTrack.get(track) || 0) + minutes);
+            const date = dayOf(key);
+            if (date && date >= start && date <= now) weekByTrack.set(track, (weekByTrack.get(track) || 0) + minutes);
+        });
+        return { todayByTrack, weekByTrack };
+    }, [sessions]);
+}
+
+function runningSession(sessions: LiveItem[], track: string) {
+    return sessions.find((item) => item.title === track && !!item.start && minutesOf(item.detail) === 0);
+}
+
+function elapsedMinutes(startIso?: string): number {
+    if (!startIso) return 0;
+    const started = new Date(startIso).getTime();
+    if (!Number.isFinite(started)) return 0;
+    return Math.max(0, Math.floor((Date.now() - started) / 60000));
+}
+
+/* He trains weekly; with no history yet, his day one was a Friday and the plan was to repeat it. */
+function isTrainingDay(gym: LiveItem[], date: Date): boolean {
+    const counts = new Map<number, number>();
+    gym.forEach((item) => {
+        const day = dayOf(item.badge);
+        if (day) counts.set(day.getDay(), (counts.get(day.getDay()) || 0) + 1);
+    });
+    if (counts.size === 0) return date.getDay() === 5;
+    let best = -1;
+    let bestCount = 0;
+    counts.forEach((count, weekday) => {
+        if (count > bestCount) { best = weekday; bestCount = count; }
+    });
+    return date.getDay() === best;
+}
+
+/* ---------- motion ---------- */
+
+const calmMotion = () => typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The number the page shows while a total changes: it counts to the real value
+   and stops there, so what is on screen is always the recorded number. */
+function useCountUp(target: number, ms = 400): number {
+    const [shown, setShown] = React.useState(target);
+    const shownRef = React.useRef(target);
+    React.useEffect(() => {
+        const put = (value: number) => {
+            shownRef.current = value;
+            setShown(value);
+        };
+        const from = shownRef.current;
+        if (calmMotion() || from === target || ms <= 0) {
+            put(target);
+            return;
+        }
+        let frame = 0;
+        const began = Date.now();
+        const step = () => {
+            const part = Math.min(1, (Date.now() - began) / ms);
+            if (part >= 1) {
+                put(target);
+                return;
+            }
+            const eased = 1 - Math.pow(1 - part, 3);
+            put(Math.round(from + (target - from) * eased));
+            frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(frame);
+    }, [target, ms]);
+    return shown;
+}
+
+/* Each character carries its own key, so only the digits that change are redrawn
+   and only they play the little roll. */
+function Ticker({ text }: { text: string }) {
+    return <>{[...text].map((letter, index) => <span className="rm-digit" key={`${index}-${letter}`}>{letter}</span>)}</>;
+}
+
+/* Isometric line figures from hairline (MIT), vendored into the page: they draw
+   themselves into this element and loop while nobody is pointing at them. */
+type FigureName = 'stack' | 'slow' | 'rebuild' | 'sieve' | 'rail' | 'branches';
+const FIGURES: Record<FigureName, (el: HTMLElement, options?: { play?: boolean; intensity?: number; theme?: 'auto' | 'light' | 'dark' }) => { destroy: () => void }> = {
+    stack: hairlineStack,
+    slow: hairlineSlow,
+    rebuild: hairlineRebuild,
+    sieve: hairlineSieve,
+    rail: hairlineRail,
+    branches: hairlineBranches
+};
+
+function Figure({ name, className }: { name: FigureName; className?: string }) {
+    const host = React.useRef<HTMLDivElement | null>(null);
+    React.useEffect(() => {
+        const element = host.current;
+        if (!element) return;
+        const drawn = FIGURES[name](element, { play: true, intensity: 0.5, theme: 'light' });
+        /* Vivus (MIT) traces the figure's own lines once, so it arrives drawn
+           instead of appearing. The dashes it leaves are cleared the moment it
+           lands, or the figure's own morphing would look cut off. */
+        let tracer: { destroy?: () => void } | null = null;
+        const svg = element.querySelector('svg');
+        if (svg && VivusCtor && !calmMotion()) {
+            try {
+                tracer = new VivusCtor(svg, {
+                    type: 'delayed',
+                    duration: 90,
+                    start: 'autoplay',
+                    animTimingFunction: VivusCtor.EASE_OUT,
+                    pathTimingFunction: VivusCtor.EASE_OUT
+                }, () => {
+                    svg.querySelectorAll('path, ellipse, circle, line, polygon').forEach((shape) => {
+                        const node = shape as SVGElement;
+                        node.style.strokeDasharray = '';
+                        node.style.strokeDashoffset = '';
+                        node.style.fillOpacity = '';
+                    });
+                });
+            } catch (error) {
+                tracer = null;
+            }
+        }
+        return () => {
+            try { tracer?.destroy?.(); } catch (error) { /* nothing left to clean */ }
+            drawn.destroy();
+        };
+    }, [name]);
+    return <div className={className ? `rm-figure ${className}` : 'rm-figure'} ref={host} aria-hidden="true" />;
+}
 
 /* The one figure that is not a hairline drawing: a calm loop built as a Lottie
    asset in the same ink, played by the MIT lottie-web light runtime. */
@@ -5945,4 +6370,4 @@ export function App() {
         </Routes>
         <Closing>الصفحة بتحفظ علّمك لوحدها. الحلقات والمدة اتأكدت من صفحة الكورس 10 ديسمبر 2026.</Closing>
     </FileCard>;
-           }
+                                                                                                    }
