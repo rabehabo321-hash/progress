@@ -1659,6 +1659,1665 @@ function prayerTimesFor(civil: { year: number; month: number; day: number }) {
         const fajr = solve(19.5, -1);
         const rise = solve(0.833, -1);
         const asrAngle = -darctan2(1, 1 + dtan(Math.abs(PRAYER_LAT - start.decl)));
+import { Callout, Caption, Closing, FileCard, Group, Header, List, NavLink, Paragraph, Route, Routes, TextLink, useLocation } from '@instinct/files';
+import { stack as hairlineStack, slow as hairlineSlow, rebuild as hairlineRebuild, sieve as hairlineSieve, rail as hairlineRail, branches as hairlineBranches } from './vendor/hairline.js';
+import { autoAnimate } from './vendor/autoanimate.js';
+import { Chart } from './vendor/frappe-charts.js';
+import PULSE from './pulse.json';
+import { SECTION_ICONS } from './icons';
+import type { SectionIconName } from './icons';
+import * as kit from '@instinct/files';
+import ADHKAR_DATA from './adhkar.json';
+
+/* The vendored drawing and animation libraries load as plain files next to this
+   one; their licences sit beside them in src/vendor. */
+const VivusCtor: any = typeof window !== 'undefined' ? (window as any).Vivus : null;
+const lottiePlayer: any = typeof window !== 'undefined' ? (window as any).lottie : null;
+
+type LiveItem = {
+    id: string;
+    title?: string;
+    detail?: string;
+    note?: string;
+    done?: boolean;
+    badge?: string;
+    url?: string;
+    start?: string;
+    end?: string;
+    pdf?: string;
+    opts?: string[];
+    answer?: number;
+};
+
+type Edits = {
+    add: (props: Record<string, unknown>, after?: string) => string;
+    update: (id: string, props: Record<string, unknown>) => void;
+    remove: (id: string) => void;
+};
+
+type KitApi = {
+    useLiveItems?: (collection: string) => LiveItem[];
+    useFileContext?: () => { ready: boolean; isOwnerUser: boolean };
+    liveListEdits?: (collection: string) => Edits;
+};
+
+const api = kit as unknown as KitApi;
+
+function useItems(collection: string): LiveItem[] {
+    const items = api.useLiveItems ? api.useLiveItems(collection) : null;
+    return Array.isArray(items) ? items : [];
+}
+
+function edits(collection: string): Edits | null {
+    return api.liveListEdits ? api.liveListEdits(collection) : null;
+}
+
+/* ---------- dates ---------- */
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+function dayKey(date: Date): string {
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function stamp(date: Date): string {
+    return `${dayKey(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function isDay(value?: string): boolean {
+    return !!value && /^\d{4}-\d{2}-\d{2}$/.test(value.slice(0, 10));
+}
+
+function dayOf(value?: string): Date | null {
+    if (!isDay(value)) return null;
+    const [y, m, d] = (value as string).slice(0, 10).split('-').map(Number);
+    return new Date(y, m - 1, d);
+}
+
+function shift(date: Date, days: number): Date {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+const DAY_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+const TIME_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
+const TODAY_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function dayLabel(key: string): string {
+    const day = dayOf(key);
+    return day ? DAY_LABEL.format(day) : '';
+}
+
+function stampLabel(value?: string): string {
+    const day = dayOf(value);
+    if (!day) return '';
+    const time = (value as string).slice(11, 16);
+    if (!/^\d{2}:\d{2}$/.test(time)) return DAY_LABEL.format(day);
+    const [h, m] = time.split(':').map(Number);
+    const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+    return `${DAY_LABEL.format(day)}، ${TIME_LABEL.format(at)}`;
+}
+
+function firstNumber(text?: string): number {
+    if (!text) return 0;
+    const latin = text.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+    const match = latin.match(/\d+/);
+    return match ? Number(match[0]) : 0;
+}
+
+/* ---------- course map ---------- */
+
+type Chapter = { id: string; name: string; count: number; minutes: number };
+
+const CHAPTERS: Chapter[] = [
+    { id: 'ex-basics', name: 'الأساسيات', count: 3, minutes: 33 },
+    { id: 'ex-lookup', name: 'المعادلات الشرطية والبحث', count: 7, minutes: 70 },
+    { id: 'ex-data', name: 'التنقية وترتيب البيانات', count: 7, minutes: 62 },
+    { id: 'ex-pivot', name: 'الجداول الديناميكية', count: 4, minutes: 63 },
+    { id: 'ex-charts', name: 'الرسوم والتنسيق', count: 10, minutes: 81 },
+    { id: 'ex-dates', name: 'التواريخ والنصوص', count: 5, minutes: 44 },
+    { id: 'ex-formulas', name: 'معادلات متقدمة والتحليل', count: 11, minutes: 117 },
+    { id: 'ex-reports', name: 'التقارير والمشاريع', count: 4, minutes: 82 },
+    { id: 'ex-tools', name: 'أدوات الجداول', count: 5, minutes: 43 },
+    { id: 'ex-hacks', name: 'حيل واختصارات', count: 10, minutes: 95 },
+    { id: 'ex-macros', name: 'الماكرو', count: 1, minutes: 10 },
+];
+
+const EXCEL_LESSONS = 67;
+const LESSON_IDS = Array.from({ length: EXCEL_LESSONS }, (_, index) => `l${String(index + 1).padStart(2, '0')}`);
+
+function countDone(items: LiveItem[]): number {
+    return items.filter((item) => item.done === true).length;
+}
+
+function firstOpen(items: LiveItem[]): LiveItem | undefined {
+    return items.find((item) => item.done !== true);
+}
+
+function useExcel() {
+    const groups = CHAPTERS.map((chapter) => useItems(chapter.id));
+    const items = groups.flat();
+    const ordered = React.useMemo(
+        () => [...items].sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1))),
+        [items],
+    );
+    const byId = new Map(items.map((item) => [item.id, item]));
+    const nextId = LESSON_IDS.find((id) => byId.get(id)?.done !== true) ?? LESSON_IDS[0];
+    const next = byId.get(nextId);
+    return {
+        groups,
+        items,
+        ordered,
+        done: countDone(items),
+        total: items.length || EXCEL_LESSONS,
+        nextNumber: Number(nextId.slice(1)),
+        nextTitle: next?.title ?? '',
+    };
+}
+
+/* ---------- streak ---------- */
+
+function useActiveDays(lessons: LiveItem[], gym: LiveItem[], english: LiveItem[], plan: LiveItem[] = [], prayerlog: LiveItem[] = []): Set<string> {
+    const days = new Set<string>();
+    prayerlog.forEach((item) => {
+        if (!isDay(item.badge)) return;
+        const key = (item.badge as string).slice(0, 10);
+        const prayed = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].some((name) => String(item[name] ?? '') !== '');
+        if (prayed) days.add(key);
+    });
+    plan.forEach((item) => {
+        if (item.done === true && isDay(item.detail)) days.add((item.detail as string).slice(0, 10));
+    });
+    lessons.forEach((item) => {
+        if (item.done === true && isDay(item.badge)) days.add((item.badge as string).slice(0, 10));
+    });
+    gym.forEach((item) => {
+        if (isDay(item.badge)) days.add((item.badge as string).slice(0, 10));
+    });
+    english.forEach((item) => {
+        if (!isDay(item.detail)) return;
+        const key = (item.detail as string).slice(0, 10);
+        if (item.badge === 'voice' || item.badge === 'mistake') days.add(key);
+        else if (item.done === true) days.add(key);
+    });
+    return days;
+}
+
+function streakOf(days: Set<string>) {
+    const sorted = [...days].sort();
+    let longest = 0;
+    let run = 0;
+    let previous: string | null = null;
+    sorted.forEach((key) => {
+        const day = dayOf(key);
+        if (!day) return;
+        run = previous && dayKey(shift(dayOf(previous) as Date, 1)) === key ? run + 1 : 1;
+        longest = Math.max(longest, run);
+        previous = key;
+    });
+    const today = new Date();
+    const todayKey = dayKey(today);
+    let cursor = days.has(todayKey) ? todayKey : dayKey(shift(today, -1));
+    let current = 0;
+    while (days.has(cursor)) {
+        current += 1;
+        const day = dayOf(cursor) as Date;
+        cursor = dayKey(shift(day, -1));
+    }
+    return { current, longest, activeToday: days.has(todayKey) };
+}
+
+function weekStartOf(date: Date): Date {
+    const back = (date.getDay() + 1) % 7;
+    return shift(date, -back);
+}
+
+/* ---------- activity map, sessions, plan ---------- */
+
+const TRACKS: { key: string; name: string }[] = [
+    { key: 'excel', name: 'إكسل' },
+    { key: 'english', name: 'إنجليزي' },
+    { key: 'gym', name: 'جيم' },
+];
+
+const MAX_SESSION_MINUTES = 180;
+
+function minutesOf(value?: string): number {
+    return firstNumber(value);
+}
+
+function useActivityScores(lessons: LiveItem[], gym: LiveItem[], english: LiveItem[], plan: LiveItem[], sessions: LiveItem[], prayerlog: LiveItem[] = [], wirdlog: LiveItem[] = []) {
+    return React.useMemo(() => {
+        const scores = new Map<string, number>();
+        const bump = (key: string, amount: number) => scores.set(key, (scores.get(key) || 0) + amount);
+        lessons.forEach((item) => {
+            if (item.done === true && isDay(item.badge)) bump((item.badge as string).slice(0, 10), 1);
+        });
+        gym.forEach((item) => {
+            if (isDay(item.badge)) bump((item.badge as string).slice(0, 10), 2);
+        });
+        english.forEach((item) => {
+            if (!isDay(item.detail)) return;
+            const key = (item.detail as string).slice(0, 10);
+            if (item.badge === 'voice' || item.badge === 'mistake') bump(key, 1);
+            else if (item.done === true) bump(key, 1);
+        });
+        plan.forEach((item) => {
+            if (item.done === true && isDay(item.detail)) bump((item.detail as string).slice(0, 10), 1);
+        });
+        sessions.forEach((item) => {
+            const minutes = minutesOf(item.detail);
+            if (isDay(item.badge) && minutes > 0) bump((item.badge as string).slice(0, 10), Math.max(1, Math.round(minutes / 30)));
+        });
+        prayerlog.forEach((item) => {
+            if (isDay(item.badge) && prayerPoints(item) > 0) bump((item.badge as string).slice(0, 10), 1);
+        });
+        wirdlog.forEach((item) => {
+            if (isDay(item.badge)) bump((item.badge as string).slice(0, 10), 1);
+        });
+        return scores;
+    }, [lessons, gym, english, plan, sessions, prayerlog, wirdlog]);
+}
+
+function levelOf(score: number): number {
+    if (score <= 0) return 0;
+    if (score <= 2) return 1;
+    if (score <= 4) return 2;
+    if (score <= 7) return 3;
+    return 4;
+}
+
+function useYearCells(scores: Map<string, number>) {
+    return React.useMemo(() => {
+        const now = new Date();
+        const today = dayKey(now);
+        const cells: { key: string; level: number; future: boolean }[] = [];
+        let day = new Date(now.getFullYear(), 0, 1);
+        const end = new Date(now.getFullYear(), 11, 31);
+        while (day <= end) {
+            const key = dayKey(day);
+            cells.push({ key, level: levelOf(scores.get(key) || 0), future: key > today });
+            day = shift(day, 1);
+        }
+        return cells;
+    }, [scores]);
+}
+
+function useSessionStats(sessions: LiveItem[]) {
+    return React.useMemo(() => {
+        const today = dayKey(new Date());
+        const start = weekStartOf(new Date());
+        const now = new Date();
+        const todayByTrack = new Map<string, number>();
+        const weekByTrack = new Map<string, number>();
+        sessions.forEach((item) => {
+            const minutes = minutesOf(item.detail);
+            if (!isDay(item.badge) || minutes <= 0) return;
+            const key = (item.badge as string).slice(0, 10);
+            const track = item.title || '';
+            if (key === today) todayByTrack.set(track, (todayByTrack.get(track) || 0) + minutes);
+            const date = dayOf(key);
+            if (date && date >= start && date <= now) weekByTrack.set(track, (weekByTrack.get(track) || 0) + minutes);
+        });
+        return { todayByTrack, weekByTrack };
+    }, [sessions]);
+}
+
+function runningSession(sessions: LiveItem[], track: string) {
+    return sessions.find((item) => item.title === track && !!item.start && minutesOf(item.detail) === 0);
+}
+
+function elapsedMinutes(startIso?: string): number {
+    if (!startIso) return 0;
+    const started = new Date(startIso).getTime();
+    if (!Number.isFinite(started)) return 0;
+    return Math.max(0, Math.floor((Date.now() - started) / 60000));
+}
+
+/* He trains weekly; with no history yet, his day one was a Friday and the plan was to repeat it. */
+function isTrainingDay(gym: LiveItem[], date: Date): boolean {
+    const counts = new Map<number, number>();
+    gym.forEach((item) => {
+        const day = dayOf(item.badge);
+        if (day) counts.set(day.getDay(), (counts.get(day.getDay()) || 0) + 1);
+    });
+    if (counts.size === 0) return date.getDay() === 5;
+    let best = -1;
+    let bestCount = 0;
+    counts.forEach((count, weekday) => {
+        if (count > bestCount) { best = weekday; bestCount = count; }
+    });
+    return date.getDay() === best;
+}
+
+/* ---------- motion ---------- */
+
+const calmMotion = () => typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The number the page shows while a total changes: it counts to the real value
+   and stops there, so what is on screen is always the recorded number. */
+function useCountUp(target: number, ms = 400): number {
+    const [shown, setShown] = React.useState(target);
+    const shownRef = React.useRef(target);
+    React.useEffect(() => {
+        const put = (value: number) => {
+            shownRef.current = value;
+            setShown(value);
+        };
+        const from = shownRef.current;
+        if (calmMotion() || from === target || ms <= 0) {
+            put(target);
+            return;
+        }
+        let frame = 0;
+        const began = Date.now();
+        const step = () => {
+            const part = Math.min(1, (Date.now() - began) / ms);
+            if (part >= 1) {
+                put(target);
+                return;
+            }
+            const eased = 1 - Math.pow(1 - part, 3);
+            put(Math.round(from + (target - from) * eased));
+            frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(frame);
+    }, [target, ms]);
+    return shown;
+}
+
+/* Each character carries its own key, so only the digits that change are redrawn
+   and only they play the little roll. */
+function Ticker({ text }: { text: string }) {
+    return <>{[...text].map((letter, index) => <span className="rm-digit" key={`${index}-${letter}`}>{letter}</span>)}</>;
+}
+
+/* Isometric line figures from hairline (MIT), vendored into the page: they draw
+   themselves into this element and loop while nobody is pointing at them. */
+type FigureName = 'stack' | 'slow' | 'rebuild' | 'sieve' | 'rail' | 'branches';
+const FIGURES: Record<FigureName, (el: HTMLElement, options?: { play?: boolean; intensity?: number; theme?: 'auto' | 'light' | 'dark' }) => { destroy: () => void }> = {
+    stack: hairlineStack,
+    slow: hairlineSlow,
+    rebuild: hairlineRebuild,
+    sieve: hairlineSieve,
+    rail: hairlineRail,
+    branches: hairlineBranches
+};
+
+function Figure({ name, className }: { name: FigureName; className?: string }) {
+    const host = React.useRef<HTMLDivElement | null>(null);
+    React.useEffect(() => {
+        const element = host.current;
+        if (!element) return;
+        const drawn = FIGURES[name](element, { play: true, intensity: 0.5, theme: 'light' });
+        /* Vivus (MIT) traces the figure's own lines once, so it arrives drawn
+           instead of appearing. The dashes it leaves are cleared the moment it
+           lands, or the figure's own morphing would look cut off. */
+        let tracer: { destroy?: () => void } | null = null;
+        const svg = element.querySelector('svg');
+        if (svg && VivusCtor && !calmMotion()) {
+            try {
+                tracer = new VivusCtor(svg, {
+                    type: 'delayed',
+                    duration: 90,
+                    start: 'autoplay',
+                    animTimingFunction: VivusCtor.EASE_OUT,
+                    pathTimingFunction: VivusCtor.EASE_OUT
+                }, () => {
+                    svg.querySelectorAll('path, ellipse, circle, line, polygon').forEach((shape) => {
+                        const node = shape as SVGElement;
+                        node.style.strokeDasharray = '';
+                        node.style.strokeDashoffset = '';
+                        node.style.fillOpacity = '';
+                    });
+                });
+            } catch (error) {
+                tracer = null;
+            }
+        }
+        return () => {
+            try { tracer?.destroy?.(); } catch (error) { /* nothing left to clean */ }
+            drawn.destroy();
+        };
+    }, [name]);
+    return <div className={className ? `rm-figure ${className}` : 'rm-figure'} ref={host} aria-hidden="true" />;
+}
+
+/* The one figure that is not a hairline drawing: a calm loop built as a Lottie
+   asset in the same ink, played by the MIT lottie-web light runtime. */
+function LoopMark({ className }: { className?: string }) {
+    const host = React.useRef<HTMLDivElement | null>(null);
+    React.useEffect(() => {
+        const element = host.current;
+        if (!element || !lottiePlayer) return;
+        let animation: any = null;
+        try {
+            animation = lottiePlayer.loadAnimation({
+                container: element,
+                renderer: 'svg',
+                loop: true,
+                autoplay: !calmMotion(),
+                animationData: PULSE
+            });
+            if (calmMotion()) {
+                animation.addEventListener('DOMLoaded', () => animation.goToAndStop(0, true));
+            }
+        } catch (error) {
+            animation = null;
+        }
+        return () => {
+            try { animation?.destroy?.(); } catch (error) { /* nothing left to clean */ }
+            element.innerHTML = '';
+        };
+    }, []);
+    return <div className={className ? `rm-figure rm-loop ${className}` : 'rm-figure rm-loop'} ref={host} aria-hidden="true" />;
+}
+
+/* Section marks: Phosphor duotone icons (MIT), one accent colour each, so a
+   page's header shows the thing the page is about. Decorative only. */
+function SectionMark({ name, color, className }: { name: SectionIconName; color: string; className?: string }) {
+    const icon = SECTION_ICONS[name];
+    if (!icon) return null;
+    return <span className={className ? `rm-figure rm-sect ${className}` : 'rm-figure rm-sect'} style={{ color }} aria-hidden="true">
+        <svg viewBox={icon.viewBox} fill="currentColor" focusable="false" dangerouslySetInnerHTML={{ __html: icon.body }} />
+    </span>;
+}
+
+/* One wrapper per page: it mounts fresh on every move, which is what lets the
+   page slide in and the cards follow it one after another. */
+function Page({ children, className }: { children: React.ReactNode; className?: string }) {
+    return <div className={className ? `rm-page ${className}` : 'rm-page'}>{children}</div>;
+}
+
+/* ---------- shared bits ---------- */
+
+function TrackBar({ value }: { value: number }) {
+    const width = Math.max(0, Math.min(100, Math.round(value * 100)));
+    return <div className="rm-bar" aria-hidden="true"><span style={{ width: `${width}%` }} /></div>;
+}
+
+function Track({ name, value, note, share, main, extra }: { name: string; value: string; note: string; share?: number; main?: boolean; extra?: React.ReactNode }) {
+    return <div className={main ? 'rm-track is-main' : 'rm-track'}>
+        <div className="rm-track-head">
+            <span className="rm-track-name">{name}</span>
+            <span className="rm-track-value">{value}</span>
+        </div>
+        {typeof share === 'number' ? <TrackBar value={share} /> : null}
+        <p className="rm-track-note">{note}</p>
+        {extra}
+    </div>;
+}
+
+/* One tappable control per row: records the moment, or takes it back. */
+function PdfSlot({ item }: { item: LiveItem }) {
+    const href = item.pdf || item.url || '';
+    const has = /^https?:\/\//.test(href);
+    if (has) {
+        return <a className="rm-pdfslot is-set" href={href} target="_blank" rel="noreferrer" dir="rtl"><bdi>PDF</bdi><span>الدرس</span></a>;
+    }
+    return <span className="rm-pdfslot is-empty" dir="rtl"><bdi>PDF</bdi><span>الدرس</span><span className="rm-pdf-state">لسه ناقص</span></span>;
+}
+
+function DoneRow({ collection, item, owner, openLabel = 'خلصت', doneLabel = 'تم', hideDetail = false, points, pdfSlot = false, children }: { collection: string; item: LiveItem; owner: boolean; openLabel?: string; doneLabel?: string; hideDetail?: boolean; points?: number; pdfSlot?: boolean; children?: React.ReactNode }) {
+    const done = item.done === true;
+    const toggle = () => {
+        const target = edits(collection);
+        if (!target) return;
+        if (done) target.update(item.id, { done: false, badge: null });
+        else target.update(item.id, { done: true, badge: stamp(new Date()) });
+    };
+    const pdf = item.url && /^https?:\/\//.test(item.url) ? item.url : '';
+    const meta: string[] = [];
+    if (!hideDetail && item.detail) meta.push(item.detail);
+    if (typeof points === 'number' && points > 0) meta.push(`${points} نقط`);
+    if (done) {
+        const when = stampLabel(item.badge);
+        if (when) meta.push(`تم ${when}`);
+    }
+    return <div className={done ? 'rm-row is-done' : 'rm-row'}>
+        <button
+            type="button"
+            className={done ? 'rm-chip is-done' : 'rm-chip'}
+            onClick={toggle}
+            disabled={!owner}
+            aria-pressed={done}
+            aria-label={`${item.title || ''} — ${done ? 'إلغاء' : openLabel}`}
+        >{done ? doneLabel : openLabel}</button>
+        <div className="rm-row-body">
+            <span className="rm-title">{item.title}</span>
+            <span className="rm-meta">
+                {meta.join(' · ')}
+                {pdf && !pdfSlot ? <>{meta.length ? ' · ' : ''}<a className="rm-pdf" href={pdf} target="_blank" rel="noreferrer">PDF</a></> : null}
+            </span>
+            {pdfSlot ? <PdfSlot item={item} /> : null}
+            {children}
+        </div>
+    </div>;
+}
+
+/* ---------- streak card ---------- */
+
+function StreakCard({ current, longest, activeToday }: { current: number; longest: number; activeToday: boolean }) {
+    return <div className="rm-streak">
+        <div className="rm-streak-main">
+            <span className="rm-streak-num">{current}</span>
+            <span className="rm-streak-label">يوم ورا بعض</span>
+        </div>
+        <div className="rm-streak-side">
+            <span className="rm-streak-long">أطول سلسلة: {longest} يوم</span>
+            <span className={activeToday ? 'rm-streak-today is-active' : 'rm-streak-today'}>
+                {activeToday ? 'النهاردة محسوب' : 'لسه محتاج حاجة النهاردة'}
+            </span>
+        </div>
+    </div>;
+}
+
+/* ---------- gym ---------- */
+
+function parseSets(detail?: string) {
+    const match = (detail || '').match(/(\d+)\s*[×x]\s*(\d+)\s*·\s*([\d.]+)/);
+    return match ? { sets: match[1], reps: match[2], weight: match[3] } : { sets: '', reps: '', weight: '' };
+}
+
+function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const [exercise, setExercise] = React.useState('');
+    const [sets, setSets] = React.useState('');
+    const [reps, setReps] = React.useState('');
+    const [weight, setWeight] = React.useState('');
+    const [note, setNote] = React.useState('');
+    const [status, setStatus] = React.useState('');
+
+    const history = [...items].sort((a, b) => String(b.badge).localeCompare(String(a.badge)));
+    const lastByExercise = new Map<string, LiveItem>();
+    history.forEach((item) => {
+        const name = (item.title || '').trim();
+        if (name && !lastByExercise.has(name)) lastByExercise.set(name, item);
+    });
+    const known = [...lastByExercise.keys()].slice(0, 8);
+    const current = exercise.trim() ? lastByExercise.get(exercise.trim()) : undefined;
+
+    const fill = (item: LiveItem) => {
+        setExercise(item.title || '');
+        const parsed = parseSets(item.detail);
+        setSets(parsed.sets);
+        setReps(parsed.reps);
+        setWeight(parsed.weight);
+        setStatus('');
+    };
+
+    const save = () => {
+        const name = exercise.trim();
+        if (!name) { setStatus('اكتب اسم التمرين الأول'); return; }
+        const parts: string[] = [];
+        if (sets.trim() && reps.trim()) parts.push(`${sets.trim()}×${reps.trim()}`);
+        if (weight.trim()) parts.push(`${weight.trim()} كجم`);
+        const target = edits('gym');
+        if (!target) { setStatus('الحفظ مش متاح هنا'); return; }
+        target.add({
+            title: name,
+            detail: parts.join(' · '),
+            badge: dayKey(new Date()),
+            note: note.trim(),
+        });
+        setNote('');
+        setStatus('اتسجل');
+    };
+
+    const remove = (id: string) => {
+        const target = edits('gym');
+        if (target) target.remove(id);
+    };
+
+    return <>
+        <div className="rm-form">
+            <label className="rm-field rm-field-wide">
+                <span className="rm-label">التمرين</span>
+                <input className="rm-input" value={exercise} onChange={(event) => setExercise(event.target.value)} placeholder="اسم التمرين" />
+            </label>
+            <div className="rm-field-row">
+                <label className="rm-field">
+                    <span className="rm-label">سِتات</span>
+                    <input className="rm-input" inputMode="numeric" value={sets} onChange={(event) => setSets(event.target.value)} placeholder="3" />
+                </label>
+                <label className="rm-field">
+                    <span className="rm-label">عدّات</span>
+                    <input className="rm-input" inputMode="numeric" value={reps} onChange={(event) => setReps(event.target.value)} placeholder="10" />
+                </label>
+                <label className="rm-field">
+                    <span className="rm-label">وزن</span>
+                    <input className="rm-input" inputMode="decimal" value={weight} onChange={(event) => setWeight(event.target.value)} placeholder="40" />
+                </label>
+            </div>
+            <label className="rm-field rm-field-wide">
+                <span className="rm-label">ملاحظة</span>
+                <input className="rm-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder="اختياري" />
+            </label>
+            {current
+                ? <p className="rm-last">آخر مرة {exercise.trim()}: {current.detail || 'من غير أرقام'}{current.badge ? ` · ${dayLabel(current.badge)}` : ''}</p>
+                : history[0]
+                    ? <p className="rm-last">آخر مرة {history[0].title}: {history[0].detail || 'من غير أرقام'}{history[0].badge ? ` · ${dayLabel(history[0].badge)}` : ''}</p>
+                    : null}
+            <div className="rm-actions">
+                <button type="button" className="rm-save" onClick={save} disabled={!owner}>سجّل التمرين</button>
+                {status ? <span className="rm-status">{status}</span> : null}
+            </div>
+        </div>
+
+        {known.length > 0 ? <div className="rm-quick">
+            {known.map((name) => {
+                const last = lastByExercise.get(name) as LiveItem;
+                return <button key={name} type="button" className="rm-quick-chip" onClick={() => fill(last)} disabled={!owner}>
+                    <span className="rm-quick-name">{name}</span>
+                    <span className="rm-quick-last">{last.detail || '—'}</span>
+                </button>;
+            })}
+        </div> : <p className="rm-empty">أول تمرين تسجله هيبقى هو اللي بيظهر جنب كل تمرين بعده.</p>}
+
+        {history.length > 0 ? <div className="rm-hist rm-anim">
+            {history.slice(0, 10).map((item) => <div key={item.id} className="rm-hist-row">
+                <span className="rm-hist-date">{dayLabel(item.badge)}</span>
+                <span className="rm-hist-body">
+                    <span className="rm-title">{item.title}</span>
+                    <span className="rm-meta">{item.detail}{item.note ? ` · ${item.note}` : ''}</span>
+                </span>
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+            </div>)}
+        </div> : null}
+    </>;
+}
+
+/* ---------- english ---------- */
+
+function EnglishDay({ day, items, owner }: { day: string; items: LiveItem[]; owner: boolean }) {
+    const sentences = items.filter((item) => item.badge !== 'voice' && item.badge !== 'mistake');
+    const voice = items.filter((item) => item.badge === 'voice');
+    const mistakes = items.filter((item) => item.badge === 'mistake');
+    const [sentence, setSentence] = React.useState('');
+    const [voiceText, setVoiceText] = React.useState('');
+    const [mistakeText, setMistakeText] = React.useState('');
+
+    const addSentence = () => {
+        const text = sentence.trim();
+        if (!text) return;
+        const target = edits('english');
+        if (!target) return;
+        target.add({ title: text, detail: day, badge: 'sentence' });
+        setSentence('');
+    };
+    const addNote = (kind: 'voice' | 'mistake', text: string, clear: () => void) => {
+        const value = text.trim();
+        if (!value) return;
+        const target = edits('english');
+        if (!target) return;
+        target.add({ title: value, detail: day, badge: kind });
+        clear();
+    };
+    const remove = (id: string) => {
+        const target = edits('english');
+        if (target) target.remove(id);
+    };
+
+    return <div className="rm-card">
+        <div className="rm-card-head">
+            <span className="rm-card-title">{day === dayKey(new Date()) ? 'النهاردة' : dayLabel(day)}</span>
+            <span className="rm-card-meta">{sentences.filter((item) => item.done === true).length} من {sentences.length} جملة اتقالت</span>
+        </div>
+
+        {sentences.length === 0 ? <p className="rm-empty">لسه مفيش جمل لليوم ده.</p> : <div className="rm-sent">
+            {sentences.map((item) => <DoneRow key={item.id} collection="english" item={item} owner={owner} openLabel="قلتها" doneLabel="اتقالت" hideDetail />)}
+        </div>}
+
+        <div className="rm-add-row">
+            <input className="rm-input" value={sentence} onChange={(event) => setSentence(event.target.value)} placeholder="ضيف جملة" />
+            <button type="button" className="rm-add" onClick={addSentence} disabled={!owner}>ضيف</button>
+        </div>
+
+        <div className="rm-note-block">
+            <span className="rm-label">ملاحظة الفويس</span>
+            {voice.map((item) => <div key={item.id} className="rm-note-row">
+                <span className="rm-note-text">{item.title}</span>
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+            </div>)}
+            <div className="rm-add-row">
+                <input className="rm-input" value={voiceText} onChange={(event) => setVoiceText(event.target.value)} placeholder="إيه اللي اشتغل في الفويس؟" />
+                <button type="button" className="rm-add" onClick={() => addNote('voice', voiceText, () => setVoiceText(''))} disabled={!owner}>حفظ</button>
+            </div>
+        </div>
+
+        <div className="rm-note-block">
+            <span className="rm-label">غلطات اتصححت</span>
+            {mistakes.map((item) => <div key={item.id} className="rm-note-row">
+                <span className="rm-note-text">{item.title}</span>
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+            </div>)}
+            <div className="rm-add-row">
+                <input className="rm-input" value={mistakeText} onChange={(event) => setMistakeText(event.target.value)} placeholder="غلطة واتصلحت" />
+                <button type="button" className="rm-add" onClick={() => addNote('mistake', mistakeText, () => setMistakeText(''))} disabled={!owner}>حفظ</button>
+            </div>
+        </div>
+    </div>;
+}
+
+/* ---------- weekly review ---------- */
+
+const REVIEW_FIELDS: { key: string; label: string; placeholder: string }[] = [
+    { key: 'moved', label: 'اللي اتحرك', placeholder: 'إيه اللي خلص فعلًا الأسبوع ده؟' },
+    { key: 'stalled', label: 'اللي وقف', placeholder: 'إيه اللي اتأخر أو وقف؟' },
+    { key: 'plan', label: 'خطة الأسبوع الجاي', placeholder: 'أول حاجة هتعملها الأسبوع الجاي' },
+];
+
+function WeeklyReview({ items, numbers, owner }: { items: LiveItem[]; numbers: { label: string; value: string }[]; owner: boolean }) {
+    const start = weekStartOf(new Date());
+    const key = dayKey(start);
+    const saved = (kind: string) => items.find((item) => item.detail === key && item.badge === kind);
+    const [draft, setDraft] = React.useState<Record<string, string>>({});
+    const [status, setStatus] = React.useState('');
+
+    const valueOf = (kind: string) => (draft[kind] !== undefined ? draft[kind] : saved(kind)?.title || '');
+
+    const save = () => {
+        const target = edits('review');
+        if (!target) { setStatus('الحفظ مش متاح هنا'); return; }
+        REVIEW_FIELDS.forEach((field) => {
+            const text = valueOf(field.key).trim();
+            const existing = saved(field.key);
+            if (existing && existing.title === text) return;
+            if (existing) target.update(existing.id, { title: text });
+            else if (text) target.add({ title: text, detail: key, badge: field.key });
+        });
+        setStatus('اتحفظت');
+    };
+
+    return <div className="rm-card">
+        <div className="rm-card-head">
+            <span className="rm-card-title">مراجعة الأسبوع</span>
+            <span className="rm-card-meta">من {dayLabel(key)}</span>
+        </div>
+        <div className="rm-numbers">
+            {numbers.map((number) => <div key={number.label} className="rm-number">
+                <span className="rm-number-value">{number.value}</span>
+                <span className="rm-number-label">{number.label}</span>
+            </div>)}
+        </div>
+        {REVIEW_FIELDS.map((field) => <label key={field.key} className="rm-field rm-field-wide">
+            <span className="rm-label">{field.label}</span>
+            <textarea
+                className="rm-input rm-textarea"
+                rows={2}
+                value={valueOf(field.key)}
+                placeholder={field.placeholder}
+                onChange={(event) => setDraft({ ...draft, [field.key]: event.target.value })}
+            />
+        </label>)}
+        <div className="rm-actions">
+            <button type="button" className="rm-save" onClick={save} disabled={!owner}>حفظ المراجعة</button>
+            {status ? <span className="rm-status">{status}</span> : null}
+        </div>
+    </div>;
+}
+
+/* ---------- daily plan ---------- */
+
+function PlanRow({ kind, label, meta, points, existing, owner }: { kind: string; label: string; meta?: string; points?: number; existing?: LiveItem; owner: boolean }) {
+    const done = existing?.done === true;
+    const toggle = () => {
+        const target = edits('plan');
+        if (!target) return;
+        const day = dayKey(new Date());
+        if (existing) target.update(existing.id, { done: !done, detail: day, badge: kind });
+        else target.add({ title: label, detail: day, badge: kind, done: true });
+    };
+    return <div className={done ? 'rm-row is-done' : 'rm-row'}>
+        <button type="button" className={done ? 'rm-chip is-done' : 'rm-chip'} onClick={toggle} disabled={!owner} aria-pressed={done} aria-label={`${label} — ${done ? 'إلغاء' : 'خلصت'}`}>
+            {done ? 'تم' : 'خلصت'}
+        </button>
+        <div className="rm-row-body">
+            <span className="rm-title">{label}</span>
+            {meta || points ? <span className="rm-meta">{[meta, typeof points === 'number' && points > 0 ? `${points} نقط` : ''].filter(Boolean).join(' · ')}</span> : null}
+        </div>
+    </div>;
+}
+
+function DailyPlan({ lessons, english, gym, plan, owner }: {
+    lessons: { item: LiveItem; collection: string }[];
+    english: LiveItem[];
+    gym: LiveItem[];
+    plan: LiveItem[];
+    owner: boolean;
+}) {
+    const day = dayKey(new Date());
+    const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
+    const sentences = english.filter((item) => (item.detail || '').slice(0, 10) === day && item.badge !== 'voice' && item.badge !== 'mistake');
+    const doneSentences = sentences.filter((item) => item.done === true).length;
+    const gymToday = isTrainingDay(gym, new Date());
+    return <>
+        <div className="rm-list rm-anim">
+            {lessons.map(({ item, collection }) => <DoneRow key={item.id} collection={collection} item={item} owner={owner} points={POINTS.lesson} pdfSlot />)}
+            <PlanRow
+                kind="english"
+                label="5 جمل إنجليزي"
+                meta={sentences.length ? `${doneSentences} من ${sentences.length} جملة مسجلة` : 'الكارت تحت في مساراتي'}
+                points={POINTS.englishSentences}
+                existing={todayPlan.find((item) => item.badge === 'english')}
+                owner={owner}
+            />
+            {gymToday ? <PlanRow
+                kind="gym"
+                label="الجيم النهاردة"
+                meta="سجّل التمارين بالأرقام في مساراتي"
+                points={POINTS.gym}
+                existing={todayPlan.find((item) => item.badge === 'gym')}
+                owner={owner}
+            /> : null}
+        </div>
+    </>;
+}
+
+/* ---------- heatmap ---------- */
+
+function Heatmap({ cells }: { cells: { key: string; level: number; future: boolean }[] }) {
+    const active = cells.filter((cell) => cell.level > 0).length;
+    const scrollRef = React.useRef<HTMLDivElement | null>(null);
+    React.useEffect(() => {
+        const node = scrollRef.current;
+        if (!node) return;
+        const jump = () => {
+            const span = node.scrollWidth - node.clientWidth;
+            const rtl = window.getComputedStyle(node).direction === 'rtl';
+            node.scrollLeft = rtl ? -span : span;
+        };
+        jump();
+        const first = window.setTimeout(jump, 80);
+        const second = window.setTimeout(jump, 400);
+        return () => {
+            window.clearTimeout(first);
+            window.clearTimeout(second);
+        };
+    }, [cells.length]);
+    return <div className="rm-heat">
+        <div className="rm-card-head">
+            <span className="rm-card-title">السنة</span>
+            <span className="rm-card-meta">{active} يوم فيه نشاط</span>
+        </div>
+        <div className="rm-heat-scroll" ref={scrollRef}>
+            <div className="rm-heat-grid" role="img" aria-label={`${active} يوم فيه نشاط في ${new Date().getFullYear()}`}>
+                {cells.map((cell) => <span key={cell.key} className={`rm-heat-cell l${cell.level}${cell.future ? ' future' : ''}`} title={cell.key} />)}
+            </div>
+        </div>
+        <div className="rm-heat-legend">
+            <span className="rm-card-meta">أقل</span>
+            {[0, 1, 2, 3, 4].map((level) => <span key={level} className={`rm-heat-cell l${level}`} />)}
+            <span className="rm-card-meta">أكتر</span>
+        </div>
+    </div>;
+}
+
+/* ---------- session timer ---------- */
+
+function TrackTimer({ track, sessions, owner, minutesToday, minutesWeek }: { track: string; sessions: LiveItem[]; owner: boolean; minutesToday: number; minutesWeek: number }) {
+    const running = runningSession(sessions, track);
+    const [, setTick] = React.useState(0);
+    React.useEffect(() => {
+        if (!running) return;
+        const id = setInterval(() => setTick((value) => value + 1), 30000);
+        return () => clearInterval(id);
+    }, [running ? running.id : '']);
+    const [fix, setFix] = React.useState('');
+    const elapsed = Math.min(MAX_SESSION_MINUTES, elapsedMinutes(running?.start));
+    const today = dayKey(new Date());
+    const capped = sessions.find((item) => item.title === track && (item.badge || '').slice(0, 10) === today && !item.start && minutesOf(item.detail) >= MAX_SESSION_MINUTES);
+
+    const start = () => {
+        const target = edits('sessions');
+        if (!target) return;
+        target.add({ title: track, badge: dayKey(new Date()), start: new Date().toISOString(), detail: '' });
+    };
+    const stop = () => {
+        const target = edits('sessions');
+        if (!target || !running) return;
+        target.update(running.id, { detail: String(Math.max(1, elapsed)), start: null });
+    };
+    const correct = () => {
+        const target = edits('sessions');
+        if (!target || !capped) return;
+        target.update(capped.id, { detail: String(Math.max(1, firstNumber(fix))) });
+        setFix('');
+    };
+
+    return <div className="rm-timer">
+        <button type="button" className={running ? 'rm-timer-btn is-running' : 'rm-timer-btn'} onClick={running ? stop : start} disabled={!owner}>
+            {running ? `وقّف · ${elapsed} د` : 'ابدأ'}
+        </button>
+        <span className="rm-minutes">{`النهاردة ${minutesToday} د · الأسبوع ${minutesWeek} د`}</span>
+        {capped ? <div className="rm-fix">
+            <span className="rm-label">قفلتها متأخر؟ صحّح الدقايق</span>
+            <div className="rm-add-row">
+                <input className="rm-input" inputMode="numeric" value={fix} onChange={(event) => setFix(event.target.value)} placeholder="الدقايق الصح" />
+                <button type="button" className="rm-add" onClick={correct} disabled={!owner || !fix.trim()}>حفظ</button>
+            </div>
+        </div> : null}
+    </div>;
+}
+
+/* ---------- study time ---------- */
+
+function unitText(count: number, one: string, two: string, few: string, many: string): string {
+    if (count === 1) return one;
+    if (count === 2) return two;
+    if (count >= 3 && count <= 10) return `${count} ${few}`;
+    return `${count} ${many}`;
+}
+
+function fmtSpan(seconds: number): string {
+    const total = Math.max(0, Math.round(seconds));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const rest = total % 60;
+    const parts: string[] = [];
+    if (hours > 0) parts.push(unitText(hours, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'));
+    if (minutes > 0) parts.push(unitText(minutes, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة'));
+    if (rest > 0 || parts.length === 0) parts.push(unitText(rest, 'ثانية', 'ثانيتين', 'ثواني', 'ثانية'));
+    return parts.join(' و');
+}
+
+function sessionSeconds(item: LiveItem): number {
+    const began = item.start ? new Date(item.start).getTime() : NaN;
+    const ended = item.end ? new Date(item.end).getTime() : NaN;
+    if (Number.isFinite(began) && Number.isFinite(ended) && ended > began) return Math.round((ended - began) / 1000);
+    return firstNumber(item.detail);
+}
+
+function clockOf(iso?: string): string {
+    if (!iso) return '';
+    const date = new Date(iso);
+    return Number.isFinite(date.getTime()) ? TIME_LABEL.format(date) : '';
+}
+
+function hourMinuteOf(iso?: string): string {
+    if (!iso) return '';
+    const date = new Date(iso);
+    if (!Number.isFinite(date.getTime())) return '';
+    const pad2 = (value: number) => String(value).padStart(2, '0');
+    return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+}
+
+function clockParts(seconds: number): string[] {
+    const safe = Math.max(0, Math.floor(seconds));
+    const pad2 = (value: number) => String(value).padStart(2, '0');
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    const rest = safe % 60;
+    return hours > 0 ? [String(hours), pad2(minutes), pad2(rest)] : [pad2(minutes), pad2(rest)];
+}
+
+/* Hours per day for the last week, summed from the same sessions this page
+   records. The chart stores nothing of its own. */
+function HoursChart({ sessions }: { sessions: LiveItem[] }) {
+    const host = React.useRef<HTMLDivElement | null>(null);
+    const days = React.useMemo(() => {
+        const seconds = new Map<string, number>();
+        sessions.forEach((item) => {
+            if (!isDay(item.badge)) return;
+            const key = (item.badge as string).slice(0, 10);
+            const value = sessionSeconds(item);
+            if (value > 0) seconds.set(key, (seconds.get(key) || 0) + value);
+        });
+        const out: { key: string; label: string; value: number }[] = [];
+        for (let back = 6; back >= 0; back -= 1) {
+            const date = shift(new Date(), -back);
+            const key = dayKey(date);
+            const hours = Math.round(((seconds.get(key) || 0) / 3600) * 10) / 10;
+            out.push({ key, label: String(date.getDate()), value: hours });
+        }
+        return out;
+    }, [sessions]);
+    React.useEffect(() => {
+        const element = host.current;
+        if (!element) return;
+        element.innerHTML = '';
+        let chart: { destroy?: () => void } | null = null;
+        try {
+            chart = new Chart(element, {
+                type: 'bar',
+                height: 132,
+                colors: ['#1B2124'],
+                animate: calmMotion() ? 0 : 1,
+                data: {
+                    labels: days.map((day) => day.label),
+                    datasets: [{ name: 'ساعات', values: days.map((day) => day.value) }]
+                },
+                axisOptions: { xAxisMode: 'tick', hideYAxis: true, xIsSeries: true, xAxisLabelRotation: 0 },
+                barOptions: { spaceRatio: 0.55 },
+                tooltipOptions: { formatTooltipY: (value: number) => `${value} ساعة` }
+            });
+        } catch (error) {
+            chart = null;
+        }
+        return () => {
+            try { chart?.destroy?.(); } catch (error) { /* nothing left to clean */ }
+            element.innerHTML = '';
+        };
+    }, [days]);
+    const total = Math.round(days.reduce((carry, day) => carry + day.value, 0) * 10) / 10;
+    return <div className="rm-card">
+        <div className="rm-card-head">
+            <span className="rm-card-title">ساعات آخر 7 أيام</span>
+            <span className="rm-card-meta">{total > 0 ? `${total} ساعة` : 'لسه فاضي'}</span>
+        </div>
+        {total > 0
+            ? <div className="rm-chart" ref={host} />
+            : <p className="rm-empty">أول ما تسجل جلسة، ساعات كل يوم هتظهر هنا.</p>}
+    </div>;
+}
+
+/* ---------- the in-page assistant ---------- */
+
+/* It answers only from what this page already holds: the lesson he is on, his
+   English days, the gym log, the study sessions and the points total. No key,
+   no network, and it says plainly when it does not understand. */
+type AssistantIntent = 'plan' | 'review' | 'next' | null;
+
+function assistantIntent(text: string): AssistantIntent {
+    const clean = text.trim().toLowerCase();
+    if (!clean) return null;
+    if (/خطط|خطة|خطه|يومي|أعمل إيه|اعمل ايه|مذاكر[ةه]|النهاردة/.test(clean)) return 'plan';
+    if (/راجع|مراجعة|مراجعه|تقدمي|تقدم|حصيلة|إحصائ|احصائ|ساعات/.test(clean)) return 'review';
+    if (/الجاي|جاي|بعد كده|بعدين|التالي|تالي|اللي بعد/.test(clean)) return 'next';
+    return null;
+}
+
+function AssistantCard({ excel, english, gym, studytime, queue, streak, points, planLessons }: {
+    excel: { done: number; total: number; nextNumber: number; nextTitle: string };
+    english: LiveItem[];
+    gym: LiveItem[];
+    studytime: LiveItem[];
+    queue: LiveItem[];
+    streak: { current: number; longest: number };
+    points: { earned: number; possible: number; total: number };
+    planLessons: { item: LiveItem }[];
+}) {
+    const [draft, setDraft] = React.useState('');
+    const [answer, setAnswer] = React.useState('');
+
+    const today = dayKey(new Date());
+    const sentences = english.filter((item) => (item.detail || '').slice(0, 10) === today && item.badge !== 'voice' && item.badge !== 'mistake');
+    const sentencesDone = sentences.filter((item) => item.done === true).length;
+    const englishDays = new Set(english.filter((item) => isDay(item.detail)).map((item) => (item.detail as string).slice(0, 10))).size;
+    const hours = React.useMemo(() => {
+        const seconds = new Map<string, number>();
+        studytime.forEach((item) => {
+            if (!isDay(item.badge)) return;
+            const key = (item.badge as string).slice(0, 10);
+            const value = sessionSeconds(item);
+            if (value > 0) seconds.set(key, (seconds.get(key) || 0) + value);
+        });
+        let total = 0;
+        for (let back = 6; back >= 0; back -= 1) total += seconds.get(dayKey(shift(new Date(), -back))) || 0;
+        return Math.round((total / 3600) * 10) / 10;
+    }, [studytime]);
+    const queued = React.useMemo(() => {
+        const next = new Map<string, string>();
+        queue.filter((item) => item.done !== true).forEach((item) => {
+            const track = String(item.detail ?? '');
+            if (track && !next.has(track)) next.set(track, String(item.title ?? ''));
+        });
+        return [...next.entries()].slice(0, 3);
+    }, [queue]);
+
+    const planText = () => {
+        const next = planLessons.slice(0, 3).map((entry) => Number(String(entry.item.id).slice(1))).filter((value) => Number.isFinite(value));
+        const lines: string[] = [];
+        lines.push(`خطة النهاردة: ابدأ بالحلقة ${excel.nextNumber}${excel.nextTitle ? ` — ${excel.nextTitle}` : ''}، وانت خلصت ${excel.done} من ${excel.total}.`);
+        if (next.length > 1) lines.push(`وبعدها الحلقة ${next.slice(1).join(' والحلقة ')}.`);
+        if (sentences.length === 0) lines.push('ومفيش جمل إنجليزي متسجلة النهاردة — سجّل 5 جمل.');
+        else if (sentencesDone < sentences.length) lines.push(`فاضل ${sentences.length - sentencesDone} جملة إنجليزي من ${sentences.length}.`);
+        else lines.push('وجمل الإنجليزي خلصت النهاردة.');
+        if (isTrainingDay(gym, new Date())) lines.push('وعندك تمرين جيم النهاردة.');
+        lines.push(hours > 0 ? `ساعات الأسبوع: ${hours} ساعة.` : 'ساعات الأسبوع لسه صفر — شغّل مؤقت Study Time وانت بتذاكر.');
+        return lines.join(' ');
+    };
+
+    const reviewText = () => {
+        const share = excel.total > 0 ? Math.round((excel.done / excel.total) * 100) : 0;
+        return `راجع تقدمي: إكسل ${excel.done} من ${excel.total} حلقة (${share}%). إنجليزي ${englishDays} يوم مسجل. جيم ${gym.length} جلسة. آخر 7 أيام مذاكرة ${hours} ساعة. سلسلة ${streak.current} يوم، وأطول سلسلة ${streak.longest}. إجمالي ${points.total} نقطة، والنهاردة ${points.earned} من ${points.possible}.`;
+    };
+
+    const nextText = () => {
+        const lines: string[] = [`إيه الجاي: الحلقة ${excel.nextNumber}${excel.nextTitle ? ` — ${excel.nextTitle}` : ''}.`];
+        if (queued.length) lines.push(`وفي الطابور: ${queued.map(([track, title]) => `${title} (${track})`).join('، ')}.`);
+        if (planLessons.length > 1) lines.push(`وبعدها الحلقة ${planLessons.slice(1, 3).map((entry) => Number(String(entry.item.id).slice(1))).join(' والحلقة ')}.`);
+        if (hours === 0) lines.push('وأول حاجة تعملها: ابدأ مؤقت Study Time.');
+        return lines.join(' ');
+    };
+
+    const reply = (intent: AssistantIntent) => {
+        if (intent === 'plan') return planText();
+        if (intent === 'review') return reviewText();
+        if (intent === 'next') return nextText();
+        return 'مش فاهم السؤال ده، ومش هخترع إجابة. جرّب واحد من التلاتة: خطط يومي، راجع تقدمي، أو إيه الجاي.';
+    };
+
+    const ask = (text: string) => {
+        setAnswer(reply(assistantIntent(text)));
+    };
+
+    return <div className="rm-card rm-assistant">
+        <div className="rm-card-head">
+            <span className="rm-card-title">المساعد</span>
+            <span className="rm-card-meta">من بيانات الصفحة</span>
+        </div>
+        <div className="rm-assist-actions">
+            <button type="button" className="rm-track-chip" onClick={() => ask('خطط يومي')}>خطط يومي</button>
+            <button type="button" className="rm-track-chip" onClick={() => ask('راجع تقدمي')}>راجع تقدمي</button>
+            <button type="button" className="rm-track-chip" onClick={() => ask('إيه الجاي')}>إيه الجاي</button>
+            <a className="rm-friday" href="https://wa.me/16508702892" target="_blank" rel="noopener noreferrer">اسأل فرايدي</a>
+        </div>
+        <div className="rm-add-row">
+            <input
+                className="rm-input"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                onKeyDown={(event) => { if (event.key === 'Enter' && draft.trim()) { ask(draft); setDraft(''); } }}
+                placeholder="اكتب: خطط يومي / راجع تقدمي / إيه الجاي"
+            />
+            <button type="button" className="rm-add" onClick={() => { ask(draft); setDraft(''); }}>اسأل</button>
+        </div>
+        {answer ? <p className="rm-story-note">{answer}</p> : <p className="rm-story-note">دوس زرار أو اكتب سؤالك، والجواب هيتحسب من اللي على الصفحة.</p>}
+    </div>;
+}
+
+function StudyTimePage({ owner, sessions }: { owner: boolean; sessions: LiveItem[] }) {
+    const running = sessions.find((item) => !!item.start && !item.end);
+    const finished = React.useMemo(() => sessions
+        .filter((item) => !!item.start && !!item.end && sessionSeconds(item) > 0)
+        .sort((a, b) => new Date(b.start as string).getTime() - new Date(a.start as string).getTime()), [sessions]);
+    const today = dayKey(new Date());
+    const todaySessions = finished.filter((item) => (item.badge || '').slice(0, 10) === today);
+    const todaySeconds = todaySessions.reduce((sum, item) => sum + sessionSeconds(item), 0);
+
+    const [, setTick] = React.useState(0);
+    React.useEffect(() => {
+        if (!running) return;
+        const id = setInterval(() => setTick((value) => value + 1), 1000);
+        return () => clearInterval(id);
+    }, [running ? running.id : '']);
+
+    const startedAt = running ? new Date(running.start as string).getTime() : 0;
+    const elapsedSeconds = running && Number.isFinite(startedAt) ? Math.max(0, (Date.now() - startedAt) / 1000) : 0;
+
+    const start = () => {
+        const target = edits('studytime');
+        if (!target || running) return;
+        target.add({ title: 'study', badge: dayKey(new Date()), start: new Date().toISOString(), detail: '' });
+    };
+    const stop = () => {
+        const target = edits('studytime');
+        if (!target || !running) return;
+        const began = new Date(running.start as string);
+        const ended = new Date();
+        const seconds = Math.max(1, Math.round((ended.getTime() - began.getTime()) / 1000));
+        target.update(running.id, { end: ended.toISOString(), detail: String(seconds), badge: dayKey(began) });
+    };
+    const remove = (id: string) => {
+        const target = edits('studytime');
+        if (target) target.remove(id);
+    };
+
+    return <>
+        <SectionNav />
+        <Header
+            title="Study Time"
+            fact={todaySeconds > 0 ? `${fmtSpan(todaySeconds)} النهاردة` : 'لسه مفيش وقت النهاردة'}
+            intro="دوس ابدأ لما تقعد تذاكر، ووقّف لما تقوم. الوقت بيتحسب لوحده."
+        />
+
+        <div className="rm-card">
+            <div className="rm-card-head">
+                <span className="rm-card-title">{running ? 'شغال دلوقتي' : 'جاهز تبدأ؟'}</span>
+                <span className="rm-card-meta">{running ? `بدأت ${clockOf(running.start)}` : 'الوقت هيبدأ من الصفر'}</span>
+            </div>
+            <div className={running ? 'rm-clock is-running' : 'rm-clock'} dir="ltr" aria-live="off">
+                {clockParts(elapsedSeconds).map((part, index) => <React.Fragment key={index}>
+                    {index > 0 ? <span className="rm-clock-sep">:</span> : null}
+                    <span className="rm-clock-part"><Ticker text={part} /></span>
+                </React.Fragment>)}
+            </div>
+            <button type="button" className={running ? 'rm-timer-big is-running' : 'rm-timer-big'} onClick={running ? stop : start} disabled={!owner}>
+                {running ? 'وقّف' : 'ابدأ'}
+            </button>
+            {!owner ? <span className="rm-status">الحفظ بيتاح لما تفتح الصفحة بحسابك.</span> : null}
+        </div>
+
+        <div className="rm-card">
+            <div className="rm-card-head">
+                <span className="rm-card-title">الجلسات</span>
+                <span className="rm-card-meta">{finished.length ? `${finished.length} جلسة` : 'لسه فاضي'}</span>
+            </div>
+            {finished.length === 0
+                ? <p className="rm-empty">أول ما تبدأ وتوقّف، الجلسة هتظهر هنا بالوقت اللي قعدته.</p>
+                : <div className="rm-list">{finished.map((item, index) => <div className={index === finished.length - 1 ? 'rm-row-wrap is-last' : 'rm-row-wrap'} key={item.id}>
+                    <div className="rm-session">
+                        <span className="rm-session-range">
+                            <bdi>{(item.badge || '').slice(0, 10) === today ? 'النهاردة' : dayLabel(item.badge)}</bdi>
+                            <bdi className="rm-session-times" dir="ltr">{`${hourMinuteOf(item.start)} – ${hourMinuteOf(item.end)}`}</bdi>
+                        </span>
+                        <span className="rm-session-dur">{fmtSpan(sessionSeconds(item))}</span>
+                    </div>
+                    {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                </div>)}</div>}
+        </div>
+
+        <div className="rm-card">
+            <div className="rm-card-head">
+                <span className="rm-card-title">مجموع النهاردة</span>
+                <span className="rm-card-meta">{dayLabel(dayKey(new Date()))}</span>
+            </div>
+            <div className="rm-total-row">
+                <div className="rm-total">
+                    <span className="rm-total-value">{fmtSpan(todaySeconds)}</span>
+                    <span className="rm-label">{todaySessions.length ? `${todaySessions.length} جلسة` : 'مفيش جلسات'}</span>
+                </div>
+                <Figure name="slow" className="rm-fig-total" />
+            </div>
+        </div>
+
+        <HoursChart sessions={finished} />
+    </>;
+}
+
+/* ---------- lesson quiz ---------- */
+
+function Quiz({ lessonId, questions, answers, owner }: { lessonId: string; questions: LiveItem[]; answers: LiveItem[]; owner: boolean }) {
+    const [open, setOpen] = React.useState(false);
+    const mine = React.useMemo(() => {
+        const map = new Map<string, LiveItem>();
+        answers.forEach((item) => map.set(item.title || '', item));
+        return map;
+    }, [answers]);
+    if (questions.length === 0) return <span className="rm-quiz-state">الأسئلة لسه</span>;
+
+    const wrong = questions.filter((question) => mine.get(question.id)?.badge === 'wrong').length;
+    const pick = (question: LiveItem, index: number) => {
+        const target = edits('answers');
+        if (!target) return;
+        const right = typeof question.answer === 'number' && question.answer === index;
+        const existing = mine.get(question.id);
+        const props = { title: question.id, detail: String(index), badge: right ? 'right' : 'wrong', note: dayKey(new Date()) };
+        if (existing) target.update(existing.id, props);
+        else target.add(props);
+    };
+
+    return <div className="rm-quiz">
+        <button type="button" className="rm-quiz-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
+            {`كويز · ${questions.length} سؤال${wrong ? ` · غلطت في ${wrong}` : ''}`}
+        </button>
+        {open ? <div className="rm-quiz-body">
+            {questions.map((question) => {
+                const picked = mine.get(question.id);
+                const opts = Array.isArray(question.opts) ? question.opts : [];
+                return <div key={question.id} className="rm-quiz-q">
+                    <span className="rm-quiz-text">{question.title}</span>
+                    <div className="rm-opts">
+                        {opts.map((opt, index) => {
+                            const chosen = !!picked && firstNumber(picked.detail) === index;
+                            const right = typeof question.answer === 'number' && question.answer === index;
+                            const cls = picked ? (right ? 'rm-opt is-right' : chosen ? 'rm-opt is-wrong' : 'rm-opt') : 'rm-opt';
+                            return <button key={index} type="button" className={cls} disabled={!owner} onClick={() => pick(question, index)}>{opt}</button>;
+                        })}
+                    </div>
+                    {picked ? <span className="rm-quiz-state">{picked.badge === 'right' ? 'صح' : 'غلط — الصح متعلّم'}</span> : null}
+                </div>;
+            })}
+            <span className="rm-card-meta">{`درس ${lessonId}`}</span>
+        </div> : null}
+    </div>;
+}
+
+/* ---------- monthly target ---------- */
+
+const DEFAULT_TARGETS: { key: string; label: string; target: number; days: number }[] = [
+    { key: 'excel', label: 'دروس إكسل', target: 67, days: 17 },
+    { key: 'english', label: 'أيام إنجليزي', target: 30, days: 30 },
+    { key: 'gym', label: 'جلسات جيم', target: 12, days: 30 },
+];
+
+function Targets({ items, values, owner }: { items: LiveItem[]; values: Record<string, number>; owner: boolean }) {
+    const [editing, setEditing] = React.useState('');
+    const [draft, setDraft] = React.useState<{ target: string; deadline: string }>({ target: '', deadline: '' });
+    const recordOf = (key: string) => items.find((item) => item.title === key);
+
+    const save = (key: string, fallback: { target: number; days: number }) => {
+        const target = edits('targets');
+        if (!target) return;
+        const value = firstNumber(draft.target) || fallback.target;
+        const deadline = isDay(draft.deadline) ? draft.deadline : dayKey(shift(new Date(), fallback.days));
+        const existing = recordOf(key);
+        const props = { title: key, detail: String(value), badge: deadline };
+        if (existing) target.update(existing.id, props);
+        else target.add(props);
+        setEditing('');
+    };
+
+    return <div className="rm-targets">
+        {DEFAULT_TARGETS.map((row) => {
+            const record = recordOf(row.key);
+            const target = record ? firstNumber(record.detail) || row.target : row.target;
+            const deadline = record && isDay(record.badge) ? (record.badge as string) : dayKey(shift(new Date(), row.days));
+            const done = values[row.key] || 0;
+            const share = target > 0 ? Math.min(1, done / target) : 0;
+            const deadlineDay = dayOf(deadline);
+            const left = deadlineDay ? Math.max(0, Math.round((deadlineDay.getTime() - new Date().setHours(0, 0, 0, 0)) / 86400000)) : 0;
+            return <div key={row.key} className="rm-target">
+                <div className="rm-track-head">
+                    <span className="rm-track-name">{row.label}</span>
+                    <span className="rm-track-value">{`${done} من ${target}`}</span>
+                </div>
+                <div className="rm-bar"><span style={{ width: `${Math.round(share * 100)}%` }} /></div>
+                <div className="rm-target-foot">
+                    <span className="rm-card-meta">{`${left} يوم فاضل · لحد ${dayLabel(deadline)}`}</span>
+                    <button type="button" className="rm-link-btn" onClick={() => {
+                        setEditing(editing === row.key ? '' : row.key);
+                        setDraft({ target: String(target), deadline });
+                    }}>{editing === row.key ? 'إلغاء' : 'عدّل'}</button>
+                </div>
+                {editing === row.key ? <div className="rm-target-edit">
+                    <label className="rm-field">
+                        <span className="rm-label">الهدف</span>
+                        <input className="rm-input" inputMode="numeric" value={draft.target} onChange={(event) => setDraft({ ...draft, target: event.target.value })} />
+                    </label>
+                    <label className="rm-field">
+                        <span className="rm-label">آخر ميعاد</span>
+                        <input className="rm-input" type="date" value={draft.deadline} onChange={(event) => setDraft({ ...draft, deadline: event.target.value })} />
+                    </label>
+                    <button type="button" className="rm-save" onClick={() => save(row.key, row)} disabled={!owner}>حفظ الهدف</button>
+                </div> : null}
+            </div>;
+        })}
+    </div>;
+}
+
+/* ---------- resources ---------- */
+
+function Resources({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const [track, setTrack] = React.useState('excel');
+    const [title, setTitle] = React.useState('');
+    const [url, setUrl] = React.useState('');
+    const [note, setNote] = React.useState('');
+    const [status, setStatus] = React.useState('');
+    const mine = items.filter((item) => (item.detail || 'excel') === track);
+
+    const add = () => {
+        const name = title.trim();
+        if (!name) { setStatus('اكتب اسم الحاجة الأول'); return; }
+        const target = edits('resources');
+        if (!target) { setStatus('الحفظ مش متاح هنا'); return; }
+        target.add({ title: name, detail: track, url: url.trim(), note: note.trim() });
+        setTitle('');
+        setUrl('');
+        setNote('');
+        setStatus('اتحفظ');
+    };
+    const remove = (id: string) => {
+        const target = edits('resources');
+        if (target) target.remove(id);
+    };
+
+    return <div className="rm-card">
+        <label className="rm-field">
+            <span className="rm-label">المسار</span>
+            <select className="rm-input" value={track} onChange={(event) => setTrack(event.target.value)}>
+                {TRACKS.map((row) => <option key={row.key} value={row.key}>{row.name}</option>)}
+            </select>
+        </label>
+
+        {mine.length === 0 ? <p className="rm-empty">مفيش حاجة محفوظة هنا لسه.</p> : <div className="rm-res">
+            {mine.map((item) => <div key={item.id} className="rm-res-row">
+                <div className="rm-row-body">
+                    {item.url && /^https?:\/\//.test(item.url)
+                        ? <a className="rm-res-title" href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
+                        : <span className="rm-res-title">{item.title}</span>}
+                    {item.note ? <span className="rm-meta">{item.note}</span> : null}
+                </div>
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+            </div>)}
+        </div>}
+
+        <div className="rm-form">
+            <label className="rm-field">
+                <span className="rm-label">الاسم</span>
+                <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="كورس، ملف PDF، لينك" />
+            </label>
+            <label className="rm-field">
+                <span className="rm-label">لينك (اختياري)</span>
+                <input className="rm-input" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://" inputMode="url" />
+            </label>
+            <label className="rm-field">
+                <span className="rm-label">ملاحظة (اختياري)</span>
+                <input className="rm-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder="ليه محفوظ" />
+            </label>
+            <div className="rm-actions">
+                <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف للمكتبة</button>
+                {status ? <span className="rm-status">{status}</span> : null}
+            </div>
+        </div>
+    </div>;
+}
+
+
+/* ---------- points ---------- */
+
+const POINTS = {
+    mosque: 5,
+    home: 3,
+    sunnah: 1,
+    witr: 1,
+    wird: 5,
+    lesson: 5,
+    englishSentences: 3,
+    englishVoice: 5,
+    jsSession: 5,
+    gym: 10,
+    kahf: 5,
+    azkar: 2,
+    family: 3,
+    exam: 10,
+};
+
+const FARD_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+const SUNNAH_KEYS = ['s-fajr', 's-dhuhr-before', 's-dhuhr-after', 's-maghrib', 's-isha'];
+const AZKAR_KEYS = ['azkar-am', 'azkar-pm'];
+
+function prayerPoints(record?: LiveItem): number {
+    if (!record) return 0;
+    let total = 0;
+    FARD_KEYS.forEach((key) => {
+        const state = String(record[key] ?? '');
+        if (state === 'mosque') total += POINTS.mosque;
+        else if (state === 'home') total += POINTS.home;
+    });
+    SUNNAH_KEYS.forEach((key) => {
+        if (String(record[key] ?? '') === '1') total += POINTS.sunnah;
+    });
+    if (String(record.witr ?? '') === '1') total += POINTS.witr;
+    AZKAR_KEYS.forEach((key) => {
+        if (String(record[key] ?? '') === '1') total += POINTS.azkar;
+    });
+    return total;
+}
+
+function usePoints(input: {
+    lessons: { item: LiveItem }[];
+    english: LiveItem[];
+    gym: LiveItem[];
+    sessions: LiveItem[];
+    prayerlog: LiveItem[];
+    wirdlog: LiveItem[];
+    kahflog: LiveItem[];
+    familylog: LiveItem[];
+    examlog: LiveItem[];
+    examPossible: boolean;
+    scheduledLessons: number;
+}) {
+    const { lessons, english, gym, sessions, prayerlog, wirdlog, kahflog, familylog, examlog, examPossible, scheduledLessons } = input;
+    return React.useMemo(() => {
+        const perDay = new Map<string, number>();
+        const add = (key: string, amount: number) => {
+            if (!key || amount <= 0) return;
+            perDay.set(key, (perDay.get(key) || 0) + amount);
+        };
+        lessons.forEach(({ item }) => {
+            if (item.done === true && isDay(item.badge)) add((item.badge as string).slice(0, 10), POINTS.lesson);
+        });
+        const gymDays = new Set<string>();
+        gym.forEach((item) => {
+            if (isDay(item.badge)) gymDays.add((item.badge as string).slice(0, 10));
+        });
+        gymDays.forEach((key) => add(key, POINTS.gym));
+        const voiceDays = new Set<string>();
+        const sentences = new Map<string, { total: number; done: number }>();
+        english.forEach((item) => {
+            if (!isDay(item.detail)) return;
+            const key = (item.detail as string).slice(0, 10);
+            if (item.badge === 'voice') {
+                voiceDays.add(key);
+                return;
+            }
+            if (item.badge === 'mistake') return;
+            const row = sentences.get(key) || { total: 0, done: 0 };
+            row.total += 1;
+            if (item.done === true) row.done += 1;
+            sentences.set(key, row);
+        });
+        const sessionDays = new Map<string, Set<string>>();
+        sessions.forEach((item) => {
+            if (!isDay(item.badge) || minutesOf(item.detail) <= 0) return;
+            const key = (item.badge as string).slice(0, 10);
+            const titles = sessionDays.get(key) || new Set<string>();
+            titles.add(item.title || '');
+            sessionDays.set(key, titles);
+        });
+        sessionDays.forEach((titles, key) => {
+            if (titles.has('english')) voiceDays.add(key);
+        });
+        voiceDays.forEach((key) => add(key, POINTS.englishVoice));
+        sentences.forEach((row, key) => {
+            if (row.total >= 5 && row.done >= row.total) add(key, POINTS.englishSentences);
+        });
+        sessionDays.forEach((titles, key) => {
+            if (titles.has('javascript')) add(key, POINTS.jsSession);
+        });
+        prayerlog.forEach((item) => {
+            if (isDay(item.badge)) add((item.badge as string).slice(0, 10), prayerPoints(item));
+        });
+        wirdlog.forEach((item) => {
+            if (isDay(item.badge)) add((item.badge as string).slice(0, 10), POINTS.wird);
+        });
+        kahflog.forEach((item) => {
+            if (isDay(item.badge)) add((item.badge as string).slice(0, 10), POINTS.kahf);
+        });
+        familylog.forEach((item) => {
+            if (isDay(item.badge)) add((item.badge as string).slice(0, 10), POINTS.family);
+        });
+        examlog.forEach((item) => {
+            const score = firstNumber(item.detail);
+            const total = firstNumber(item.note);
+            if (isDay(item.badge) && total > 0 && score >= Math.ceil(total * 0.7)) {
+                add((item.badge as string).slice(0, 10), POINTS.exam);
+            }
+        });
+        const total = [...perDay.values()].reduce((sum, value) => sum + value, 0);
+        const today = dayKey(new Date());
+        const earned = perDay.get(today) || 0;
+        const possible = POINTS.mosque * FARD_KEYS.length + POINTS.sunnah * SUNNAH_KEYS.length + POINTS.witr + POINTS.wird
+            + scheduledLessons * POINTS.lesson + POINTS.englishSentences + POINTS.englishVoice + POINTS.jsSession
+            + (isTrainingDay(gym, new Date()) ? POINTS.gym : 0)
+            + (new Date().getDay() === 5 ? POINTS.kahf + POINTS.family : 0)
+            + POINTS.azkar * AZKAR_KEYS.length
+            + (examPossible ? POINTS.exam : 0);
+        return { total, earned, possible, perDay };
+    }, [lessons, english, gym, sessions, prayerlog, wirdlog, kahflog, familylog, examlog, examPossible, scheduledLessons]);
+}
+
+function PointsStrip({ earned, possible }: { earned: number; possible: number }) {
+    const counted = useCountUp(earned);
+    const share = possible > 0 ? Math.min(100, Math.round((earned / possible) * 100)) : 0;
+    return <div className="rm-points-strip">
+        <div className="rm-points-strip-head">
+            <span className="rm-points-strip-label">نقط النهاردة</span>
+            <span className="rm-points-strip-value">{earned > possible ? `${counted} نقط · خطة اليوم ${possible}` : `${counted} من ${possible}`}</span>
+        </div>
+        <span className="rm-points-bar" role="img" aria-label={`${earned} من ${possible} نقط`}>
+            <span className="rm-points-fill" style={{ width: `${share}%` }} />
+        </span>
+        <Figure name="stack" className="rm-fig-points" />
+    </div>;
+}
+
+/* ---------- prayer times (Tanta, Egyptian General Authority of Survey) ---------- */
+
+const PRAYER_LAT = 30.7865;
+const PRAYER_LNG = 31.0004;
+const PRAYER_TZ = 'Africa/Cairo';
+
+const dsin = (deg: number) => Math.sin((deg * Math.PI) / 180);
+const dcos = (deg: number) => Math.cos((deg * Math.PI) / 180);
+const dtan = (deg: number) => Math.tan((deg * Math.PI) / 180);
+const darcsin = (x: number) => (Math.asin(x) * 180) / Math.PI;
+const darccos = (x: number) => (Math.acos(x) * 180) / Math.PI;
+const darctan2 = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
+const fixAngle = (a: number) => ((a % 360) + 360) % 360;
+const fixHour = (a: number) => ((a % 24) + 24) % 24;
+
+function julianDay(year: number, month: number, day: number) {
+    let y = year;
+    let m = month;
+    if (m <= 2) {
+        y -= 1;
+        m += 12;
+    }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+}
+
+function prayerTimesFor(civil: { year: number; month: number; day: number }) {
+    try {
+        const baseJd = julianDay(civil.year, civil.month, civil.day) - PRAYER_LNG / (15 * 24);
+        const sunAt = (dayFraction: number) => {
+            const D = baseJd + dayFraction - 2451545.0;
+            const g = fixAngle(357.529 + 0.98560028 * D);
+            const q = fixAngle(280.459 + 0.98564736 * D);
+            const L = fixAngle(q + 1.915 * dsin(g) + 0.02 * dsin(2 * g));
+            const e = 23.439 - 0.00000036 * D;
+            const RA = fixHour(darctan2(dcos(e) * dsin(L), dcos(L)) / 15);
+            const eqt = q / 15 - RA;
+            const decl = darcsin(dsin(e) * dsin(L));
+            return { decl, eqt };
+        };
+        const hourAngle = (angle: number, decl: number) => {
+            const value = (-dsin(angle) - dsin(decl) * dsin(PRAYER_LAT)) / (dcos(decl) * dcos(PRAYER_LAT));
+            if (!Number.isFinite(value) || value < -1 || value > 1) return null;
+            return darccos(value) / 15;
+        };
+        const start = sunAt(0);
+        let noonUT = 12 - PRAYER_LNG / 15 - start.eqt;
+        const solve = (angle: number, direction: number) => {
+            let estimate = noonUT + direction * (hourAngle(angle, start.decl) || 0);
+            for (let pass = 0; pass < 2; pass += 1) {
+                const sun = sunAt(estimate / 24);
+                const noon = 12 - PRAYER_LNG / 15 - sun.eqt;
+                const span = hourAngle(angle, sun.decl);
+                if (span === null) return null;
+                noonUT = noon;
+                estimate = noon + direction * span;
+            }
+            return estimate;
+        };
+        const fajr = solve(19.5, -1);
+        const rise = solve(0.833, -1);
+        const asrAngle = -darctan2(1, 1 + dtan(Math.abs(PRAYER_LAT - start.decl)));
         const asr = solve(asrAngle, 1);
         const isha = solve(17.5, 1);
         const sunset = solve(0.833, 1);
@@ -1819,9 +3478,43 @@ function PrayersCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
 
 type QuranAyah = { s: number; a: number; t: string; b?: number };
 
-const QURAN_PAGES: QuranAyah[][] = (QURAN as { pages: QuranAyah[][] }).pages;
-const QURAN_SURAHS: string[] = (QURAN as { surahs: string[] }).surahs;
-const WIRD_PAGES = QURAN_PAGES.length || 604;
+/* The whole mushaf is 1.5 MB, and the page shows two pages a day. It is a
+   separate chunk fetched once the page is idle, so it never delays the page. */
+let QURAN_PAGES: QuranAyah[][] = [];
+let QURAN_SURAHS: string[] = [];
+let WIRD_PAGES = 604;
+let KAHF_AYAHS: QuranAyah[] = [];
+let quranLoading: Promise<unknown> | null = null;
+const quranListeners = new Set<() => void>();
+
+function loadQuran() {
+    if (quranLoading) return quranLoading;
+    quranLoading = import('./quran.json').then((mod) => {
+        const data = ((mod as { default?: unknown }).default || mod) as { pages: QuranAyah[][]; surahs: string[] };
+        QURAN_PAGES = data.pages || [];
+        QURAN_SURAHS = data.surahs || [];
+        WIRD_PAGES = QURAN_PAGES.length || 604;
+        KAHF_AYAHS = QURAN_PAGES.flat().filter((ayah) => ayah.s === 18);
+        quranListeners.forEach((notify) => notify());
+    }).catch(() => {});
+    return quranLoading;
+}
+
+function useQuranText() {
+    const [, bump] = React.useState(0);
+    React.useEffect(() => {
+        const notify = () => bump((n) => n + 1);
+        quranListeners.add(notify);
+        const idle = (window as unknown as { requestIdleCallback?: (fn: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+        const handle = idle ? idle(() => { loadQuran(); }, { timeout: 2500 }) : window.setTimeout(() => { loadQuran(); }, 1200);
+        return () => {
+            quranListeners.delete(notify);
+            const cancel = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+            if (idle && cancel) cancel(handle);
+            else window.clearTimeout(handle);
+        };
+    }, []);
+}
 const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
@@ -2171,7 +3864,6 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
 
 /* ---------- friday: surat al-kahf ---------- */
 
-const KAHF_AYAHS = QURAN_PAGES.flat().filter((ayah) => ayah.s === 18);
 
 function KahfText() {
     let previous = 0;
@@ -3284,6 +4976,7 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
 }
 
 export function App() {
+    useQuranText();
     const context = api.useFileContext ? api.useFileContext() : { ready: true, isOwnerUser: false };
     const owner = context.isOwnerUser === true;
     const here = useLocation();
@@ -3402,4 +5095,4 @@ export function App() {
         </Routes>
         <Closing>الصفحة بتحفظ علّمك لوحدها. الحلقات والمدة اتأكدت من صفحة الكورس 10 ديسمبر 2026.</Closing>
     </FileCard>;
-                                                                           }
+}
