@@ -3474,14 +3474,14 @@ function Dashboard() {
     }, []);
 
     return <FileCard lang="ar" dir="rtl">
-        {atHome ? <HeroRobot /> : null}
-        <div className="rm-dedication">اللهم صلِّ وسلم وبارك على سيدنا محمد</div>
         <div className="rm-id">
             <span className="rm-mark" aria-hidden="true">RM</span>
             <span className="rm-names">
                 <span className="rm-name-lat" lang="en">Rabea Mahmoud</span>
             </span>
         </div>
+        {atHome ? <HeroRobot /> : null}
+        <div className="rm-dedication">اللهم صلِّ وسلم وبارك على سيدنا محمد</div>
         <nav className="file-nav" aria-label="الصفحات">
             <NavLink to="/" end>النهاردة</NavLink>
             <NavLink to="/tracks">مساراتي</NavLink>
