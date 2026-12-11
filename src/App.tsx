@@ -3103,6 +3103,26 @@ function GymPage({ owner, gym, plan }: {
     </>;
 }
 
+const TRACK_PLACES = [
+    { id: 'place-excel', label: 'إكسل' },
+    { id: 'place-pbi', label: 'Power BI' },
+    { id: 'place-tableau', label: 'Tableau' },
+    { id: 'place-sql', label: 'SQL' },
+    { id: 'place-python', label: 'Python' },
+];
+
+/* One row of chips that jumps to each place inside داتا أناليسيس. Buttons, not
+   hash links, because the page routes on the hash. */
+function PlaceJumps() {
+    const jump = (id: string) => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    return <div className="rm-place-jumps" role="navigation" aria-label="أماكن المسار">
+        {TRACK_PLACES.map((place) => <button key={place.id} type="button" onClick={() => jump(place.id)}>{place.label}</button>)}
+    </div>;
+}
+
 function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz, answers, targets, resources, queue, exam, streak, owner }: {
     excel: ReturnType<typeof useExcel>;
     english: LiveItem[];
@@ -3192,8 +3212,10 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
                 المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: <bdi>إكسل</bdi> ثم <bdi>Power BI</bdi> ثم <bdi>Tableau</bdi> (اختياري) ثم <bdi>SQL</bdi> ثم <bdi>Python</bdi>.
             </Paragraph>
             <Caption>إكسل هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.</Caption>
+            <PlaceJumps />
         </Group>
 
+        <div id="place-excel" className="rm-anchor" />
         <Group label="1 · فيه كورس كامل" heading="إكسل">
             <Paragraph>
                 الحلقات والمدة من صفحة الكورس على <bdi>Tera Courses</bdi>، والترتيب زي بلاي ليست يوتيوب. <TextLink href="https://www.youtube.com/playlist?list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-">افتح البلاي ليست</TextLink>
@@ -3214,6 +3236,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
             </Group>;
         })}
 
+        <div id="place-pbi" className="rm-anchor" />
         <Group label="2 · لسه ما بدأتش" heading="Power BI">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">مكان كورسات Power BI</span>
@@ -3221,6 +3244,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
             </div>
         </Group>
 
+        <div id="place-tableau" className="rm-anchor" />
         <Group label="3 · اختياري" heading="Tableau">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">مكان كورسات Tableau · اختياري</span>
@@ -3228,6 +3252,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
             </div>
         </Group>
 
+        <div id="place-sql" className="rm-anchor" />
         <Group label="4 · لسه ما بدأتش" heading="SQL">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">مكان كورسات SQL</span>
@@ -3235,6 +3260,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
             </div>
         </Group>
 
+        <div id="place-python" className="rm-anchor" />
         <Group label="5 · لسه ما بدأتش" heading="Python">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">مكان كورسات Python</span>
