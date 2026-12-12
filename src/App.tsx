@@ -2362,8 +2362,8 @@ const PRAYER_TZ = 'Africa/Cairo';
 const dsin = (deg: number) => Math.sin((deg * Math.PI) / 180);
 const dcos = (deg: number) => Math.cos((deg * Math.PI) / 180);
 const dtan = (deg: number) => Math.tan((deg * Math.PI) / 180);
-const darcsin = (x: number) => (Math.asin(x) * 180) / Math.PI;const darccos = (x: number) => (Math.acos(x) * 180) / Math.PI;
-const darctan2 = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
+const darcsin = (x: number) => (Math.asin(x) * 180) / Math.PI;
+const darccos = (x: number) => (Math.acos(x) * 180) / Math.PI;const darctan2 = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
 const fixAngle = (a: number) => ((a % 360) + 360) % 360;
 const fixHour = (a: number) => ((a % 24) + 24) % 24;
 
@@ -3310,6 +3310,7 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
     return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "")} aria-label={t("أهلاً")}>
         {full ? <p className="rm-hero-hi" dir="ltr">Hi Rabe3</p> : null}
         <div className="rm-hero-stage">
+            <img className="rm-hero-poster" src={ROBOT_ART.study} alt="" aria-hidden="true" />
             <div className="rm-hero-3d" aria-hidden="true">
                 <canvas className="rm-hero-canvas" ref={canvasRef} />
             </div>
