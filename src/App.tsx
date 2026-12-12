@@ -690,7 +690,19 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
     const isGreen = (week: JsWeek) => week.items.length > 0
         && (weeks[String(week.week)] === true || week.items.every((item) => ticks[item.id] === true));
 
+    const earnedWeeks = weekList.filter((week) => week.items.length > 0 && week.items.every((item) => ticks[item.id] === true));
+    const xp = earnedWeeks.length * 100;
+    const level = 1 + Math.floor(earnedWeeks.length / 3);
     return <>
+        <div className="rm-js-rewards" style={{ border: '1px solid var(--rm-mist)', borderRadius: 16, background: 'var(--rm-paper)', padding: 14, marginBottom: 10, display: 'grid', gap: 8 }}>
+            <strong>إنجازات JavaScript</strong>
+            <div aria-live="polite" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px' }}>
+                <span>المستوى <bdi>{level}</bdi></span>
+                <span><bdi>{xp} XP</bdi></span>
+                <span><bdi>{earnedWeeks.length}</bdi> شارات</span>
+            </div>
+            <small>كل أسبوع كامل = 100 XP. مستوى جديد كل 3 أسابيع.</small>
+        </div>
         <div style={{ border: '1px solid var(--rm-mist)', borderRadius: 16, background: 'var(--rm-card)', padding: 12, marginBottom: 14 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {weekList.map((week) => {
@@ -751,6 +763,11 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
                     <span style={{ fontSize: 13, color: 'var(--rm-slate)' }}>الحلقات <bdi dir="ltr">{`${week.from}-${week.to}`}</bdi></span>
                     <span style={{ marginInlineStart: 'auto', fontSize: 13, fontWeight: green ? 600 : 400, color: green ? 'var(--rm-mint-deep)' : 'var(--rm-slate)' }}><bdi dir="ltr">{`${ticked} / ${week.items.length}`}</bdi></span>
                 </div>
+                {ticked === week.items.length && ticked > 0 && (
+                    <span className="rm-js-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginBlockEnd: 8, border: '1px solid var(--rm-mist)', borderRadius: 99, padding: '2px 10px', color: 'var(--rm-mint-deep)', fontSize: 12, fontWeight: 600 }}>
+                        <span aria-hidden="true">★</span> شارة الأسبوع المكتمل
+                    </span>
+                )}
                 <div className="rm-list rm-anim">
                     {week.items.map((item) => <LessonRow key={item.id} item={item} done={ticks[item.id] === true} onToggle={() => { const on = ticks[item.id] !== true; setTick(item.id, on); markWhen([item.id], on); }}>
                         <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">الفيديو</a>
@@ -3984,4 +4001,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-}
+       }
