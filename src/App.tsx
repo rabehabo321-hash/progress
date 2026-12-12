@@ -2465,7 +2465,6 @@ function SubHead({ title, meta }: { title: string; meta?: string }) {
 const SECTIONS = [
     { to: '/religion', label: 'أذكاري' },
     { to: '/study', label: 'Study' },
-    { to: '/english', label: 'English' },
     { to: '/gym', label: 'Gym' }
 ];
 
@@ -2553,6 +2552,29 @@ function HomePage() {
         <Header title="الرئيسية" fact="7 أقسام" intro="كل حاجة في مكان واحد. دوس على القسم اللي عايزه." />
         <div className="rm-home-grid">
             {HOME_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
+                <span className="rm-home-card-title">{card.label}</span>
+                <span className="rm-home-card-note">{card.note}</span>
+            </NavLink>)}
+        </div>
+    </>;
+}
+
+/* The Study hub: one card per area, so every study place is reachable from
+   here. English sits with them, not in the top sections row. */
+const STUDY_CARDS = [
+    { to: '/study/marketing', label: 'Marketing', note: 'كورسات وشغل التسويق، خطوة خطوة.' },
+    { to: '/study/university', label: 'University', note: 'موادك ومحاضراتك وتسكات الجامعة.' },
+    { to: '/study/data-analysis', label: 'Data Analysis', note: 'Excel 67 حلقة، وكويز على كل جزء.' },
+    { to: '/study/programming', label: 'Programming', note: 'الكورسات والتمارين، وكورس JavaScript كامل.' },
+    { to: '/english', label: 'English', note: '5 جمل + فويس نوت كل يوم.' }
+];
+
+function StudyPage() {
+    return <>
+        <SectionNav sticky />
+        <Header title="Study" fact={`${STUDY_CARDS.length} أقسام`} intro="كل قسم في كارت. دوس على اللي عايزه." />
+        <div className="rm-home-grid">
+            {STUDY_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
                 <span className="rm-home-card-title">{card.label}</span>
                 <span className="rm-home-card-note">{card.note}</span>
             </NavLink>)}
@@ -2795,7 +2817,7 @@ function ReligionPage({ owner, prayerlog, familylog, wird, wirdlog, kahflog, adh
 }
 
 const STUDY_VIEWS = [
-    { to: '/study', label: 'Marketing', end: true },
+    { to: '/study/marketing', label: 'Marketing', end: true },
     { to: '/study/university', label: 'University', end: false },
     { to: '/study/data-analysis', label: 'Data Analysis', end: false },
     { to: '/study/programming', label: 'Programming', end: false }
@@ -3070,8 +3092,35 @@ const WORKOUT_TOTAL = WORKOUT_DAYS.reduce((sum, day) => sum + day.exercises.leng
 
 /* One day of the plan: the day's name, then its exercises in order, each with
    the warm-up sets kept apart from the working sets. */
+/* The last weight is his to change: tap the tag, type the weight, and the
+   value is kept in this browser so it is still there on the next visit. */
+const WEIGHT_STORE = 'rm-workout-weights';
+
+function readWeights(): Record<string, string> {
+    try {
+        const raw = window.localStorage.getItem(WEIGHT_STORE);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && typeof parsed === 'object' ? parsed as Record<string, string> : {};
+    } catch {
+        return {};
+    }
+}
+
 function WorkoutDayCard({ day }: { day: WorkoutDay }) {
     const [open, toggle] = usePlaceOpen(`gym-${day.id}`, day.id === 'day-1');
+    const [weights, setWeights] = React.useState<Record<string, string>>(readWeights);
+    const setWeight = (key: string, value: string) => {
+        setWeights((current) => {
+            const next = { ...current };
+            if (value.trim()) next[key] = value; else delete next[key];
+            try {
+                window.localStorage.setItem(WEIGHT_STORE, JSON.stringify(next));
+            } catch {
+                /* private mode or a full store: the number still shows for this visit */
+            }
+            return next;
+        });
+    };
     return <div className="rm-day">
         <button type="button" className="rm-day-head" aria-expanded={open} aria-controls={`gym-${day.id}`} onClick={toggle}>
             <svg className="rm-collapse-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -3090,7 +3139,14 @@ function WorkoutDayCard({ day }: { day: WorkoutDay }) {
                     <span className="rm-ex-tag">تسخين <bdi dir="ltr">{exercise.warmup}</bdi></span>
                     <span className="rm-ex-tag">شغل <bdi dir="ltr">{exercise.work}</bdi></span>
                     <span className="rm-ex-tag">راحة <bdi dir="ltr">{exercise.rest}</bdi> د</span>
-                    <span className="rm-ex-tag rm-ex-tag-last">آخر وزن {exercise.last}</span>
+                    <span className="rm-ex-tag rm-ex-tag-last">آخر وزن <input
+                        className="rm-ex-weight"
+                        style={{ width: '9ch', border: 0, background: 'transparent', padding: 0, font: 'inherit', color: 'inherit', textAlign: 'center' }}
+                        value={weights[`${day.id}|${exercise.name}`] ?? (exercise.last === 'مفيش سجل' ? '' : exercise.last)}
+                        placeholder="مفيش سجل"
+                        aria-label={`آخر وزن ${exercise.name}`}
+                        onChange={(event) => setWeight(`${day.id}|${exercise.name}`, event.target.value)}
+                    /></span>
                 </span>
             </div>)}
         </div>
@@ -3128,7 +3184,6 @@ function GymPage({ owner, gym, plan }: {
 
         <SubHead title="جدول التمرين" meta={`${WORKOUT_DAYS.length} أيام · ${WORKOUT_TOTAL} تمرين`} />
         <Group label="الجدول كامل · 5 أيام" heading="جدول التمرين الكامل">
-            <Caption>الأوزان دي آخر أوزان مسجّلة لمحمد، استخدمها كنقطة بداية وعدّلها على نفسك. بلاطة يعني بلاطة الاستاك في الجهاز. مفيش سجل يعني التمرين ده لسه ما اتسجلش فيه وزن.</Caption>
             <Caption>سيب في التانك تكرار واحد أو صفر (<bdi dir="ltr">RIR 0-1</bdi>)، والإيقاع ثانية لثانية.</Caption>
             <div className="rm-list rm-anim">
                 {WORKOUT_DAYS.map((day) => <WorkoutDayCard key={day.id} day={day} />)}
@@ -3663,7 +3718,8 @@ function Dashboard() {
             <Route path="/today" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/app" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/religion" element={<Page key="religion"><ReligionPage owner={owner} prayerlog={prayerlog} familylog={familylog} wird={wird} wirdlog={wirdlog} kahflog={kahflog} adhkar={adhkar} /></Page>} />
-            <Route path="/study" element={<Page key="study"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro="كورسات وشغل التسويق، خطوة خطوة." mark="megaphone" markColor="#C2586E" placeholder="ضيف كورس أو موضوع" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه." /></Page>} />
+            <Route path="/study" element={<Page key="study"><StudyPage /></Page>} />
+            <Route path="/study/marketing" element={<Page key="study/marketing"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro="كورسات وشغل التسويق، خطوة خطوة." mark="megaphone" markColor="#C2586E" placeholder="ضيف كورس أو موضوع" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه." /></Page>} />
             <Route path="/study/university" element={<Page key="study/university"><UniversityPage owner={owner} items={university} /></Page>} />
             <Route path="/study/data-analysis" element={<Page key="study/data-analysis"><DataAnalysisPage excel={excel} quiz={quiz} answers={answers} owner={owner} /></Page>} />
             <Route path="/tracks" element={<Page key="tracks"><TracksPage excel={excel} english={english} gym={gym} review={review} points={points} plan={plan} sessions={sessions} quiz={quiz} answers={answers} targets={targets} resources={resources} queue={queue} exam={exam} streak={streak} owner={owner} /></Page>} />
