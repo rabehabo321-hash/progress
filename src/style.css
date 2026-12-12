@@ -1725,8 +1725,8 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .rm-day-head .rm-collapse-chevron { transition: none; } }
 
 /* One sticky layer per page: the chips he needs to move around or leave a long
-   list, and the way home on the other side of the same bar. The chips scroll
-   sideways inside the bar, so a 390px phone keeps both without squeezing. */
+   list, and the way home on the other side of the same bar. Chips wrap
+   without clipping their labels or crowding out the fixed controls. */
 .rm-sticky-bar {
     position: sticky;
     top: 0;
@@ -1769,7 +1769,11 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     font-weight: 600;
     line-height: 1.25;
     text-decoration: none;
-    white-space: nowrap;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 .rm-sticky-chips > a:hover { border-color: var(--rm-slate); }
 .rm-sticky-chips > a[aria-current="page"] {
@@ -1801,21 +1805,29 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 .rm-home-chip:hover { background: var(--rm-slate); border-color: var(--rm-slate); }
 .rm-home-chip:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 2px; }
 
-/* The place chips follow him down the page: the bar sticks to the top of the
-   viewport inside the Data Analysis page, on its own opaque strip so nothing
-   shows through it, and above the lessons so it stays tappable. */
-.rm-place-jumps.is-sticky {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    margin: -18px 0 -18px;
-    padding: 10px 0;
-    background: var(--rm-card);
-    border-bottom: 1px solid var(--rm-mist);
-    box-shadow: 0 12px 16px -14px rgba(16, 22, 24, 0.5);
+/* Data Analysis uses ordinary in-page cards for track shortcuts. */
+.rm-data-track-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+    gap: 8px;
 }
-/* A jump lands with the place heading clear of the sticky bar. */
+.rm-data-track-card {
+    align-items: center;
+    justify-content: center;
+    min-block-size: 48px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+/* Jumps clear the same sticky nav even when its mobile controls wrap. */
 .rm-anchor { scroll-margin-top: 64px; }
+.rm-data-track-grid ~ .rm-anchor { scroll-margin-top: 126px; }
+@media (min-width: 561px) {
+    .rm-data-track-grid ~ .rm-anchor { scroll-margin-top: 66px; }
+}
 
 /* ---- one place collapses its lessons; the header, the PDF counter and the
    quizzes stay where they are. The chevron is the tap target, so the whole
