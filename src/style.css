@@ -1491,6 +1491,22 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     .rm-hero-3d { width: 320px; height: 176px; }
 }
 
+/* The scene needs its runtime and scene file from the network. Until they land
+   the band shows the robot still, so a slow connection never looks empty; the
+   scene fades in over the top of it. */
+.rm-hero-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    pointer-events: none;
+    transition: opacity 560ms ease;
+}
+.rm-hero.is-3d .rm-hero-poster { opacity: 0; }
+
 /* The robot on every page, not only الرئيسية: a section page gets a still of
    the same character in a pose that fits the page, so the band costs a 6 KB
    image instead of the 4 MB scene. The band is the picture, edge to edge. */
@@ -1862,4 +1878,4 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 @media (min-width: 1024px) { .rm-place-lessons { gap: 22px; } }
 @media (prefers-reduced-motion: reduce) {
     .rm-collapse, .rm-collapse-chevron { transition: none; }
-  }
+}
