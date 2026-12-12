@@ -714,7 +714,7 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '18px 0 6px', borderTop: '1px solid var(--rm-mist)' }}>
                     <span style={{ fontSize: 16, fontWeight: 600 }}>{week.name}</span>
                     <span style={{ fontSize: 13, color: 'var(--rm-slate)' }}>الحلقات <bdi dir="ltr">{`${week.from}-${week.to}`}</bdi></span>
-                    <span style={{ marginInlineStart: 'auto', fontSize: 13, fontWeight: green ? 600 : 400, color: green ? 'var(--rm-mint-deep)' : 'var(--rm-slate)' }}>{`${ticked} / ${week.items.length}`}</span>
+                    <span style={{ marginInlineStart: 'auto', fontSize: 13, fontWeight: green ? 600 : 400, color: green ? 'var(--rm-mint-deep)' : 'var(--rm-slate)' }}><bdi dir="ltr">{`${ticked} / ${week.items.length}`}</bdi></span>
                 </div>
                 <div className="rm-list rm-anim">
                     {week.items.map((item) => <LessonRow key={item.id} item={item} done={ticks[item.id] === true} onToggle={() => setTick(item.id, ticks[item.id] !== true)}>
