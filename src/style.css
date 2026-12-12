@@ -1219,10 +1219,9 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 .rm-total-row { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 12px; }
 .rm-fig-total { width: 112px; }
 
-/* Keep the heading and its mark in separate columns in either direction. */
-.rm-spot-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
-.rm-spot-wrap > .file-header { min-inline-size: 0; overflow-wrap: anywhere; }
-.rm-fig-spot { width: 88px; pointer-events: none; }
+/* a small figure in the empty side of a page header, out of the way of the text */
+.rm-spot-wrap { position: relative; }
+.rm-fig-spot { position: absolute; top: 0; left: 0; width: 88px; pointer-events: none; }
 @media (max-width: 360px) { .rm-fig-spot { width: 62px; } }
 /* frappe-charts 2.3.0 (MIT, Copyright (c) 2017 Prateeksha Singh) - vendored, selectors scoped under .rm-chart */
 .rm-chart{
@@ -1404,10 +1403,10 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 /* ---- section marks: Phosphor duotone icons (vendored, MIT) ---- */
 .rm-sect { display: block; width: 62px; }
 .rm-sect svg { display: block; width: 100%; height: auto; }
-.rm-sect.rm-fig-spot { width: 62px; margin-block-start: 6px; }
+.rm-sect.rm-fig-spot { width: 62px; top: 6px; }
 @media (max-width: 360px) { .rm-sect.rm-fig-spot { width: 50px; } }
 /* study pages carry a long title, so their mark sits lower, beside the intro line */
-.rm-fig-spot.rm-fig-low { margin-block-start: 58px; width: 52px; }
+.rm-fig-spot.rm-fig-low { top: 58px; width: 52px; }
 @media (max-width: 360px) { .rm-fig-spot.rm-fig-low { width: 44px; } }
 
 /* ---- the in-page assistant ---- */
