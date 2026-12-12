@@ -2539,17 +2539,16 @@ function StickyBar({ children, label }: { children: React.ReactNode; label: stri
 const HOME_CARDS = [
     { to: '/today', label: 'النهاردة', note: 'نقط اليوم، يومياتك، وسلسلتك' },
     { to: '/tracks', label: 'مساراتي', note: 'إكسل وإنجليزي وجيم، وهدف الشهر' },
-    { to: '/study', label: 'Study', note: 'Marketing و University و Data Analysis و Programming' },
+    { to: '/study', label: 'Study', note: 'Marketing و University و Data Analysis و Programming و English' },
     { to: '/points', label: 'نقطي', note: 'إجمالي النقط، وأيام ورا بعض' },
     { to: '/religion', label: 'أذكاري', note: 'الفروض والسنن، الأذكار، وورد القرآن' },
-    { to: '/english', label: 'English', note: '5 جمل + فويس نوت كل يوم' },
     { to: '/gym', label: 'Gym', note: 'تمرين النهاردة وسجل التمارين' }
 ];
 
 function HomePage() {
     return <>
         <SectionNav sticky />
-        <Header title="الرئيسية" fact="7 أقسام" intro="كل حاجة في مكان واحد. دوس على القسم اللي عايزه." />
+        <Header title="الرئيسية" fact={`${HOME_CARDS.length} أقسام`} intro="كل حاجة في مكان واحد. دوس على القسم اللي عايزه." />
         <div className="rm-home-grid">
             {HOME_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
                 <span className="rm-home-card-title">{card.label}</span>
@@ -3729,7 +3728,7 @@ function Dashboard() {
             <Route path="/points" element={<Page key="points"><PointsPage points={points} today={today} streak={streak} earned={ledger.earned} possible={ledger.possible} total={total} perDay={ledger.perDay} /></Page>} />
             <Route path="/time" element={<Page key="time"><StudyTimePage owner={owner} sessions={studytime} /></Page>} />
         </Routes>
-        <Closing>الصفحة بتحفظ علّمك لوحدها. الحلقات والمدة اتأكدت من صفحة الكورس 10 ديسمبر 2026.</Closing>
+        <Closing>الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.</Closing>
     </FileCard>;
 }
 
