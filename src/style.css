@@ -1752,6 +1752,36 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 }
 .rm-sticky-chips > a,
 .rm-sticky-chips > button { flex: 0 0 auto; }
+/* Keep every navigation label intact on small phones. The section links
+   wrap inside the one sticky bar, independently of its three fixed controls. */
+.rm-sticky-chips:has(> a) { gap: 3px 4px; }
+.rm-sticky-chips > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 27px;
+    padding-inline: 5px;
+    border: 1px solid var(--rm-mist);
+    border-radius: 8px;
+    background: var(--rm-paper);
+    color: var(--rm-ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.rm-sticky-chips > a:hover { border-color: var(--rm-slate); }
+.rm-sticky-chips > a[aria-current="page"] {
+    border-color: var(--rm-mint-deep);
+    background: color-mix(in srgb, var(--rm-mint) 18%, var(--rm-paper));
+}
+.rm-sticky-chips > a:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: -2px; }
+@media (max-width: 560px) {
+    .rm-sticky-bar:has(.rm-sticky-chips > a) { flex-wrap: wrap; row-gap: 6px; }
+    .rm-sticky-chips:has(> a) { flex-basis: 100%; }
+    .rm-sticky-bar:has(.rm-sticky-chips > a) > .rm-home-chip { margin-inline-start: auto; }
+}
 .rm-home-chip {
     flex: none;
     display: inline-flex;
