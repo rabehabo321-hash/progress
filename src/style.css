@@ -853,10 +853,25 @@ body { background: var(--rm-card); font-family: var(--rm-font); color: var(--rm-
 
 /* ---- year heatmap ---- */
 .rm-heat { display: grid; gap: 12px; padding: 20px; border-radius: 16px; background: var(--rm-paper); }
-.rm-heat-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: var(--rm-mist) transparent; }
-.rm-heat-scroll::-webkit-scrollbar { height: 6px; }
-.rm-heat-scroll::-webkit-scrollbar-thumb { background: var(--rm-mist); border-radius: 3px; }
-.rm-heat-scroll::-webkit-scrollbar-track { background: transparent; }
+.rm-heat-scroll { overflow-x: auto; padding-bottom: 6px; scrollbar-width: auto; scrollbar-color: var(--rm-slate) color-mix(in srgb, var(--rm-mist) 40%, transparent); }
+.rm-heat-scroll::-webkit-scrollbar { height: 10px; }
+.rm-heat-scroll::-webkit-scrollbar-thumb { background: var(--rm-slate); border-radius: 5px; border: 2px solid var(--rm-paper); }
+.rm-heat-scroll::-webkit-scrollbar-track { background: color-mix(in srgb, var(--rm-mist) 35%, transparent); border-radius: 5px; }
+.rm-heat-scroll:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 2px; }
+/* The year is wider than the card on every screen, so the card says so: a
+   fade over the side that still hides days, plus a hint and two step buttons. */
+.rm-heat-wrap { position: relative; }
+.rm-heat-wrap::before,
+.rm-heat-wrap::after { content: ""; position: absolute; top: 0; bottom: 8px; width: 26px; pointer-events: none; opacity: 0; transition: opacity 120ms linear; z-index: 1; }
+.rm-heat-wrap::before { inset-inline-start: 0; background: linear-gradient(to right, var(--rm-paper), transparent); }
+.rm-heat-wrap::after { inset-inline-end: 0; background: linear-gradient(to left, var(--rm-paper), transparent); }
+.rm-heat-wrap:has(> .rm-heat-scroll.is-more-left)::before { opacity: 1; }
+.rm-heat-wrap:has(> .rm-heat-scroll.is-more-right)::after { opacity: 1; }
+.rm-heat-nav { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 8px; }
+.rm-heat-hint { font-size: 12px; color: var(--rm-slate); }
+.rm-heat-step { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--rm-mist); border-radius: 999px; background: var(--rm-card); color: var(--rm-ink); cursor: pointer; }
+.rm-heat-step:hover { background: var(--rm-paper); border-color: var(--rm-slate); }
+.rm-heat-step:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 2px; }
 .rm-heat-grid {
     display: grid;
     grid-auto-flow: column;
@@ -871,7 +886,7 @@ body { background: var(--rm-card); font-family: var(--rm-font); color: var(--rm-
 .rm-heat-cell.l3 { background: color-mix(in srgb, var(--rm-mint) 75%, var(--rm-mist)); }
 .rm-heat-cell.l4 { background: var(--rm-mint); }
 .rm-heat-cell.future { background: transparent; box-shadow: inset 0 0 0 1px var(--rm-mist); }
-.rm-heat-legend { display: flex; align-items: center; gap: 6px; }
+.rm-heat-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
 /* ---- quiz ---- */
 .rm-quiz { display: grid; gap: 10px; }
