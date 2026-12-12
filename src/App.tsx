@@ -3183,6 +3183,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
     }, [quiz]);
 
     return <>
+        <StudyNav />
         <div className="rm-spot-wrap">
             <Header title="Data Analysis" fact="5 أماكن" intro="خمس أماكن، وكل مكان له كورساته لوحده." />
             <SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" />
@@ -3447,6 +3448,7 @@ function Dashboard() {
         <div className="rm-dedication">اللهم صلِّ وسلم وبارك على سيدنا محمد</div>
         <nav className="file-nav" aria-label="الصفحات">
             <NavLink to="/" end>النهاردة</NavLink>
+            <NavLink to="/study">Study</NavLink>
             <NavLink to="/points">نقطي</NavLink>
         </nav>
         <Routes>
@@ -3473,4 +3475,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-}
+                                  }
