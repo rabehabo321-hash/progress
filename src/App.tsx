@@ -586,7 +586,7 @@ function TickBox({ done, label, onToggle }: { done: boolean; label: string; onTo
             borderRadius: 12,
             border: `1.5px solid ${done ? 'var(--rm-mint)' : 'var(--rm-mist)'}`,
             background: done ? 'var(--rm-mint)' : 'var(--rm-card)',
-            color: done ? 'var(--rm-ink)' : 'transparent',
+            color: done ? 'var(--rm-on-mint, var(--rm-ink))' : 'transparent',
             cursor: 'pointer',
             transition: 'background 160ms ease, border-color 160ms ease'
         }}
@@ -749,7 +749,7 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
                                 style={{ transition: 'stroke-dashoffset 200ms ease' }}
                             />
                         </svg>
-                        <span style={{ position: 'relative', fontSize: 15, fontWeight: 600, color: green ? 'var(--rm-ink)' : 'var(--rm-slate)' }}>{week.week}</span>
+                        <span style={{ position: 'relative', fontSize: 15, fontWeight: 600, color: green ? 'var(--rm-on-mint, var(--rm-ink))' : 'var(--rm-slate)' }}>{week.week}</span>
                     </button>;
                 })}
             </div>
@@ -2793,9 +2793,28 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
 /* One sticky bar for the whole site: the chips he needs on the left, the way
    home on the other side. The chips scroll sideways inside it, so a narrow
    phone never squeezes them or pushes the home control out of reach. */
+const ThemeContext = React.createContext({ dark: false, toggle: () => {} });
+const THEME_KEY = 'rm-theme';
+const THEME_CSS = `
+.rm-display-control { flex: none; display: grid; place-items: center; width: 40px; min-height: 40px; padding: 0; border: 1px solid var(--rm-mist); border-radius: 999px; background: var(--rm-card); color: var(--rm-ink); cursor: pointer; }
+.rm-display-control:hover { background: var(--rm-paper); }
+.rm-display-control:focus-visible { outline: 2px solid var(--rm-mint-deep); outline-offset: 2px; }
+:root[data-rm-theme="dark"] { color-scheme: dark; --rm-ink: #EFF5F3; --rm-slate: #AABFBA; --rm-mint: #68DABB; --rm-mint-deep: #7CE5C6; --rm-mist: #3C544E; --rm-paper: #202D2A; --rm-card: #131D1B; --rm-on-mint: #14221D; }
+[data-rm-theme="dark"] :is(.rm-chip.is-done,.rm-timer-btn.is-running,.rm-next,.rm-seg-btn.is-on.is-home,.rm-seg-btn.is-on.is-mosque) { color: var(--rm-on-mint); }
+[data-rm-theme="dark"] .rm-heat-cell { background: var(--rm-paper); }
+[data-rm-theme="dark"] .rm-figure { --hairline-plate: var(--rm-card); --hairline-hi: var(--rm-ink); --hairline-edge: var(--rm-slate); --hairline-mid: var(--rm-slate); --hairline-lo: var(--rm-mist); }
+[data-rm-theme="dark"] .rm-chart { --charts-label-color: var(--rm-ink); --charts-muted-color: var(--rm-slate); --charts-axis-line-color: var(--rm-mist); --charts-tooltip-bg: var(--rm-paper); --charts-tooltip-value: var(--rm-ink); }
+`;
+
 function StickyBar({ children, label }: { children: React.ReactNode; label: string }) {
+    const { dark, toggle } = React.useContext(ThemeContext);
     return <div className="rm-sticky-bar">
         <nav className="rm-sticky-chips" aria-label={label}>{children}</nav>
+        <button type="button" className="rm-display-control rm-theme-toggle" aria-label="الوضع الداكن" aria-pressed={dark} title={dark ? 'الوضع الفاتح' : 'الوضع الداكن'} onClick={toggle}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></> : <path d="M20.8 15A8.8 8.8 0 0 1 9 3.2 8.8 8.8 0 1 0 20.8 15Z"/>}
+            </svg>
+        </button>
         <NavLink to="/" end className="rm-home-chip">الرئيسية</NavLink>
     </div>;
 }
@@ -3863,6 +3882,15 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
 
 
 function Dashboard() {
+    const [dark, setDark] = React.useState(() => {
+        try { return window.localStorage.getItem(THEME_KEY) === 'dark'; } catch { return false; }
+    });
+    React.useLayoutEffect(() => { document.documentElement.dataset.rmTheme = dark ? 'dark' : 'light'; }, [dark]);
+    const toggleTheme = () => {
+        const next = !dark;
+        setDark(next);
+        try { window.localStorage.setItem(THEME_KEY, next ? 'dark' : 'light'); } catch { /* preview still works */ }
+    };
     useQuranText();
     const context = api.useFileContext ? api.useFileContext() : { ready: true, isOwnerUser: false };
     const owner = context.isOwnerUser === true;
@@ -3966,7 +3994,7 @@ function Dashboard() {
         return () => watcher.disconnect();
     }, []);
 
-    return <FileCard lang="ar" dir="rtl">
+    return <ThemeContext.Provider value={{ dark, toggle: toggleTheme }}><style>{THEME_CSS}</style><FileCard lang="ar" dir="rtl">
         <div className="rm-id">
             <span className="rm-mark" aria-hidden="true">RM</span>
             <span className="rm-names">
@@ -3992,7 +4020,7 @@ function Dashboard() {
             <Route path="/time" element={<Page key="time"><StudyTimePage owner={owner} sessions={studytime} /></Page>} />
         </Routes>
         <Closing>الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.</Closing>
-    </FileCard>;
+    </FileCard></ThemeContext.Provider>;
 }
 
 
@@ -4001,4 +4029,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-       }
+               }
