@@ -3330,10 +3330,6 @@ const ROBOT_POSES: Record<string, string> = {
     '/points': 'points'
 };
 
-/* How far the scene camera is pulled back from its own framing, so the whole
-   figure and a little floor fit in the band. */
-const SCENE_ZOOM = 0.62;
-
 function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {}) {
     const t = useTranslator();
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
@@ -3357,17 +3353,23 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
                     const app = new mod.Application(canvas);
                     await app.load(sceneUrl);
                     if (!alive) return;
-                    /* The scene's camera sits close: the figure runs off the
-                       bottom of the band at its own framing. Pull it back so
-                       the feet and a strip of floor stay inside the box. */
+                    /* The scene frames the figure tight on the torso, so the
+                       legs run off the bottom of the band. Back the camera
+                       off and drop it a little, and the whole figure with its
+                       feet and a strip of floor fits the box at any size. */
+                    const view = app as unknown as {
+                        _camera?: { position: { y: number; z: number }; updateProjectionMatrix?: () => void };
+                        requestRender?: () => void;
+                    };
                     const frame = () => {
-                        try { app.setZoom?.(SCENE_ZOOM); } catch (error) { /* framing stays as the scene has it */ }
+                        const camera = view._camera;
+                        if (!camera) return;
+                        camera.position.y *= 0.5;
+                        camera.position.z *= 1.8;
+                        camera.updateProjectionMatrix?.();
+                        view.requestRender?.();
                     };
                     frame();
-                    window.setTimeout(frame, 350);
-                    window.setTimeout(frame, 1200);
-                    window.addEventListener('resize', frame);
-                    (window as unknown as { __rmScene?: unknown }).__rmScene = app;
                     window.dispatchEvent(new Event('resize'));
                     setIs3d(true);
                 })
