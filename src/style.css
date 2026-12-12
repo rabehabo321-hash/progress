@@ -1724,14 +1724,13 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     flex: 1 1 auto;
     min-width: 0;
     display: flex;
-    flex-wrap: nowrap;
+    /* Wrap instead of scrolling: on a narrow phone the last chip used to be
+       cut mid-word ("Programming" showing as "ming") right against the
+       الرئيسية chip, which read as two labels overlapping. */
+    flex-wrap: wrap;
     align-items: center;
     gap: 7px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
 }
-.rm-sticky-chips::-webkit-scrollbar { display: none; }
 .rm-sticky-chips > a,
 .rm-sticky-chips > button { flex: 0 0 auto; }
 .rm-home-chip {
@@ -1806,4 +1805,4 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 @media (min-width: 1024px) { .rm-place-lessons { gap: 22px; } }
 @media (prefers-reduced-motion: reduce) {
     .rm-collapse, .rm-collapse-chevron { transition: none; }
-               }
+}
