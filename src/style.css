@@ -1589,23 +1589,11 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     width: 100%;
 }
 .rm-hero-full .rm-hero-canvas {
-    /* The scene draws the figure edge to edge, so a full-height canvas puts
-       the feet exactly on the bottom edge and reads as a cut. The canvas sits
-       a little shorter than its box, and the fade below turns its edge into
-       floor shadow instead. */
-    height: 84% !important;
+    height: 100%;
     width: 100%;
     max-width: none;
 }
-.rm-hero.is-3d .rm-hero-3d::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 30%;
-    pointer-events: none;
-    background: linear-gradient(to bottom, rgba(16, 21, 24, 0), rgba(16, 21, 24, 0.9) 62%, #101518 100%);
-}
+
 .rm-entry-go {
     margin-top: 4px;
     padding: 14px 30px;
@@ -1699,7 +1687,7 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
         padding: 8px 16px;
     }
     .rm-hero-full .rm-hero-stage { width: auto; margin-top: 0; }
-    .rm-hero-full .rm-hero-3d { width: 240px; height: 130px; }
+    .rm-hero-full .rm-hero-3d { width: 240px; height: 129px; }
     .rm-page.rm-home { gap: 16px; }
     .rm-page.rm-home > .file-header .file-title { font-size: 34px; }
     /* The four page links become one wrapping row of chips instead of a tall
@@ -1715,7 +1703,7 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 @media (min-width: 1024px) {
     .rm-hero-full { flex-direction: row; align-items: center; justify-content: center; gap: 28px; padding: 10px 24px; }
     .rm-hero-full .rm-hero-stage { width: auto; margin-top: 0; }
-    .rm-hero-full .rm-hero-3d { width: 520px; height: 278px; }
+    .rm-hero-full .rm-hero-3d { width: 560px; height: 300px; }
     /* On a laptop the band is much wider than the still, so the still sits in
        the same box as the scene instead of letterboxing across the band. */
     .rm-hero-stage { position: relative; }
