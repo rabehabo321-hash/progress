@@ -340,7 +340,7 @@ const ENGLISH_UI: Record<string, string> = {
   "ورد القرآن": "Daily Quran reading",
   "${} صفحة في اليوم": "{0} pages per day",
   "الجمعة": "Friday",
-  "أقسام Study": "Study sections",
+  "أقسام المذاكرة": "Study sections",
   "اكتب اسم المادة الأول": "Enter the subject name first",
   "اتضافت": "Added",
   "لسه مفيش حاجة هنا": "Nothing here yet",
@@ -917,7 +917,7 @@ function Figure({ name, className }: { name: FigureName; className?: string }) {
 /* The one figure that is not a hairline drawing: a calm loop built as a Lottie
    asset in the same ink, played by the MIT lottie-web light runtime. */
 function LoopMark({ className }: { className?: string }) {
-    const host = React.useRef<HTMLDivElement | null>(null);
+    const host = React.useRef<HTMLSpanElement | null>(null);
     React.useEffect(() => {
         const element = host.current;
         if (!element || !lottiePlayer) return;
@@ -942,7 +942,7 @@ function LoopMark({ className }: { className?: string }) {
         };
     }, []);
 
-    return <div className={className ? `rm-figure rm-loop ${className}` : 'rm-figure rm-loop'} ref={host} aria-hidden="true" />;
+    return <span className={className ? `rm-figure rm-loop ${className}` : 'rm-figure rm-loop'} ref={host} aria-hidden="true" />;
 }
 
 /* Section marks: Phosphor duotone icons (MIT), one accent colour each, so a
@@ -3233,9 +3233,9 @@ function SubHead({ title, meta }: { title: string; meta?: string }) {
 }
 
 const SECTIONS = [
-    { to: '/religion', label: 'أذكاري' },
-    { to: '/study', label: 'Study' },
-    { to: '/gym', label: 'Gym' }
+    { to: '/religion', label: 'أذكاري', labelAr: 'أذكاري' },
+    { to: '/study', label: 'Study', labelAr: 'المذاكرة' },
+    { to: '/gym', label: 'Gym', labelAr: 'الجيم' }
 ];
 
 /* The hero at the top of النهاردة: a glossy black robot with a chrome helmet,
@@ -3244,9 +3244,7 @@ const SECTIONS = [
    runtime that needs its whole wasm build served beside it, which would cost a
    phone more than the whole rest of this page. The rig leans toward the
    pointer, floats while it rests, and drops in once when the page opens. */
-/* One robot, six poses: Home keeps the live 3D scene, and every section page
-   gets a still of the same character doing something that fits it. The stills
-   are about 6 KB each, so a section page no longer pays for the 4 MB scene. */
+/* Home keeps the live 3D scene. Section pages fetch only their own still pose. */
 const ROBOT_POSES: Record<string, string> = {
     '/today': 'today',
     '/app': 'today',
@@ -3306,7 +3304,7 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
 
     if (pose) {
         return <section className="rm-hero rm-hero-pose" aria-label={t("أهلاً")}>
-            <img className="rm-hero-pose-img" src={ROBOT_ART[pose] || ROBOT_ART.study} alt="" width={780} height={269} />
+            <img className="rm-hero-pose-img" src={ROBOT_ART[pose] || ROBOT_ART.study} alt="" width={2240} height={1077} />
         </section>;
     }
 
@@ -3341,7 +3339,7 @@ function StickyBar({ children, label }: { children: React.ReactNode; label: stri
     const t = useTranslator();
     const { dark, toggle } = React.useContext(ThemeContext);
     const { language, toggleLanguage } = React.useContext(LanguageContext);
-    return <div className="rm-sticky-bar">
+    return <div className="rm-sticky-bar" dir="ltr">
         <nav className="rm-sticky-chips" aria-label={t(label)}>{children}</nav>
         <button type="button" className="rm-display-control rm-theme-toggle" aria-label={t("الوضع الداكن")} aria-pressed={dark} title={dark ? t("الوضع الفاتح") : t("الوضع الداكن")} onClick={toggle}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -3353,7 +3351,7 @@ function StickyBar({ children, label }: { children: React.ReactNode; label: stri
                 <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
             </svg>
         </button>
-        <NavLink to="/" end className="rm-home-chip">{t("الرئيسية")}</NavLink>
+        <NavLink to="/" end className="rm-home-chip" dir={language === 'ar' ? 'rtl' : 'ltr'}>{t("الرئيسية")}</NavLink>
     </div>;
 }
 
@@ -3407,10 +3405,12 @@ function StudyPage() {
 
 function SectionNav({ sticky = false }: { sticky?: boolean } = {}) {
     const t = useTranslator();
+    const { language } = React.useContext(LanguageContext);
+    const langDir = language === 'ar' ? 'rtl' : 'ltr';
     if (sticky) {
         return <StickyBar label={t("أقسام الموقع")}>
-            <NavLink to="/time">Study Time</NavLink>
-            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to}>{t(section.label)}</NavLink>)}
+            <NavLink to="/time" dir={langDir}>{language === 'ar' ? 'وقت المذاكرة' : 'Study Time'}</NavLink>
+            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to} dir={langDir}>{language === 'ar' ? section.labelAr : t(section.label)}</NavLink>)}
         </StickyBar>;
     }
     return <div className="rm-navs">
@@ -3448,10 +3448,7 @@ function TodayPage({ today, streak, owner, total, gym, sessions, cells, prayerlo
     const possible = today.reduce((sum, item) => sum + firstNumber(item.detail), 0);
     const countedEarned = useCountUp(earned);
     return <>
-        <div className="rm-spot-wrap">
-            <Header title={t("النهاردة")} fact={(lang === 'en' ? EN_TODAY_LABEL : TODAY_LABEL).format(new Date())} intro={t("نقط النهاردة، يومياتك، وسلسلتك. كل قسم من فوق في صفحته.")} />
-            <LoopMark className="rm-fig-spot" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><LoopMark className="rm-fig-spot" /><span>{t("النهاردة")}</span></span>} fact={(lang === 'en' ? EN_TODAY_LABEL : TODAY_LABEL).format(new Date())} intro={t("نقط النهاردة، يومياتك، وسلسلتك. كل قسم من فوق في صفحته.")} />
         <PointsStrip earned={points.earned} possible={points.possible} />
         <AssistantCard excel={excel} english={english} gym={gym} studytime={studytime} queue={queue} streak={streak} points={points} planLessons={planLessons} />
         <JournalCard log={journal} owner={owner} />
@@ -3623,10 +3620,7 @@ function ReligionPage({ owner, prayerlog, familylog, wird, wirdlog, kahflog, adh
     const per = Math.min(10, Math.max(1, Math.round(Number(wird[0] ? wird[0].per : NaN) || 2)));
     const friday = new Date().getDay() === 5;
     return <>
-        <div className="rm-spot-wrap">
-            <Header title={t("أذكاري")} fact={t("5 فروض + السنن · الأذكار · الورد")} intro={t("الفروض والسنن، الأذكار، وورد القرآن.")} />
-            <SectionMark name="moon-stars" color="#2F8C77" className="rm-fig-spot" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="moon-stars" color="#2F8C77" className="rm-fig-spot" /><span>{t("أذكاري")}</span></span>} fact={t("5 فروض + السنن · الأذكار · الورد")} intro={t("الفروض والسنن، الأذكار، وورد القرآن.")} />
         <SubHead title={t("الصلوات")} meta={t("5 فروض + السنن")} />
         <PrayersCard log={prayerlog} owner={owner} />
         <SubHead title={t("الأذكار")} meta={t("${} نقط لكل واحد", POINTS.azkar)} />
@@ -3643,10 +3637,10 @@ function ReligionPage({ owner, prayerlog, familylog, wird, wirdlog, kahflog, adh
 }
 
 const STUDY_VIEWS = [
-    { to: '/study/marketing', label: 'Marketing', end: true },
-    { to: '/study/university', label: 'University', end: false },
-    { to: '/study/data-analysis', label: 'Data Analysis', end: false },
-    { to: '/study/programming', label: 'Programming', end: false }
+    { to: '/study/marketing', label: 'Marketing', labelAr: 'التسويق', end: true },
+    { to: '/study/university', label: 'University', labelAr: 'الجامعة', end: false },
+    { to: '/study/data-analysis', label: 'Data Analysis', labelAr: 'تحليل البيانات', end: false },
+    { to: '/study/programming', label: 'Programming', labelAr: 'البرمجة', end: false }
 ];
 
 /* مساراتي is gone and its five places moved to /study/data-analysis. Anyone
@@ -3661,12 +3655,14 @@ function RedirectTo({ to }: { to: string }) {
 
 function StudyNav({ sticky = false }: { sticky?: boolean } = {}) {
     const t = useTranslator();
+    const { language } = React.useContext(LanguageContext);
+    const langDir = language === 'ar' ? 'rtl' : 'ltr';
     if (sticky) {
-        return <StickyBar label={t("أقسام Study")}>
-            {STUDY_VIEWS.map((view) => <NavLink key={view.to} to={view.to} end={view.end}>{view.label}</NavLink>)}
+        return <StickyBar label={t("أقسام المذاكرة")}>
+            {STUDY_VIEWS.map((view) => <NavLink key={view.to} to={view.to} end={view.end} dir={langDir}>{language === 'ar' ? view.labelAr : view.label}</NavLink>)}
         </StickyBar>;
     }
-    return <nav className="rm-jump rm-jump-sub rm-jump-four" aria-label={t("أقسام Study")}>
+    return <nav className="rm-jump rm-jump-sub rm-jump-four" aria-label={t("أقسام المذاكرة")}>
         {STUDY_VIEWS.map((view) => <NavLink key={view.to} to={view.to} end={view.end}>{view.label}</NavLink>)}
     </nav>;
 }
@@ -3725,10 +3721,7 @@ function UniversityPage({ owner, items }: { owner: boolean; items: LiveItem[] })
     const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <div className="rm-spot-wrap">
-            <Header title="University" fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("موادك ومحاضراتك وتسكات الجامعة.")} />
-            <SectionMark name="graduation-cap" color="#7A62C4" className="rm-fig-spot rm-fig-low" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="graduation-cap" color="#7A62C4" className="rm-fig-spot" /><span>University</span></span>} fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("موادك ومحاضراتك وتسكات الجامعة.")} />
         <UniversityCard items={items} owner={owner} />
     </>;
 }
@@ -3806,10 +3799,7 @@ function SubjectPage({ owner, items, collection, title, intro, placeholder, empt
     const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <div className="rm-spot-wrap">
-            <Header title={title} fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={intro} />
-            <SectionMark name={mark} color={markColor} className="rm-fig-spot rm-fig-low" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name={mark} color={markColor} className="rm-fig-spot" /><span>{title}</span></span>} fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={intro} />
         <SubjectCard collection={collection} items={items} owner={owner} title={title} placeholder={placeholder} emptyTitle={emptyTitle} emptyText={emptyText} />
     </>;
 }
@@ -3991,10 +3981,7 @@ function GymPage({ owner, gym, plan }: {
     const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
     const gymToday = isTrainingDay(gym, new Date());
     return <>
-        <div className="rm-spot-wrap">
-            <Header title="Gym" fact={gymToday ? t("يوم تمرين") : t("يوم راحة")} intro={gymToday ? t("تمرين النهاردة وسجل التمارين.") : undefined} />
-            <SectionMark name="barbell" color="#D2703F" className="rm-fig-spot" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="barbell" color="#D2703F" className="rm-fig-spot" /><span>Gym</span></span>} fact={gymToday ? t("يوم تمرين") : t("يوم راحة")} intro={gymToday ? t("تمرين النهاردة وسجل التمارين.") : undefined} />
         {gymToday ? <>
             <SubHead title={t("تمرين النهاردة")} meta={t("سجّل التمارين بالأرقام")} />
             <div className="rm-list">
@@ -4095,10 +4082,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
     }, [quiz]);
 
     return <>
-        <div className="rm-spot-wrap">
-            <Header title="Data Analysis" fact={t("5 أماكن")} intro={t("خمس أماكن، وكل مكان له كورساته لوحده.")} />
-            <SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" /><span>Data Analysis</span></span>} fact={t("5 أماكن")} intro={t("خمس أماكن، وكل مكان له كورساته لوحده.")} />
 
         <DataTrackCards />
         <Group label={t("المسار كله · 5 أماكن")}>
@@ -4229,10 +4213,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
     const targetValues: Record<string, number> = { excel: excel.done, english: englishDays.length, gym: gym.length };
 
     return <>
-        <div className="rm-spot-wrap">
-            <Header title={t("مساراتي")} fact={t("3 مسارات")} intro={t("فين واصل في كل مسار، وإيه اللي بعده.")} />
-            <SectionMark name="path" color="#3F7CC4" className="rm-fig-spot" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="path" color="#3F7CC4" className="rm-fig-spot" /><span>{t("مساراتي")}</span></span>} fact={t("3 مسارات")} intro={t("فين واصل في كل مسار، وإيه اللي بعده.")} />
         <Group label={t("من فوق لتحت")}>
             <div className="rm-tracks">
                 <Track
@@ -4342,10 +4323,7 @@ function ProgrammingPage({ owner, items, jsItems }: { owner: boolean; items: Liv
     const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <div className="rm-spot-wrap">
-            <Header title="Programming" fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل.")} />
-            <SectionMark name="code" color="#3E7A8C" className="rm-fig-spot rm-fig-low" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="code" color="#3E7A8C" className="rm-fig-spot" /><span>Programming</span></span>} fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل.")} />
         <JavaScriptPlace items={jsItems} owner={owner} />
         <SubjectCard collection="programming" items={items} owner={owner} title={t("كورسات وتمارين")} placeholder={t("ضيف كورس أو تمرين")} emptyTitle={t("لسه مفيش حاجة هنا")} emptyText={t("ضيف أول كورس أو تمرين برمجة، وتعلّم عليه لما تخلصه.")} />
     </>;
@@ -4406,10 +4384,7 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
     const ledgerStreak = firstNumber(points.find((item) => item.id === 'p-streak')?.detail);
     const countedTotal = useCountUp(total);
     return <>
-        <div className="rm-spot-wrap">
-            <Header title={t("نقطي")} intro={t("إجمالي النقط، وأيام ورا بعض.")} />
-            <SectionMark name="star" color="#C9922E" className="rm-fig-spot" />
-        </div>
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="star" color="#C9922E" className="rm-fig-spot" /><span>{t("نقطي")}</span></span>} intro={t("إجمالي النقط، وأيام ورا بعض.")} />
         <div className="rm-points">
             <div className="rm-points-item">
                 <span className="rm-points-number">{countedTotal}</span>
