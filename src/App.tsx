@@ -3367,9 +3367,7 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
                        the whole figure and a strip of floor in the band. The
                        intro keeps writing the camera for its first seconds,
                        so the framing is held every frame until it settles. */
-                    const tuned = Number(window.localStorage.getItem('rm-cam-z'));
-                    const sceneZ = Number.isFinite(tuned) && tuned > 0 ? tuned : 1800;
-                    const SCENE_CAMERA = { y: sceneZ * 0.04083, z: sceneZ };
+                    const SCENE_CAMERA = { y: 1400 * 0.04083, z: 1400 };
                     const frame = () => {
                         const camera = view._camera;
                         if (!camera) return;
