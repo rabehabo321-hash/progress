@@ -10,6 +10,488 @@ import type { SectionIconName } from './icons';
 import * as kit from '@instinct/files';
 import ADHKAR_DATA from './adhkar.json';
 
+/* Only UI strings are translated. Content and saved keys retain their original values. */
+type Language = 'ar' | 'en';
+const LANGUAGE_KEY = 'rm-language';
+const LanguageContext = React.createContext<{ language: Language; toggleLanguage: () => void }>({ language: 'ar', toggleLanguage: () => {} });
+const ENGLISH_UI: Record<string, string> = {
+  "${}، ${}": "{0}, {1}",
+  "الأساسيات": "Basics",
+  "المعادلات الشرطية والبحث": "Conditional formulas and lookups",
+  "التنقية وترتيب البيانات": "Filtering and sorting data",
+  "الجداول الديناميكية": "Pivot tables",
+  "الرسوم والتنسيق": "Charts and formatting",
+  "التواريخ والنصوص": "Dates and text",
+  "معادلات متقدمة والتحليل": "Advanced formulas and analysis",
+  "التقارير والمشاريع": "Reports and projects",
+  "أدوات الجداول": "Table tools",
+  "حيل واختصارات": "Tips and shortcuts",
+  "الماكرو": "Macros",
+  "إكسل": "Excel",
+  "إنجليزي": "English",
+  "جيم": "Gym",
+  "الدرس": "Lesson",
+  "لسه ناقص": "Not available yet",
+  "خلصت": "Mark done",
+  "تم": "Done",
+  "${} نقط": "{0} points",
+  "تم ${}": "Completed {0}",
+  "إلغاء": "Undo",
+  "شيل العلامة": "Uncheck lesson",
+  "علّم إن الحلقة خلصت": "Mark lesson complete",
+  "الأسبوع الأول": "Week 1",
+  "الأسبوع الثاني": "Week 2",
+  "الأسبوع الثالث": "Week 3",
+  "الأسبوع الرابع": "Week 4",
+  "الأسبوع الخامس": "Week 5",
+  "الأسبوع السادس": "Week 6",
+  "الأسبوع السابع": "Week 7",
+  "الأسبوع الثامن": "Week 8",
+  "الأسبوع التاسع": "Week 9",
+  "الأسبوع العاشر": "Week 10",
+  "الأسبوع الحادي عشر": "Week 11",
+  "الأسبوع الثاني عشر": "Week 12",
+  "الأسبوع الثالث عشر": "Week 13",
+  "الأسبوع الرابع عشر": "Week 14",
+  "الأسبوع الخامس عشر": "Week 15",
+  "الأسبوع السادس عشر": "Week 16",
+  "الأسبوع السابع عشر": "Week 17",
+  "الأسبوع الثامن عشر": "Week 18",
+  "الأسبوع التاسع عشر": "Week 19",
+  "الأسبوع العشرين": "Week 20",
+  "الأسبوع الواحد والعشرين": "Week 21",
+  "الأسبوع الثاني والعشرين": "Week 22",
+  "إنجازات JavaScript": "JavaScript achievements",
+  "المستوى": "Level",
+  "شارات": "Badges",
+  "${} شارات": "Badges: {0}",
+  "كل أسبوع كامل = 100 XP. مستوى جديد كل 3 أسابيع.": "100 XP per completed week. Level up every 3 weeks.",
+  "الأسبوع ${} · من الحلقة ${} لـ ${}": "Week {0} · Lessons {1} to {2}",
+  "الأسبوع ${}، من الحلقة ${} لـ ${} — ${}%${}": "Week {0}, lessons {1} to {2}: {3}%{4}",
+  "، خلص": ", complete",
+  "الحلقات": "Lessons",
+  "شارة الأسبوع المكتمل": "Week completion badge",
+  "الفيديو": "Video",
+  "يوم ورا بعض": "Consecutive days",
+  "أطول سلسلة:": "Longest streak:",
+  "يوم": "days",
+  "النهاردة محسوب": "Today counts",
+  "لسه محتاج حاجة النهاردة": "No activity logged today",
+  "اكتب اسم التمرين الأول": "Enter the exercise name first",
+  "${} كجم": "{0} kg",
+  "الحفظ مش متاح هنا": "Saving isn't available here",
+  "اتسجل": "Logged",
+  "التمرين": "Exercise",
+  "اسم التمرين": "Exercise name",
+  "سِتات": "Sets",
+  "عدّات": "Reps",
+  "وزن": "Weight",
+  "ملاحظة": "Note",
+  "اختياري": "Optional",
+  "آخر مرة": "Last time",
+  "من غير أرقام": "No numbers recorded",
+  "سجّل التمرين": "Log workout",
+  "أول تمرين تسجله هيبقى هو اللي بيظهر جنب كل تمرين بعده.": "Once you log a workout, its numbers will appear beside each exercise next time.",
+  "امسح": "Delete",
+  "النهاردة": "Today",
+  "من": "of",
+  "جملة اتقالت": "Sentence spoken",
+  "لسه مفيش جمل لليوم ده.": "No sentences for this day yet.",
+  "قلتها": "I said it",
+  "اتقالت": "Spoken",
+  "ضيف جملة": "Add a sentence",
+  "ضيف": "Add",
+  "ملاحظة الفويس": "Voice note",
+  "إيه اللي اشتغل في الفويس؟": "What went well in the voice note?",
+  "حفظ": "Save",
+  "غلطات اتصححت": "Mistakes corrected",
+  "غلطة واتصلحت": "Corrected mistake",
+  "اللي اتحرك": "What moved forward",
+  "إيه اللي خلص فعلًا الأسبوع ده؟": "What did you finish this week?",
+  "اللي وقف": "What stalled",
+  "إيه اللي اتأخر أو وقف؟": "What was delayed or stalled?",
+  "خطة الأسبوع الجاي": "Next week's plan",
+  "أول حاجة هتعملها الأسبوع الجاي": "The first thing you'll do next week",
+  "اتحفظت": "Saved",
+  "مراجعة الأسبوع": "Weekly review",
+  "حفظ المراجعة": "Save review",
+  "5 جمل إنجليزي": "5 English sentences",
+  "${} من ${} جملة مسجلة": "{0} of {1} sentences logged",
+  "الكارت في صفحة English": "This card is on the English page",
+  "الجيم النهاردة": "Today's workout",
+  "سجّل التمارين بالأرقام في صفحة Gym": "Record your workout numbers on the Gym page",
+  "السنة": "Year",
+  "يوم فيه نشاط": "Active day",
+  "${} يوم فيه نشاط في ${}": "{0} active days in {1}",
+  "أقل": "Less",
+  "أكتر": "More",
+  "وقّف · ${} د": "Stop · {0} min",
+  "ابدأ": "Start",
+  "النهاردة ${} د · الأسبوع ${} د": "Today {0} min · This week {1} min",
+  "قفلتها متأخر؟ صحّح الدقايق": "Stopped late? Adjust the minutes",
+  "الدقايق الصح": "Correct number of minutes",
+  "ساعة": "hour",
+  "ساعتين": "hours",
+  "ساعات": "hours",
+  "دقيقة": "minute",
+  "دقيقتين": "minutes",
+  "دقايق": "min",
+  "ثانية": "second",
+  "ثانيتين": "seconds",
+  "ثواني": "seconds",
+  "و": "and",
+  "${} ساعة": "{0} hours",
+  "ساعات آخر 7 أيام": "Study time in the past 7 days",
+  "لسه فاضي": "Nothing here yet",
+  "أول ما تسجل جلسة، ساعات كل يوم هتظهر هنا.": "Log a session to see time spent each day.",
+  "خطة النهاردة: ابدأ بالحلقة ${}${}، وانت خلصت ${} من ${}.": "Today's plan: start with lesson {0}{1}. You've completed {2} of {3}.",
+  "وبعدها الحلقة ${}.": "Then lesson {0}.",
+  "والحلقة": "and lesson",
+  "ومفيش جمل إنجليزي متسجلة النهاردة — سجّل 5 جمل.": "No English sentences logged today. Log 5 sentences.",
+  "فاضل ${} جملة إنجليزي من ${}.": "{0} of {1} English sentences left.",
+  "وجمل الإنجليزي خلصت النهاردة.": "You've finished today's English sentences.",
+  "وعندك تمرين جيم النهاردة.": "You have a workout today.",
+  "ساعات الأسبوع: ${} ساعة.": "Study time this week: {0} hours.",
+  "ساعات الأسبوع لسه صفر — شغّل مؤقت Study Time وانت بتذاكر.": "No study time logged this week. Start the Study Time timer when you sit down to study.",
+  "راجع تقدمي: إكسل ${} من ${} حلقة (${}%). إنجليزي ${} يوم مسجل. جيم ${} جلسة. آخر 7 أيام مذاكرة ${} ساعة. سلسلة ${} يوم، وأطول سلسلة ${}. إجمالي ${} نقطة، والنهاردة ${} من ${}.": "Progress: Excel {0} of {1} lessons ({2}%). English: {3} days logged. Gym: {4} sessions. Study time in the past 7 days: {5} hours. Streak: {6} days; longest: {7}. Total points: {8}; today: {9} of {10}.",
+  "إيه الجاي: الحلقة ${}${}.": "Next: lesson {0}{1}.",
+  "وفي الطابور: ${}.": "In your queue: {0}.",
+  "،": ",",
+  "وأول حاجة تعملها: ابدأ مؤقت Study Time.": "Start with the Study Time timer.",
+  "مش فاهم السؤال ده، ومش هخترع إجابة. جرّب واحد من التلاتة: خطط يومي، راجع تقدمي، أو إيه الجاي.": "I didn't understand that. Try Plan my day, Review my progress, or What's next.",
+  "المساعد": "Assistant",
+  "من بيانات الصفحة": "From your page data",
+  "خطط يومي": "Plan my day",
+  "راجع تقدمي": "Review my progress",
+  "إيه الجاي": "What's next",
+  "اسأل فرايدي": "Ask Friday",
+  "اكتب: خطط يومي / راجع تقدمي / إيه الجاي": "Try: Plan my day / Review my progress / What's next",
+  "اسأل": "Ask",
+  "دوس زرار أو اكتب سؤالك، والجواب هيتحسب من اللي على الصفحة.": "Choose a button or type a question. The answer uses the data on this page.",
+  "${} النهاردة": "{0} today",
+  "لسه مفيش وقت النهاردة": "No time logged today yet",
+  "دوس ابدأ لما تقعد تذاكر، ووقّف لما تقوم. الوقت بيتحسب لوحده.": "Start the timer when you sit down to study and stop it when you're done.",
+  "شغال دلوقتي": "Timer running",
+  "جاهز تبدأ؟": "Ready to start?",
+  "بدأت ${}": "Started {0}",
+  "الوقت هيبدأ من الصفر": "The timer will start at zero",
+  "وقّف": "Stop",
+  "الحفظ بيتاح لما تفتح الصفحة بحسابك.": "Sign in to your account to save.",
+  "الجلسات": "Sessions",
+  "${} جلسة": "{0} sessions",
+  "أول ما تبدأ وتوقّف، الجلسة هتظهر هنا بالوقت اللي قعدته.": "After you start and stop the timer, your session will show here.",
+  "مجموع النهاردة": "Today's total",
+  "مفيش جلسات": "No sessions",
+  "الأسئلة لسه": "Questions aren't available yet",
+  "كويز · ${} سؤال${}": "Quiz · {0} questions{1}",
+  " · غلطت في ${}": " · {0} incorrect",
+  "صح": "Correct",
+  "غلط — الصح متعلّم": "Incorrect. Correct answer marked.",
+  "درس ${}": "Lesson {0}",
+  "دروس إكسل": "Excel lessons",
+  "أيام إنجليزي": "English days",
+  "جلسات جيم": "Gym sessions",
+  "${} من ${}": "{0} of {1}",
+  "${} يوم فاضل · لحد ${}": "{0} days left · Until {1}",
+  "عدّل": "Edit",
+  "الهدف": "Goal",
+  "آخر ميعاد": "Deadline",
+  "حفظ الهدف": "Save goal",
+  "اكتب اسم الحاجة الأول": "Enter a name first",
+  "اتحفظ": "Saved",
+  "المسار": "Track",
+  "مفيش حاجة محفوظة هنا لسه.": "Nothing saved here yet.",
+  "الاسم": "Name",
+  "كورس، ملف PDF، لينك": "Course, PDF, or link",
+  "لينك (اختياري)": "Link (optional)",
+  "ملاحظة (اختياري)": "Note (optional)",
+  "ليه محفوظ": "Why it's saved",
+  "ضيف للمكتبة": "Add to library",
+  "نقط النهاردة": "Today's points",
+  "${} نقط · خطة اليوم ${}": "{0} points · Today's plan {1}",
+  "${} من ${} نقط": "{0} of {1} points",
+  "لسه": "Not yet",
+  "البيت": "Home",
+  "الجامع": "Mosque",
+  "الفجر": "Fajr",
+  "ركعتان قبل": "2 before",
+  "السنة:": "Sunnah:",
+  "الظهر": "Dhuhr",
+  "أربع قبل": "4 before",
+  "ركعتان بعد": "2 after",
+  "العصر": "Asr",
+  "المغرب": "Maghrib",
+  "العشاء": "Isha",
+  "مواقيت النهاردة": "Today's prayer times",
+  "طنطا ·": "Tanta ·",
+  "من 5": "of 5",
+  "الجاية": "Next",
+  "نقط": "pts",
+  "الوتر": "Witr",
+  "بعد العشاء": "After Isha",
+  "صلّيتها": "Prayed",
+  "في الجامع: النهاردة": "At the mosque: Today",
+  "· الأسبوع": "· This week",
+  "صفحة": "Page",
+  "سورة ${}": "Surah {0}",
+  "صفحة ${} من ${}": "Page {0} of {1}",
+  "باقي ${} يوم · ${} نقط": "{0} days left · {1} points",
+  "نهاية صفحة ${}": "End of page {0}",
+  "خلصت الورد النهاردة": "Today's reading complete",
+  "خلصت الورد": "Mark reading complete",
+  "تعديل الورد": "Edit reading plan",
+  "صفحات في اليوم": "Pages per day",
+  "ابدأ من صفحة": "Start at page",
+  "اكتب حاجة الأول": "Write something first",
+  "يوميات النهاردة": "Today's journal",
+  "متحفظ · تعديله النهاردة بس": "Saved · Editable today only",
+  "اكتب اللي تحبه، كام سطر": "Write a few lines about anything",
+  "إيه اللي حصل النهاردة؟ إيه اللي اتعلمته، وإيه اللي وقف قدامك": "What happened today? What did you learn? What got in your way?",
+  "احفظ": "Save",
+  "${} حرف": "{0} characters",
+  "اقفل السجل": "Close log",
+  "آخر ${} يوم": "Last {0} days",
+  "درس إكسل": "Excel lesson",
+  "درسان إكسل": "Excel lessons",
+  "يوم نشاط": "Active day",
+  "يومان نشاط": "Active days",
+  "أيام نشاط": "Active days",
+  "صلاة في الجامع": "Prayer at the mosque",
+  "صلاتان في الجامع": "Prayers at the mosque",
+  "صلوات في الجامع": "Prayers at the mosque",
+  "جلسة جيم": "Gym session",
+  "جلستان جيم": "Gym sessions",
+  "دقيقة مذاكرة": "Study minute",
+  "دقيقتان مذاكرة": "Study minutes",
+  "دقائق مذاكرة": "Study minutes",
+  "نقطة": "point",
+  "نقطتان": "points",
+  "نقاط": "points",
+  "آخر سبعة أيام": "Past 7 days",
+  "مقدرتش أعمل الصورة على المتصفح ده": "Couldn't make the image in this browser",
+  "صورة الأسبوع": "Weekly snapshot",
+  "الأرقام من سجلك لآخر سبعة أيام، والصورة بتتعمل على تليفونك مش على سيرفر.": "The numbers come from the past seven days. The image is made on your phone.",
+  "بستعد...": "Preparing…",
+  "اعملها تاني": "Make it again",
+  "اعمل الصورة": "Create image",
+  "نزّل الصورة": "Download image",
+  "سورة الكهف": "Surah Al-Kahf",
+  "قرأتها · ${} نقط": "Read · {0} points",
+  "${} نقط · الجمعة": "{0} points · Friday",
+  "قرأتها": "Read it",
+  "اقفل السورة": "Close surah",
+  "اقرأ السورة": "Read surah",
+  "اتصل بأهلك": "Call family",
+  "مرة في الأسبوع · الجمعة · ${} نقط": "Once a week · Friday · {0} points",
+  "فوق": "Move up",
+  "تحت": "Move down",
+  "مفيش حاجة في الطابور هنا. ضيف اللي بعده.": "Nothing in the queue yet. Add what's next.",
+  "اللي بعده في المسار ده": "Next in this track",
+  "الامتحان محتاج ٤ دروس عليها أسئلة من اللي خلصتهم في آخر أسبوع. عندك ${}، والأسئلة لسه بتتكتب لبقية الدروس.": "The exam needs 4 lessons with questions from the lessons you finished in the past week. You have {0}; questions for the other lessons are still being written.",
+  "نتيجتك: ${} من ${}": "Your score: {0} of {1}",
+  "امتحان الأسبوع · ${} سؤال": "Weekly exam · {0} questions",
+  "${} نقطة لو عديت": "{0} points for passing",
+  "عدّيت الأسبوع ده.": "You passed this week.",
+  "لسه محتاج ٧ صح من ١٠. جرّب تاني.": "You need 7 out of 10 correct. Try again.",
+  "سلّم الامتحان": "Submit exam",
+  "أذكاري": "My Adhkar",
+  "أهلاً": "Welcome",
+  "الوضع الداكن": "Dark mode",
+  "الوضع الفاتح": "Light mode",
+  "الرئيسية": "Home",
+  "نقط اليوم، يومياتك، وسلسلتك": "Today's points, journal, and streak",
+  "مساراتي": "My tracks",
+  "إكسل وإنجليزي وجيم، وهدف الشهر": "Excel, English, Gym, and your monthly goal",
+  "Marketing و University و Data Analysis و Programming و English": "Marketing, University, Data Analysis, Programming, and English",
+  "نقطي": "My points",
+  "إجمالي النقط، وأيام ورا بعض": "Total points and consecutive days",
+  "الفروض والسنن، الأذكار، وورد القرآن": "Obligatory prayers, Sunnah prayers, Adhkar, and Quran reading",
+  "تمرين النهاردة وسجل التمارين": "Today's workout and workout log",
+  "${} أقسام": "{0} sections",
+  "كل حاجة في مكان واحد. دوس على القسم اللي عايزه.": "Everything in one place. Choose a section to open it.",
+  "كورسات وشغل التسويق، خطوة خطوة.": "Marketing courses and work, step by step.",
+  "موادك ومحاضراتك وتسكات الجامعة.": "Your university subjects, lectures, and assignments.",
+  "Excel 67 حلقة، وكويز على كل جزء.": "67 Excel lessons, with a quiz for each topic.",
+  "الكورسات والتمارين، وكورس JavaScript كامل.": "Courses, exercises, and the full JavaScript course.",
+  "5 جمل + فويس نوت كل يوم.": "5 sentences and a voice note every day.",
+  "كل قسم في كارت. دوس على اللي عايزه.": "Choose a card to open its section.",
+  "أقسام الموقع": "Site sections",
+  "أقسام النهاردة": "Today's sections",
+  "نقط النهاردة، يومياتك، وسلسلتك. كل قسم من فوق في صفحته.": "Today's points, journal, and streak. Use the links above to switch sections.",
+  "${} من ${} نقطة": "{0} of {1} points",
+  "مهام اليوم": "Today's tasks",
+  "الإجمالي:": "Total:",
+  "نقطة، محسوب من اللي علّمته. النقط بتزيد لما تعلّم وبتنقص لو شلت العلامة.": "points, based on what's checked. Checking adds points; unchecking removes them.",
+  "افتح الأذكار": "Open Adhkar",
+  "اقفل": "Close",
+  "اقرأ الباقي": "Read more",
+  "ابدأ من الأول": "Start over",
+  "اقفل الأذكار": "Close Adhkar",
+  "5 فروض + السنن · الأذكار · الورد": "5 obligatory prayers + Sunnah · Adhkar · Quran reading",
+  "الفروض والسنن، الأذكار، وورد القرآن.": "Obligatory prayers, Sunnah prayers, Adhkar, and Quran reading.",
+  "الصلوات": "Prayers",
+  "5 فروض + السنن": "5 obligatory prayers + Sunnah",
+  "الأذكار": "Adhkar",
+  "${} نقط لكل واحد": "{0} points each",
+  "أذكار الصباح": "Morning Adhkar",
+  "من بعد الفجر لحد طلوع الشمس": "From Fajr to sunrise",
+  "أذكار المساء": "Evening Adhkar",
+  "من بعد العصر لحد غروب الشمس": "From Asr to sunset",
+  "ورد القرآن": "Daily Quran reading",
+  "${} صفحة في اليوم": "{0} pages per day",
+  "الجمعة": "Friday",
+  "أقسام Study": "Study sections",
+  "اكتب اسم المادة الأول": "Enter the subject name first",
+  "اتضافت": "Added",
+  "لسه مفيش حاجة هنا": "Nothing here yet",
+  "ضيف أول مادة أو محاضرة أو تسك من الجامعة، وهتلاقيها هنا، وتعلّم عليها لما تخلصها.": "Add a subject, lecture, or assignment and check it off when you're done.",
+  "اسم المادة أو المحاضرة": "Subject or lecture name",
+  "مواد الجامعة": "University subjects",
+  "ضيف مادة أو محاضرة": "Add a subject or lecture",
+  "اكتب الاسم الأول": "Enter the name first",
+  "${} من ${} جمل": "{0} of {1} sentences",
+  "5 جمل + فويس نوت": "5 sentences and a voice note",
+  "خمس جمل كل يوم، والفويس نوت بتاعك.": "Five sentences a day, plus your voice note.",
+  "الجمل والصوت": "Sentences and audio",
+  "5 جمل + فويس نوت كل يوم": "5 sentences and a voice note every day",
+  "لسه مفيش جمل مسجلة النهاردة": "No sentences logged today yet",
+  "اليوم الأول: ظهر وبايسبس": "Day 1: Back and biceps",
+  "2 بلاطة": "2 plates",
+  "9 بلاطات": "9 plates",
+  "35 كجم": "35 kg",
+  "40 كجم": "40 kg",
+  "5 بلاطات": "5 plates",
+  "25 كجم": "25 kg",
+  "اليوم التاني: صدر ودراعات": "Day 2: Chest and arms",
+  "20 كجم": "20 kg",
+  "4 بلاطات": "4 plates",
+  "8 بلاطات": "8 plates",
+  "10 كجم": "10 kg",
+  "10 بلاطات": "10 plates",
+  "اليوم التالت: رجل": "Day 3: Legs",
+  "7 بلاطات": "7 plates",
+  "60 كجم": "60 kg",
+  "مفيش سجل": "No record",
+  "30 كجم": "30 kg",
+  "اليوم الرابع: علوي": "Day 4: Upper body",
+  "11 بلاطة": "11 plates",
+  "اليوم الخامس: رجل كامل": "Day 5: Full lower body",
+  "تسخين": "Warm-up",
+  "شغل": "Working sets",
+  "راحة": "Rest",
+  "د": "min",
+  "آخر وزن": "Last weight",
+  "آخر وزن ${}": "Last weight for {0}",
+  "يوم تمرين": "Workout day",
+  "يوم راحة": "Rest day",
+  "تمرين النهاردة وسجل التمارين.": "Today's workout and workout log.",
+  "تمرين النهاردة": "Today's workout",
+  "سجّل التمارين بالأرقام": "Log your workout numbers",
+  "عدّ التمرين لما تخلصه": "Check off your workout when done",
+  "النهاردة يوم راحة، مفيش تمرين في الخطة.": "Today is a rest day. No workout is scheduled.",
+  "جدول التمرين": "Workout plan",
+  "${} أيام · ${} تمرين": "{0} days · {1} exercises",
+  "الجدول كامل · 5 أيام": "Full plan · 5 days",
+  "جدول التمرين الكامل": "Full workout plan",
+  "سيب في التانك تكرار واحد أو صفر (": "Leave one or zero reps in reserve (",
+  ")، والإيقاع ثانية لثانية.": "), with a one-second tempo each way.",
+  "أماكن المسار": "Track topics",
+  "5 أماكن": "5 topics",
+  "خمس أماكن، وكل مكان له كورساته لوحده.": "Five topics, each with its own courses.",
+  "المسار كله · 5 أماكن": "Full track · 5 topics",
+  "المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده:": "The track is split into five topics, each with its own courses:",
+  "ثم": "then",
+  "(اختياري) ثم": "(optional), then",
+  "Excel هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.": "Excel is the only topic with a course right now. The other topics are ready for courses you choose later.",
+  "1 · فيه كورس كامل": "1 · Full course available",
+  "الحلقات والمدة من صفحة الكورس على": "Lessons and durations are listed on",
+  "، والترتيب زي بلاي ليست يوتيوب.": ", in the same order as the YouTube playlist.",
+  "افتح البلاي ليست": "Open playlist",
+  "4 دروس في اليوم تخلص الكورس في 17 يوم. دوس \"خلصت\" على الدرس اللي خلصته.": "At four lessons a day, you'll finish in 17 days. Mark lessons as done as you go.",
+  "PDF الدروس: ${} من ${} متسجلين، والباقي لسه ناقص.": "Lesson PDFs: {0} of {1} added. The rest aren't available yet.",
+  "${} من ${} · ${} دقيقة · PDF ${} من ${}": "{0} of {1} · {2} min · PDFs {3} of {4}",
+  "2 · لسه ما بدأتش": "2 · Not started",
+  "مكان كورسات Power BI": "Power BI courses",
+  "الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.": "The courses you choose will go here. You can track each one separately.",
+  "3 · اختياري": "3 · Optional",
+  "مكان كورسات Tableau · اختياري": "Tableau courses · Optional",
+  "مش شرط تكملة المسار، بيتفتح لو احتاجه شغل بعينه.": "You can skip this topic unless a project calls for it.",
+  "4 · لسه ما بدأتش": "4 · Not started",
+  "مكان كورسات SQL": "SQL courses",
+  "5 · لسه ما بدأتش": "5 · Not started",
+  "مكان كورسات Python": "Python courses",
+  "3 مسارات": "3 tracks",
+  "فين واصل في كل مسار، وإيه اللي بعده.": "See where you are in each track and what's next.",
+  "من فوق لتحت": "In order",
+  "الجاي: الحلقة ${} — ${}": "Next: lesson {0} ({1})",
+  "الجاي: الحلقة ${}": "Next: lesson {0}",
+  "${} يوم": "{0} days",
+  "عادة يومية": "Daily habit",
+  "آخر يوم: ${}": "Last day: {0}",
+  "الجاي: 5 جمل النهاردة": "Next: 5 sentences today",
+  "جلسة واحدة": "1 session",
+  "آخر جلسة: ${}": "Last session: {0}",
+  "الجاي: نفس تمرين 21 نوفمبر، بوزن أعلى": "Next: repeat the November 21 workout with more weight",
+  "هدف لكل مسار": "One goal per track",
+  "هدف الشهر": "Monthly goal",
+  "سجل التمرين": "Workout log",
+  "اللي بعده إيه، بالترتيب": "What's next, in order",
+  "طابور الكورسات": "Course queue",
+  "من دروس آخر أسبوع": "From lessons completed in the past week",
+  "امتحان أسبوعي": "Weekly exam",
+  "لينكات وملفات كل مسار": "Links and files for each track",
+  "المكتبة": "Library",
+  "من ${}": "of {0}",
+  "دروس خلصت": "Lessons completed",
+  "أيام نشطة": "Active days",
+  "إجمالي النقط": "Total points",
+  "الكورس كامل بالترتيب، من الحلقة 1 لـ": "The complete course in order, from lesson 1 to",
+  "${} حلقة · ${} ساعة تقريبًا. كل حلقة لها لينك، والمربع اللي جنبها بيتحفظ في المتصفح.": "{0} lessons · About {1} hours. Each lesson has a link and a checkbox saved in this browser.",
+  "من الحلقة 1 لـ ${}": "Lessons 1 to {0}",
+  "البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل.": "Programming: courses, exercises, and the full JavaScript course.",
+  "كورسات وتمارين": "Courses and exercises",
+  "ضيف كورس أو تمرين": "Add a course or exercise",
+  "ضيف أول كورس أو تمرين برمجة، وتعلّم عليه لما تخلصه.": "Add your first programming course or exercise, then mark it when you're done.",
+  "${} نقطة": "{0} points",
+  "${} نقطة في 14 يوم": "{0} points in 14 days",
+  "آخر أسبوعين": "Past two weeks",
+  "لسه مفيش نقط مسجلة في آخر أسبوعين. أول ما تعلّم حاجة، عمود اليوم هيتحط هنا.": "No points logged in the past two weeks. Once you check something off, today's bar will appear here.",
+  "كل عمود يوم من آخر أسبوعين، وطوله نقط اليوم نفسه، محسوبة من اللي علّمته.": "Each bar shows the points earned that day from the things you checked off.",
+  "إجمالي النقط، وأيام ورا بعض.": "Total points and consecutive days.",
+  "أيام ورا بعض": "Consecutive days",
+  "نقط النهاردة:": "Today's points:",
+  "النقط محسوبة من العلامات نفسها: بتزيد لما تعلّم وبتنقص لو شلت العلامة. جدول القيم في كود الصفحة.": "Points are based on the items you mark done. Unchecking an item removes its points.",
+  "اللهم صلِّ وسلم وبارك على سيدنا محمد": "May Allah bless our Prophet Muhammad and grant him peace.",
+  "ضيف كورس أو موضوع": "Add a course or topic",
+  "ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه.": "Add your first marketing course or topic, then mark it when you're done.",
+  "الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.": "The page saves your work automatically. Last reviewed December 10, 2026."
+};
+function initialLanguage(): Language {
+    try { return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'ar'; } catch { return 'ar'; }
+}
+function ui(language: Language, phrase: string, ...values: unknown[]): string {
+    if (language === 'en') {
+        const key = phrase.trim();
+        if (Object.prototype.hasOwnProperty.call(ENGLISH_UI, key)) {
+            const translated = ENGLISH_UI[key].replace(/\{(\d+)\}/g, (_match, index) => String(values[Number(index)] ?? ''));
+            return phrase.slice(0, phrase.length - phrase.trimStart().length) + translated + phrase.slice(phrase.trimEnd().length);
+        }
+    }
+    let index = 0;
+    return phrase.replace(/\$\{\}/g, () => String(values[index++] ?? ''));
+}
+// The number and duration are course metadata. Translate only the labels.
+function lessonDetail(detail: string, language: Language): string {
+    if (language === 'ar') return detail;
+    const match = detail.match(/^الحلقة (\d+) · (.+)$/);
+    return match ? `Lesson ${match[1]} · ${match[2].replace(/ دقيقة$/, ' min')}` : detail;
+}
+function useTranslator() {
+    const { language } = React.useContext(LanguageContext);
+    return React.useCallback((phrase: string, ...values: unknown[]) => ui(language, phrase, ...values), [language]);
+}
+
+
 /* The vendored drawing and animation libraries load as plain files next to this
    one; their licences sit beside them in src/vendor. */
 const VivusCtor: any = typeof window !== 'undefined' ? (window as any).Vivus : null;
@@ -82,20 +564,27 @@ function shift(date: Date, days: number): Date {
 const DAY_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
 const TIME_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
 const TODAY_LABEL = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
+const EN_DAY_LABEL = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+const EN_TIME_LABEL = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit' });
+const EN_TODAY_LABEL = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
-function dayLabel(key: string): string {
+function dayLabel(key: string, language: Language = 'ar'): string {
+    const format = language === 'en' ? EN_DAY_LABEL : DAY_LABEL;
     const day = dayOf(key);
-    return day ? DAY_LABEL.format(day) : '';
+    return day ? format.format(day) : '';
 }
 
-function stampLabel(value?: string): string {
+function stampLabel(value?: string, language: Language = 'ar'): string {
+    const format = language === 'en' ? EN_DAY_LABEL : DAY_LABEL;
+    const clock = language === 'en' ? EN_TIME_LABEL : TIME_LABEL;
+    const t = (phrase: string, ...args: unknown[]) => ui(language, phrase, ...args);
     const day = dayOf(value);
     if (!day) return '';
     const time = (value as string).slice(11, 16);
-    if (!/^\d{2}:\d{2}$/.test(time)) return DAY_LABEL.format(day);
+    if (!/^\d{2}:\d{2}$/.test(time)) return format.format(day);
     const [h, m] = time.split(':').map(Number);
     const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
-    return `${DAY_LABEL.format(day)}، ${TIME_LABEL.format(at)}`;
+    return t("${}، ${}", format.format(day), clock.format(at));
 }
 
 function firstNumber(text?: string): number {
@@ -494,15 +983,18 @@ function Track({ name, value, note, share, main, extra }: { name: string; value:
 
 /* One tappable control per row: records the moment, or takes it back. */
 function PdfSlot({ item }: { item: LiveItem }) {
+    const t = useTranslator();
     const href = item.pdf || item.url || '';
     const has = /^https?:\/\//.test(href);
     if (has) {
-        return <a className="rm-pdfslot is-set" href={href} target="_blank" rel="noreferrer" dir="rtl"><bdi>PDF</bdi><span>الدرس</span></a>;
+        return <a className="rm-pdfslot is-set" href={href} target="_blank" rel="noreferrer"><bdi>PDF</bdi><span>{t("الدرس")}</span></a>;
     }
-    return <span className="rm-pdfslot is-empty" dir="rtl"><bdi>PDF</bdi><span>الدرس</span><span className="rm-pdf-state">لسه ناقص</span></span>;
+    return <span className="rm-pdfslot is-empty"><bdi>PDF</bdi><span>{t("الدرس")}</span><span className="rm-pdf-state">{t("لسه ناقص")}</span></span>;
 }
 
 function DoneRow({ collection, item, owner, openLabel = 'خلصت', doneLabel = 'تم', hideDetail = false, points, pdfSlot = false, children }: { collection: string; item: LiveItem; owner: boolean; openLabel?: string; doneLabel?: string; hideDetail?: boolean; points?: number; pdfSlot?: boolean; children?: React.ReactNode }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const done = item.done === true;
     const toggle = () => {
         const target = edits(collection);
@@ -512,11 +1004,11 @@ function DoneRow({ collection, item, owner, openLabel = 'خلصت', doneLabel = 
     };
     const pdf = item.url && /^https?:\/\//.test(item.url) ? item.url : '';
     const meta: string[] = [];
-    if (!hideDetail && item.detail) meta.push(item.detail);
-    if (typeof points === 'number' && points > 0) meta.push(`${points} نقط`);
+    if (!hideDetail && item.detail) meta.push(pdfSlot ? lessonDetail(item.detail, lang) : item.detail);
+    if (typeof points === 'number' && points > 0) meta.push(t("${} نقط", points));
     if (done) {
-        const when = stampLabel(item.badge);
-        if (when) meta.push(`تم ${when}`);
+        const when = stampLabel(item.badge, lang);
+        if (when) meta.push(t("تم ${}", when));
     }
     return <div className={done ? 'rm-row is-done' : 'rm-row'}>
         <button
@@ -525,8 +1017,8 @@ function DoneRow({ collection, item, owner, openLabel = 'خلصت', doneLabel = 
             onClick={toggle}
             disabled={!owner}
             aria-pressed={done}
-            aria-label={`${item.title || ''} — ${done ? 'إلغاء' : openLabel}`}
-        >{done ? doneLabel : openLabel}</button>
+            aria-label={`${item.title || ''} — ${done ? t("إلغاء") : t(openLabel)}`}
+        >{t(done ? doneLabel : openLabel)}</button>
         <div className="rm-row-body">
             <span className="rm-title">{item.title}</span>
             <span className="rm-meta">
@@ -598,11 +1090,13 @@ function TickBox({ done, label, onToggle }: { done: boolean; label: string; onTo
 }
 
 function LessonRow({ item, done, onToggle, children }: { item: LiveItem; done: boolean; onToggle: () => void; children?: React.ReactNode }) {
+    const { language } = React.useContext(LanguageContext);
+    const t = useTranslator();
     return <div className={done ? 'rm-row is-done' : 'rm-row'}>
-        <TickBox done={done} label={`${item.title || ''} — ${done ? 'شيل العلامة' : 'علّم إن الحلقة خلصت'}`} onToggle={onToggle} />
+        <TickBox done={done} label={`${item.title || ''} — ${done ? t("شيل العلامة") : t("علّم إن الحلقة خلصت")}`} onToggle={onToggle} />
         <div className="rm-row-body">
             <span className="rm-title">{item.title}</span>
-            {item.detail ? <span className="rm-meta">{item.detail}</span> : null}
+            {item.detail ? <span className="rm-meta">{lessonDetail(item.detail, language)}</span> : null}
             {children}
         </div>
     </div>;
@@ -642,6 +1136,7 @@ function jsWeeks(items: LiveItem[]): JsWeek[] {
 }
 
 function JsLessonList({ items }: { items: LiveItem[] }) {
+    const t = useTranslator();
     const [ticks, setTicks] = React.useState<Record<string, boolean>>(() => {
         const saved = readStore(JS_TICK_KEY);
         const out: Record<string, boolean> = {};
@@ -695,13 +1190,13 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
     const level = 1 + Math.floor(earnedWeeks.length / 3);
     return <>
         <div className="rm-js-rewards" style={{ border: '1px solid var(--rm-mist)', borderRadius: 16, background: 'var(--rm-paper)', padding: 14, marginBottom: 10, display: 'grid', gap: 8 }}>
-            <strong>إنجازات JavaScript</strong>
+            <strong>{t("إنجازات JavaScript")}</strong>
             <div aria-live="polite" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px' }}>
-                <span>المستوى <bdi>{level}</bdi></span>
+                <span>{t("المستوى ")}<bdi>{level}</bdi></span>
                 <span><bdi>{xp} XP</bdi></span>
-                <span><bdi>{earnedWeeks.length}</bdi> شارات</span>
+                <span>{t("${} شارات", earnedWeeks.length)}</span>
             </div>
-            <small>كل أسبوع كامل = 100 XP. مستوى جديد كل 3 أسابيع.</small>
+            <small>{t("كل أسبوع كامل = 100 XP. مستوى جديد كل 3 أسابيع.")}</small>
         </div>
         <div style={{ border: '1px solid var(--rm-mist)', borderRadius: 16, background: 'var(--rm-card)', padding: 12, marginBottom: 14 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -718,8 +1213,8 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
                         type="button"
                         role="checkbox"
                         aria-checked={green}
-                        title={`الأسبوع ${week.week} · من الحلقة ${week.from} لـ ${week.to}`}
-                        aria-label={`الأسبوع ${week.week}، من الحلقة ${week.from} لـ ${week.to} — ${Math.round(pct * 100)}%${green ? '، خلص' : ''}`}
+                        title={t("الأسبوع ${} · من الحلقة ${} لـ ${}", week.week, week.from, week.to)}
+                        aria-label={t("الأسبوع ${}، من الحلقة ${} لـ ${} — ${}%${}", week.week, week.from, week.to, Math.round(pct * 100), green ? t('، خلص') : '')}
                         onClick={() => { setWeek(week, !green); markWhen(week.items.map((item) => item.id), !green); }}
                         style={{
                             position: 'relative',
@@ -759,18 +1254,17 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
             const green = isGreen(week);
             return <div key={week.week}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '18px 0 6px', borderTop: '1px solid var(--rm-mist)' }}>
-                    <span style={{ fontSize: 16, fontWeight: 600 }}>{week.name}</span>
-                    <span style={{ fontSize: 13, color: 'var(--rm-slate)' }}>الحلقات <bdi dir="ltr">{`${week.from}-${week.to}`}</bdi></span>
+                    <span style={{ fontSize: 16, fontWeight: 600 }}>{t(week.name)}</span>
+                    <span style={{ fontSize: 13, color: 'var(--rm-slate)' }}>{t("الحلقات ")}<bdi dir="ltr">{`${week.from}-${week.to}`}</bdi></span>
                     <span style={{ marginInlineStart: 'auto', fontSize: 13, fontWeight: green ? 600 : 400, color: green ? 'var(--rm-mint-deep)' : 'var(--rm-slate)' }}><bdi dir="ltr">{`${ticked} / ${week.items.length}`}</bdi></span>
                 </div>
                 {ticked === week.items.length && ticked > 0 && (
                     <span className="rm-js-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginBlockEnd: 8, border: '1px solid var(--rm-mist)', borderRadius: 99, padding: '2px 10px', color: 'var(--rm-mint-deep)', fontSize: 12, fontWeight: 600 }}>
-                        <span aria-hidden="true">★</span> شارة الأسبوع المكتمل
-                    </span>
+                        <span aria-hidden="true">★</span>{t(" شارة الأسبوع المكتمل")}</span>
                 )}
                 <div className="rm-list rm-anim">
                     {week.items.map((item) => <LessonRow key={item.id} item={item} done={ticks[item.id] === true} onToggle={() => { const on = ticks[item.id] !== true; setTick(item.id, on); markWhen([item.id], on); }}>
-                        <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">الفيديو</a>
+                        <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">{t("الفيديو")}</a>
                     </LessonRow>)}
                 </div>
             </div>;
@@ -781,15 +1275,16 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
 /* ---------- streak card ---------- */
 
 function StreakCard({ current, longest, activeToday }: { current: number; longest: number; activeToday: boolean }) {
+    const t = useTranslator();
     return <div className="rm-streak">
         <div className="rm-streak-main">
             <span className="rm-streak-num">{current}</span>
-            <span className="rm-streak-label">يوم ورا بعض</span>
+            <span className="rm-streak-label">{t("يوم ورا بعض")}</span>
         </div>
         <div className="rm-streak-side">
-            <span className="rm-streak-long">أطول سلسلة: {longest} يوم</span>
+            <span className="rm-streak-long">{t("أطول سلسلة: ")}{longest}{t(" يوم")}</span>
             <span className={activeToday ? 'rm-streak-today is-active' : 'rm-streak-today'}>
-                {activeToday ? 'النهاردة محسوب' : 'لسه محتاج حاجة النهاردة'}
+                {activeToday ? t("النهاردة محسوب") : t("لسه محتاج حاجة النهاردة")}
             </span>
         </div>
     </div>;
@@ -803,6 +1298,8 @@ function parseSets(detail?: string) {
 }
 
 function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const [exercise, setExercise] = React.useState('');
     const [sets, setSets] = React.useState('');
     const [reps, setReps] = React.useState('');
@@ -833,7 +1330,7 @@ function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
         if (!name) { setStatus('اكتب اسم التمرين الأول'); return; }
         const parts: string[] = [];
         if (sets.trim() && reps.trim()) parts.push(`${sets.trim()}×${reps.trim()}`);
-        if (weight.trim()) parts.push(`${weight.trim()} كجم`);
+        if (weight.trim()) parts.push(t("${} كجم", weight.trim()));
         const target = edits('gym');
         if (!target) { setStatus('الحفظ مش متاح هنا'); return; }
         target.add({
@@ -854,35 +1351,35 @@ function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
     return <>
         <div className="rm-form">
             <label className="rm-field rm-field-wide">
-                <span className="rm-label">التمرين</span>
-                <input className="rm-input" value={exercise} onChange={(event) => setExercise(event.target.value)} placeholder="اسم التمرين" />
+                <span className="rm-label">{t("التمرين")}</span>
+                <input className="rm-input" value={exercise} onChange={(event) => setExercise(event.target.value)} placeholder={t("اسم التمرين")} />
             </label>
             <div className="rm-field-row">
                 <label className="rm-field">
-                    <span className="rm-label">سِتات</span>
+                    <span className="rm-label">{t("سِتات")}</span>
                     <input className="rm-input" inputMode="numeric" value={sets} onChange={(event) => setSets(event.target.value)} placeholder="3" />
                 </label>
                 <label className="rm-field">
-                    <span className="rm-label">عدّات</span>
+                    <span className="rm-label">{t("عدّات")}</span>
                     <input className="rm-input" inputMode="numeric" value={reps} onChange={(event) => setReps(event.target.value)} placeholder="10" />
                 </label>
                 <label className="rm-field">
-                    <span className="rm-label">وزن</span>
+                    <span className="rm-label">{t("وزن")}</span>
                     <input className="rm-input" inputMode="decimal" value={weight} onChange={(event) => setWeight(event.target.value)} placeholder="40" />
                 </label>
             </div>
             <label className="rm-field rm-field-wide">
-                <span className="rm-label">ملاحظة</span>
-                <input className="rm-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder="اختياري" />
+                <span className="rm-label">{t("ملاحظة")}</span>
+                <input className="rm-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder={t("اختياري")} />
             </label>
             {current
-                ? <p className="rm-last">آخر مرة {exercise.trim()}: {current.detail || 'من غير أرقام'}{current.badge ? ` · ${dayLabel(current.badge)}` : ''}</p>
+                ? <p className="rm-last">{t("آخر مرة ")}{exercise.trim()}: {current.detail || t("من غير أرقام")}{current.badge ? ` · ${dayLabel(current.badge, lang)}` : ''}</p>
                 : history[0]
-                    ? <p className="rm-last">آخر مرة {history[0].title}: {history[0].detail || 'من غير أرقام'}{history[0].badge ? ` · ${dayLabel(history[0].badge)}` : ''}</p>
+                    ? <p className="rm-last">{t("آخر مرة ")}{history[0].title}: {history[0].detail || t("من غير أرقام")}{history[0].badge ? ` · ${dayLabel(history[0].badge, lang)}` : ''}</p>
                     : null}
             <div className="rm-actions">
-                <button type="button" className="rm-save" onClick={save} disabled={!owner}>سجّل التمرين</button>
-                {status ? <span className="rm-status">{status}</span> : null}
+                <button type="button" className="rm-save" onClick={save} disabled={!owner}>{t("سجّل التمرين")}</button>
+                {status ? <span className="rm-status">{t(status)}</span> : null}
             </div>
         </div>
 
@@ -894,16 +1391,16 @@ function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
                     <span className="rm-quick-last">{last.detail || '—'}</span>
                 </button>;
             })}
-        </div> : <p className="rm-empty">أول تمرين تسجله هيبقى هو اللي بيظهر جنب كل تمرين بعده.</p>}
+        </div> : <p className="rm-empty">{t("أول تمرين تسجله هيبقى هو اللي بيظهر جنب كل تمرين بعده.")}</p>}
 
         {history.length > 0 ? <div className="rm-hist rm-anim">
             {history.slice(0, 10).map((item) => <div key={item.id} className="rm-hist-row">
-                <span className="rm-hist-date">{dayLabel(item.badge)}</span>
+                <span className="rm-hist-date">{dayLabel(item.badge, lang)}</span>
                 <span className="rm-hist-body">
                     <span className="rm-title">{item.title}</span>
                     <span className="rm-meta">{item.detail}{item.note ? ` · ${item.note}` : ''}</span>
                 </span>
-                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
             </div>)}
         </div> : null}
     </>;
@@ -912,6 +1409,8 @@ function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
 /* ---------- english ---------- */
 
 function EnglishDay({ day, items, owner }: { day: string; items: LiveItem[]; owner: boolean }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const sentences = items.filter((item) => item.badge !== 'voice' && item.badge !== 'mistake');
     const voice = items.filter((item) => item.badge === 'voice');
     const mistakes = items.filter((item) => item.badge === 'mistake');
@@ -942,40 +1441,40 @@ function EnglishDay({ day, items, owner }: { day: string; items: LiveItem[]; own
 
     return <div className="rm-card">
         <div className="rm-card-head">
-            <span className="rm-card-title">{day === dayKey(new Date()) ? 'النهاردة' : dayLabel(day)}</span>
-            <span className="rm-card-meta">{sentences.filter((item) => item.done === true).length} من {sentences.length} جملة اتقالت</span>
+            <span className="rm-card-title">{day === dayKey(new Date()) ? t("النهاردة") : dayLabel(day, lang)}</span>
+            <span className="rm-card-meta">{sentences.filter((item) => item.done === true).length}{t(" من ")}{sentences.length}{t(" جملة اتقالت")}</span>
         </div>
 
-        {sentences.length === 0 ? <p className="rm-empty">لسه مفيش جمل لليوم ده.</p> : <div className="rm-sent">
-            {sentences.map((item) => <DoneRow key={item.id} collection="english" item={item} owner={owner} openLabel="قلتها" doneLabel="اتقالت" hideDetail />)}
+        {sentences.length === 0 ? <p className="rm-empty">{t("لسه مفيش جمل لليوم ده.")}</p> : <div className="rm-sent">
+            {sentences.map((item) => <DoneRow key={item.id} collection="english" item={item} owner={owner} openLabel={t("قلتها")} doneLabel={t("اتقالت")} hideDetail />)}
         </div>}
 
         <div className="rm-add-row">
-            <input className="rm-input" value={sentence} onChange={(event) => setSentence(event.target.value)} placeholder="ضيف جملة" />
-            <button type="button" className="rm-add" onClick={addSentence} disabled={!owner}>ضيف</button>
+            <input className="rm-input" value={sentence} onChange={(event) => setSentence(event.target.value)} placeholder={t("ضيف جملة")} />
+            <button type="button" className="rm-add" onClick={addSentence} disabled={!owner}>{t("ضيف")}</button>
         </div>
 
         <div className="rm-note-block">
-            <span className="rm-label">ملاحظة الفويس</span>
+            <span className="rm-label">{t("ملاحظة الفويس")}</span>
             {voice.map((item) => <div key={item.id} className="rm-note-row">
                 <span className="rm-note-text">{item.title}</span>
-                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
             </div>)}
             <div className="rm-add-row">
-                <input className="rm-input" value={voiceText} onChange={(event) => setVoiceText(event.target.value)} placeholder="إيه اللي اشتغل في الفويس؟" />
-                <button type="button" className="rm-add" onClick={() => addNote('voice', voiceText, () => setVoiceText(''))} disabled={!owner}>حفظ</button>
+                <input className="rm-input" value={voiceText} onChange={(event) => setVoiceText(event.target.value)} placeholder={t("إيه اللي اشتغل في الفويس؟")} />
+                <button type="button" className="rm-add" onClick={() => addNote('voice', voiceText, () => setVoiceText(''))} disabled={!owner}>{t("حفظ")}</button>
             </div>
         </div>
 
         <div className="rm-note-block">
-            <span className="rm-label">غلطات اتصححت</span>
+            <span className="rm-label">{t("غلطات اتصححت")}</span>
             {mistakes.map((item) => <div key={item.id} className="rm-note-row">
                 <span className="rm-note-text">{item.title}</span>
-                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
             </div>)}
             <div className="rm-add-row">
-                <input className="rm-input" value={mistakeText} onChange={(event) => setMistakeText(event.target.value)} placeholder="غلطة واتصلحت" />
-                <button type="button" className="rm-add" onClick={() => addNote('mistake', mistakeText, () => setMistakeText(''))} disabled={!owner}>حفظ</button>
+                <input className="rm-input" value={mistakeText} onChange={(event) => setMistakeText(event.target.value)} placeholder={t("غلطة واتصلحت")} />
+                <button type="button" className="rm-add" onClick={() => addNote('mistake', mistakeText, () => setMistakeText(''))} disabled={!owner}>{t("حفظ")}</button>
             </div>
         </div>
     </div>;
@@ -990,6 +1489,8 @@ const REVIEW_FIELDS: { key: string; label: string; placeholder: string }[] = [
 ];
 
 function WeeklyReview({ items, numbers, owner }: { items: LiveItem[]; numbers: { label: string; value: string }[]; owner: boolean }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const start = weekStartOf(new Date());
     const key = dayKey(start);
     const saved = (kind: string) => items.find((item) => item.detail === key && item.badge === kind);
@@ -1013,8 +1514,8 @@ function WeeklyReview({ items, numbers, owner }: { items: LiveItem[]; numbers: {
 
     return <div className="rm-card">
         <div className="rm-card-head">
-            <span className="rm-card-title">مراجعة الأسبوع</span>
-            <span className="rm-card-meta">من {dayLabel(key)}</span>
+            <span className="rm-card-title">{t("مراجعة الأسبوع")}</span>
+            <span className="rm-card-meta">{t("من ")}{dayLabel(key, lang)}</span>
         </div>
         <div className="rm-numbers">
             {numbers.map((number) => <div key={number.label} className="rm-number">
@@ -1023,18 +1524,18 @@ function WeeklyReview({ items, numbers, owner }: { items: LiveItem[]; numbers: {
             </div>)}
         </div>
         {REVIEW_FIELDS.map((field) => <label key={field.key} className="rm-field rm-field-wide">
-            <span className="rm-label">{field.label}</span>
+            <span className="rm-label">{t(field.label)}</span>
             <textarea
                 className="rm-input rm-textarea"
                 rows={2}
                 value={valueOf(field.key)}
-                placeholder={field.placeholder}
+                placeholder={t(field.placeholder)}
                 onChange={(event) => setDraft({ ...draft, [field.key]: event.target.value })}
             />
         </label>)}
         <div className="rm-actions">
-            <button type="button" className="rm-save" onClick={save} disabled={!owner}>حفظ المراجعة</button>
-            {status ? <span className="rm-status">{status}</span> : null}
+            <button type="button" className="rm-save" onClick={save} disabled={!owner}>{t("حفظ المراجعة")}</button>
+            {status ? <span className="rm-status">{t(status)}</span> : null}
         </div>
     </div>;
 }
@@ -1042,6 +1543,7 @@ function WeeklyReview({ items, numbers, owner }: { items: LiveItem[]; numbers: {
 /* ---------- daily plan ---------- */
 
 function PlanRow({ kind, label, meta, points, existing, owner }: { kind: string; label: string; meta?: string; points?: number; existing?: LiveItem; owner: boolean }) {
+    const t = useTranslator();
     const done = existing?.done === true;
     const toggle = () => {
         const target = edits('plan');
@@ -1051,12 +1553,12 @@ function PlanRow({ kind, label, meta, points, existing, owner }: { kind: string;
         else target.add({ title: label, detail: day, badge: kind, done: true });
     };
     return <div className={done ? 'rm-row is-done' : 'rm-row'}>
-        <button type="button" className={done ? 'rm-chip is-done' : 'rm-chip'} onClick={toggle} disabled={!owner} aria-pressed={done} aria-label={`${label} — ${done ? 'إلغاء' : 'خلصت'}`}>
-            {done ? 'تم' : 'خلصت'}
+        <button type="button" className={done ? 'rm-chip is-done' : 'rm-chip'} onClick={toggle} disabled={!owner} aria-pressed={done} aria-label={`${label} — ${done ? t("إلغاء") : t("خلصت")}`}>
+            {done ? t("تم") : t("خلصت")}
         </button>
         <div className="rm-row-body">
             <span className="rm-title">{label}</span>
-            {meta || points ? <span className="rm-meta">{[meta, typeof points === 'number' && points > 0 ? `${points} نقط` : ''].filter(Boolean).join(' · ')}</span> : null}
+            {meta || points ? <span className="rm-meta">{[meta, typeof points === 'number' && points > 0 ? t("${} نقط", points) : ''].filter(Boolean).join(' · ')}</span> : null}
         </div>
     </div>;
 }
@@ -1068,6 +1570,7 @@ function DailyPlan({ lessons, english, gym, plan, owner }: {
     plan: LiveItem[];
     owner: boolean;
 }) {
+    const t = useTranslator();
     const day = dayKey(new Date());
     const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
     const sentences = english.filter((item) => (item.detail || '').slice(0, 10) === day && item.badge !== 'voice' && item.badge !== 'mistake');
@@ -1078,16 +1581,16 @@ function DailyPlan({ lessons, english, gym, plan, owner }: {
             {lessons.map(({ item, collection }) => <DoneRow key={item.id} collection={collection} item={item} owner={owner} points={POINTS.lesson} pdfSlot />)}
             <PlanRow
                 kind="english"
-                label="5 جمل إنجليزي"
-                meta={sentences.length ? `${doneSentences} من ${sentences.length} جملة مسجلة` : 'الكارت في صفحة English'}
+                label={t("5 جمل إنجليزي")}
+                meta={sentences.length ? t("${} من ${} جملة مسجلة", doneSentences, sentences.length) : t("الكارت في صفحة English")}
                 points={POINTS.englishSentences}
                 existing={todayPlan.find((item) => item.badge === 'english')}
                 owner={owner}
             />
             {gymToday ? <PlanRow
                 kind="gym"
-                label="الجيم النهاردة"
-                meta="سجّل التمارين بالأرقام في صفحة Gym"
+                label={t("الجيم النهاردة")}
+                meta={t("سجّل التمارين بالأرقام في صفحة Gym")}
                 points={POINTS.gym}
                 existing={todayPlan.find((item) => item.badge === 'gym')}
                 owner={owner}
@@ -1099,6 +1602,7 @@ function DailyPlan({ lessons, english, gym, plan, owner }: {
 /* ---------- heatmap ---------- */
 
 function Heatmap({ cells }: { cells: { key: string; level: number; future: boolean }[] }) {
+    const t = useTranslator();
     const active = cells.filter((cell) => cell.level > 0).length;
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
     React.useEffect(() => {
@@ -1119,18 +1623,18 @@ function Heatmap({ cells }: { cells: { key: string; level: number; future: boole
     }, [cells.length]);
     return <div className="rm-heat">
         <div className="rm-card-head">
-            <span className="rm-card-title">السنة</span>
-            <span className="rm-card-meta">{active} يوم فيه نشاط</span>
+            <span className="rm-card-title">{t("السنة")}</span>
+            <span className="rm-card-meta">{active}{t(" يوم فيه نشاط")}</span>
         </div>
         <div className="rm-heat-scroll" ref={scrollRef}>
-            <div className="rm-heat-grid" role="img" aria-label={`${active} يوم فيه نشاط في ${new Date().getFullYear()}`}>
+            <div className="rm-heat-grid" role="img" aria-label={t("${} يوم فيه نشاط في ${}", active, new Date().getFullYear())}>
                 {cells.map((cell) => <span key={cell.key} className={`rm-heat-cell l${cell.level}${cell.future ? ' future' : ''}`} title={cell.key} />)}
             </div>
         </div>
         <div className="rm-heat-legend">
-            <span className="rm-card-meta">أقل</span>
+            <span className="rm-card-meta">{t("أقل")}</span>
             {[0, 1, 2, 3, 4].map((level) => <span key={level} className={`rm-heat-cell l${level}`} />)}
-            <span className="rm-card-meta">أكتر</span>
+            <span className="rm-card-meta">{t("أكتر")}</span>
         </div>
     </div>;
 }
@@ -1138,6 +1642,7 @@ function Heatmap({ cells }: { cells: { key: string; level: number; future: boole
 /* ---------- session timer ---------- */
 
 function TrackTimer({ track, sessions, owner, minutesToday, minutesWeek }: { track: string; sessions: LiveItem[]; owner: boolean; minutesToday: number; minutesWeek: number }) {
+    const t = useTranslator();
     const running = runningSession(sessions, track);
     const [, setTick] = React.useState(0);
     React.useEffect(() => {
@@ -1169,14 +1674,14 @@ function TrackTimer({ track, sessions, owner, minutesToday, minutesWeek }: { tra
 
     return <div className="rm-timer">
         <button type="button" className={running ? 'rm-timer-btn is-running' : 'rm-timer-btn'} onClick={running ? stop : start} disabled={!owner}>
-            {running ? `وقّف · ${elapsed} د` : 'ابدأ'}
+            {running ? t("وقّف · ${} د", elapsed) : t("ابدأ")}
         </button>
-        <span className="rm-minutes">{`النهاردة ${minutesToday} د · الأسبوع ${minutesWeek} د`}</span>
+        <span className="rm-minutes">{t("النهاردة ${} د · الأسبوع ${} د", minutesToday, minutesWeek)}</span>
         {capped ? <div className="rm-fix">
-            <span className="rm-label">قفلتها متأخر؟ صحّح الدقايق</span>
+            <span className="rm-label">{t("قفلتها متأخر؟ صحّح الدقايق")}</span>
             <div className="rm-add-row">
-                <input className="rm-input" inputMode="numeric" value={fix} onChange={(event) => setFix(event.target.value)} placeholder="الدقايق الصح" />
-                <button type="button" className="rm-add" onClick={correct} disabled={!owner || !fix.trim()}>حفظ</button>
+                <input className="rm-input" inputMode="numeric" value={fix} onChange={(event) => setFix(event.target.value)} placeholder={t("الدقايق الصح")} />
+                <button type="button" className="rm-add" onClick={correct} disabled={!owner || !fix.trim()}>{t("حفظ")}</button>
             </div>
         </div> : null}
     </div>;
@@ -1191,16 +1696,18 @@ function unitText(count: number, one: string, two: string, few: string, many: st
     return `${count} ${many}`;
 }
 
-function fmtSpan(seconds: number): string {
+function fmtSpan(seconds: number, language: Language = 'ar'): string {
+    const t = (phrase: string) => ui(language, phrase);
     const total = Math.max(0, Math.round(seconds));
     const hours = Math.floor(total / 3600);
     const minutes = Math.floor((total % 3600) / 60);
     const rest = total % 60;
+    if (language === 'en') return [[hours, 'h'], [minutes, 'm'], [rest, 's']].filter(([n]) => Number(n) > 0).map(([n, unit]) => `${n} ${unit}`).join(' ') || '0 s';
     const parts: string[] = [];
-    if (hours > 0) parts.push(unitText(hours, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'));
-    if (minutes > 0) parts.push(unitText(minutes, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة'));
-    if (rest > 0 || parts.length === 0) parts.push(unitText(rest, 'ثانية', 'ثانيتين', 'ثواني', 'ثانية'));
-    return parts.join(' و');
+    if (hours > 0) parts.push(unitText(hours, t("ساعة"), t("ساعتين"), t("ساعات"), t("ساعة")));
+    if (minutes > 0) parts.push(unitText(minutes, t("دقيقة"), t("دقيقتين"), t("دقايق"), t("دقيقة")));
+    if (rest > 0 || parts.length === 0) parts.push(unitText(rest, t("ثانية"), t("ثانيتين"), t("ثواني"), t("ثانية")));
+    return parts.join(language === 'en' ? ', ' : ' و');
 }
 
 function sessionSeconds(item: LiveItem): number {
@@ -1210,10 +1717,10 @@ function sessionSeconds(item: LiveItem): number {
     return firstNumber(item.detail);
 }
 
-function clockOf(iso?: string): string {
+function clockOf(iso?: string, language: Language = 'ar'): string {
     if (!iso) return '';
     const date = new Date(iso);
-    return Number.isFinite(date.getTime()) ? TIME_LABEL.format(date) : '';
+    return Number.isFinite(date.getTime()) ? (language === 'en' ? EN_TIME_LABEL : TIME_LABEL).format(date) : '';
 }
 
 function hourMinuteOf(iso?: string): string {
@@ -1236,6 +1743,7 @@ function clockParts(seconds: number): string[] {
 /* Hours per day for the last week, summed from the same sessions this page
    records. The chart stores nothing of its own. */
 function HoursChart({ sessions }: { sessions: LiveItem[] }) {
+    const t = useTranslator();
     const host = React.useRef<HTMLDivElement | null>(null);
     const days = React.useMemo(() => {
         const seconds = new Map<string, number>();
@@ -1267,11 +1775,11 @@ function HoursChart({ sessions }: { sessions: LiveItem[] }) {
                 animate: calmMotion() ? 0 : 1,
                 data: {
                     labels: days.map((day) => day.label),
-                    datasets: [{ name: 'ساعات', values: days.map((day) => day.value) }]
+                    datasets: [{ name: t("ساعات"), values: days.map((day) => day.value) }]
                 },
                 axisOptions: { xAxisMode: 'tick', hideYAxis: true, xIsSeries: true, xAxisLabelRotation: 0 },
                 barOptions: { spaceRatio: 0.55 },
-                tooltipOptions: { formatTooltipY: (value: number) => `${value} ساعة` }
+                tooltipOptions: { formatTooltipY: (value: number) => t("${} ساعة", value) }
             });
         } catch (error) {
             chart = null;
@@ -1284,12 +1792,12 @@ function HoursChart({ sessions }: { sessions: LiveItem[] }) {
     const total = Math.round(days.reduce((carry, day) => carry + day.value, 0) * 10) / 10;
     return <div className="rm-card">
         <div className="rm-card-head">
-            <span className="rm-card-title">ساعات آخر 7 أيام</span>
-            <span className="rm-card-meta">{total > 0 ? `${total} ساعة` : 'لسه فاضي'}</span>
+            <span className="rm-card-title">{t("ساعات آخر 7 أيام")}</span>
+            <span className="rm-card-meta">{total > 0 ? t("${} ساعة", total) : t("لسه فاضي")}</span>
         </div>
         {total > 0
             ? <div className="rm-chart" ref={host} />
-            : <p className="rm-empty">أول ما تسجل جلسة، ساعات كل يوم هتظهر هنا.</p>}
+            : <p className="rm-empty">{t("أول ما تسجل جلسة، ساعات كل يوم هتظهر هنا.")}</p>}
     </div>;
 }
 
@@ -1303,6 +1811,9 @@ type AssistantIntent = 'plan' | 'review' | 'next' | null;
 function assistantIntent(text: string): AssistantIntent {
     const clean = text.trim().toLowerCase();
     if (!clean) return null;
+    if (/\b(plan|schedule)\b/.test(clean)) return 'plan';
+    if (/\b(progress|review|stats)\b/.test(clean)) return 'review';
+    if (/\bnext\b/.test(clean)) return 'next';
     if (/خطط|خطة|خطه|يومي|أعمل إيه|اعمل ايه|مذاكر[ةه]|النهاردة/.test(clean)) return 'plan';
     if (/راجع|مراجعة|مراجعه|تقدمي|تقدم|حصيلة|إحصائ|احصائ|ساعات/.test(clean)) return 'review';
     if (/الجاي|جاي|بعد كده|بعدين|التالي|تالي|اللي بعد/.test(clean)) return 'next';
@@ -1319,8 +1830,9 @@ function AssistantCard({ excel, english, gym, studytime, queue, streak, points, 
     points: { earned: number; possible: number; total: number };
     planLessons: { item: LiveItem }[];
 }) {
+    const t = useTranslator();
     const [draft, setDraft] = React.useState('');
-    const [answer, setAnswer] = React.useState('');
+    const [question, setQuestion] = React.useState<string | null>(null);
 
     const today = dayKey(new Date());
     const sentences = english.filter((item) => (item.detail || '').slice(0, 10) === today && item.badge !== 'voice' && item.badge !== 'mistake');
@@ -1350,26 +1862,26 @@ function AssistantCard({ excel, english, gym, studytime, queue, streak, points, 
     const planText = () => {
         const next = planLessons.slice(0, 3).map((entry) => Number(String(entry.item.id).slice(1))).filter((value) => Number.isFinite(value));
         const lines: string[] = [];
-        lines.push(`خطة النهاردة: ابدأ بالحلقة ${excel.nextNumber}${excel.nextTitle ? ` — ${excel.nextTitle}` : ''}، وانت خلصت ${excel.done} من ${excel.total}.`);
-        if (next.length > 1) lines.push(`وبعدها الحلقة ${next.slice(1).join(' والحلقة ')}.`);
-        if (sentences.length === 0) lines.push('ومفيش جمل إنجليزي متسجلة النهاردة — سجّل 5 جمل.');
-        else if (sentencesDone < sentences.length) lines.push(`فاضل ${sentences.length - sentencesDone} جملة إنجليزي من ${sentences.length}.`);
-        else lines.push('وجمل الإنجليزي خلصت النهاردة.');
-        if (isTrainingDay(gym, new Date())) lines.push('وعندك تمرين جيم النهاردة.');
-        lines.push(hours > 0 ? `ساعات الأسبوع: ${hours} ساعة.` : 'ساعات الأسبوع لسه صفر — شغّل مؤقت Study Time وانت بتذاكر.');
+        lines.push(t("خطة النهاردة: ابدأ بالحلقة ${}${}، وانت خلصت ${} من ${}.", excel.nextNumber, excel.nextTitle ? ` — ${excel.nextTitle}` : '', excel.done, excel.total));
+        if (next.length > 1) lines.push(t("وبعدها الحلقة ${}.", next.slice(1).join(t(" والحلقة "))));
+        if (sentences.length === 0) lines.push(t("ومفيش جمل إنجليزي متسجلة النهاردة — سجّل 5 جمل."));
+        else if (sentencesDone < sentences.length) lines.push(t("فاضل ${} جملة إنجليزي من ${}.", sentences.length - sentencesDone, sentences.length));
+        else lines.push(t("وجمل الإنجليزي خلصت النهاردة."));
+        if (isTrainingDay(gym, new Date())) lines.push(t("وعندك تمرين جيم النهاردة."));
+        lines.push(hours > 0 ? t("ساعات الأسبوع: ${} ساعة.", hours) : t("ساعات الأسبوع لسه صفر — شغّل مؤقت Study Time وانت بتذاكر."));
         return lines.join(' ');
     };
 
     const reviewText = () => {
         const share = excel.total > 0 ? Math.round((excel.done / excel.total) * 100) : 0;
-        return `راجع تقدمي: إكسل ${excel.done} من ${excel.total} حلقة (${share}%). إنجليزي ${englishDays} يوم مسجل. جيم ${gym.length} جلسة. آخر 7 أيام مذاكرة ${hours} ساعة. سلسلة ${streak.current} يوم، وأطول سلسلة ${streak.longest}. إجمالي ${points.total} نقطة، والنهاردة ${points.earned} من ${points.possible}.`;
+        return t("راجع تقدمي: إكسل ${} من ${} حلقة (${}%). إنجليزي ${} يوم مسجل. جيم ${} جلسة. آخر 7 أيام مذاكرة ${} ساعة. سلسلة ${} يوم، وأطول سلسلة ${}. إجمالي ${} نقطة، والنهاردة ${} من ${}.", excel.done, excel.total, share, englishDays, gym.length, hours, streak.current, streak.longest, points.total, points.earned, points.possible);
     };
 
     const nextText = () => {
-        const lines: string[] = [`إيه الجاي: الحلقة ${excel.nextNumber}${excel.nextTitle ? ` — ${excel.nextTitle}` : ''}.`];
-        if (queued.length) lines.push(`وفي الطابور: ${queued.map(([track, title]) => `${title} (${track})`).join('، ')}.`);
-        if (planLessons.length > 1) lines.push(`وبعدها الحلقة ${planLessons.slice(1, 3).map((entry) => Number(String(entry.item.id).slice(1))).join(' والحلقة ')}.`);
-        if (hours === 0) lines.push('وأول حاجة تعملها: ابدأ مؤقت Study Time.');
+        const lines: string[] = [t("إيه الجاي: الحلقة ${}${}.", excel.nextNumber, excel.nextTitle ? ` — ${excel.nextTitle}` : '')];
+        if (queued.length) lines.push(t("وفي الطابور: ${}.", queued.map(([track, title]) => `${title} (${t(TRACKS.find((row) => row.key === track)?.name || track)})`).join(t("، "))));
+        if (planLessons.length > 1) lines.push(t("وبعدها الحلقة ${}.", planLessons.slice(1, 3).map((entry) => Number(String(entry.item.id).slice(1))).join(t(" والحلقة "))));
+        if (hours === 0) lines.push(t("وأول حاجة تعملها: ابدأ مؤقت Study Time."));
         return lines.join(' ');
     };
 
@@ -1377,23 +1889,23 @@ function AssistantCard({ excel, english, gym, studytime, queue, streak, points, 
         if (intent === 'plan') return planText();
         if (intent === 'review') return reviewText();
         if (intent === 'next') return nextText();
-        return 'مش فاهم السؤال ده، ومش هخترع إجابة. جرّب واحد من التلاتة: خطط يومي، راجع تقدمي، أو إيه الجاي.';
+        return t("مش فاهم السؤال ده، ومش هخترع إجابة. جرّب واحد من التلاتة: خطط يومي، راجع تقدمي، أو إيه الجاي.");
     };
 
     const ask = (text: string) => {
-        setAnswer(reply(assistantIntent(text)));
+        setQuestion(text);
     };
 
     return <div className="rm-card rm-assistant">
         <div className="rm-card-head">
-            <span className="rm-card-title">المساعد</span>
-            <span className="rm-card-meta">من بيانات الصفحة</span>
+            <span className="rm-card-title">{t("المساعد")}</span>
+            <span className="rm-card-meta">{t("من بيانات الصفحة")}</span>
         </div>
         <div className="rm-assist-actions">
-            <button type="button" className="rm-track-chip" onClick={() => ask('خطط يومي')}>خطط يومي</button>
-            <button type="button" className="rm-track-chip" onClick={() => ask('راجع تقدمي')}>راجع تقدمي</button>
-            <button type="button" className="rm-track-chip" onClick={() => ask('إيه الجاي')}>إيه الجاي</button>
-            <a className="rm-friday" href="https://wa.me/16508702892" target="_blank" rel="noopener noreferrer">اسأل فرايدي</a>
+            <button type="button" className="rm-track-chip" onClick={() => ask('خطط يومي')}>{t("خطط يومي")}</button>
+            <button type="button" className="rm-track-chip" onClick={() => ask('راجع تقدمي')}>{t("راجع تقدمي")}</button>
+            <button type="button" className="rm-track-chip" onClick={() => ask('إيه الجاي')}>{t("إيه الجاي")}</button>
+            <a className="rm-friday" href="https://wa.me/16508702892" target="_blank" rel="noopener noreferrer">{t("اسأل فرايدي")}</a>
         </div>
         <div className="rm-add-row">
             <input
@@ -1401,15 +1913,17 @@ function AssistantCard({ excel, english, gym, studytime, queue, streak, points, 
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => { if (event.key === 'Enter' && draft.trim()) { ask(draft); setDraft(''); } }}
-                placeholder="اكتب: خطط يومي / راجع تقدمي / إيه الجاي"
+                placeholder={t("اكتب: خطط يومي / راجع تقدمي / إيه الجاي")}
             />
-            <button type="button" className="rm-add" onClick={() => { ask(draft); setDraft(''); }}>اسأل</button>
+            <button type="button" className="rm-add" onClick={() => { ask(draft); setDraft(''); }}>{t("اسأل")}</button>
         </div>
-        {answer ? <p className="rm-story-note">{answer}</p> : <p className="rm-story-note">دوس زرار أو اكتب سؤالك، والجواب هيتحسب من اللي على الصفحة.</p>}
+        {question !== null ? <p className="rm-story-note">{reply(assistantIntent(question))}</p> : <p className="rm-story-note">{t("دوس زرار أو اكتب سؤالك، والجواب هيتحسب من اللي على الصفحة.")}</p>}
     </div>;
 }
 
 function StudyTimePage({ owner, sessions }: { owner: boolean; sessions: LiveItem[] }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const running = sessions.find((item) => !!item.start && !item.end);
     const finished = React.useMemo(() => sessions
         .filter((item) => !!item.start && !!item.end && sessionSeconds(item) > 0)
@@ -1450,14 +1964,14 @@ function StudyTimePage({ owner, sessions }: { owner: boolean; sessions: LiveItem
         <SectionNav sticky />
         <Header
             title="Study Time"
-            fact={todaySeconds > 0 ? `${fmtSpan(todaySeconds)} النهاردة` : 'لسه مفيش وقت النهاردة'}
-            intro="دوس ابدأ لما تقعد تذاكر، ووقّف لما تقوم. الوقت بيتحسب لوحده."
+            fact={todaySeconds > 0 ? t("${} النهاردة", fmtSpan(todaySeconds, lang)) : t("لسه مفيش وقت النهاردة")}
+            intro={t("دوس ابدأ لما تقعد تذاكر، ووقّف لما تقوم. الوقت بيتحسب لوحده.")}
         />
 
         <div className="rm-card">
             <div className="rm-card-head">
-                <span className="rm-card-title">{running ? 'شغال دلوقتي' : 'جاهز تبدأ؟'}</span>
-                <span className="rm-card-meta">{running ? `بدأت ${clockOf(running.start)}` : 'الوقت هيبدأ من الصفر'}</span>
+                <span className="rm-card-title">{running ? t("شغال دلوقتي") : t("جاهز تبدأ؟")}</span>
+                <span className="rm-card-meta">{running ? t("بدأت ${}", clockOf(running.start, lang)) : t("الوقت هيبدأ من الصفر")}</span>
             </div>
             <div className={running ? 'rm-clock is-running' : 'rm-clock'} dir="ltr" aria-live="off">
                 {clockParts(elapsedSeconds).map((part, index) => <React.Fragment key={index}>
@@ -1466,39 +1980,39 @@ function StudyTimePage({ owner, sessions }: { owner: boolean; sessions: LiveItem
                 </React.Fragment>)}
             </div>
             <button type="button" className={running ? 'rm-timer-big is-running' : 'rm-timer-big'} onClick={running ? stop : start} disabled={!owner}>
-                {running ? 'وقّف' : 'ابدأ'}
+                {running ? t("وقّف") : t("ابدأ")}
             </button>
-            {!owner ? <span className="rm-status">الحفظ بيتاح لما تفتح الصفحة بحسابك.</span> : null}
+            {!owner ? <span className="rm-status">{t("الحفظ بيتاح لما تفتح الصفحة بحسابك.")}</span> : null}
         </div>
 
         <div className="rm-card">
             <div className="rm-card-head">
-                <span className="rm-card-title">الجلسات</span>
-                <span className="rm-card-meta">{finished.length ? `${finished.length} جلسة` : 'لسه فاضي'}</span>
+                <span className="rm-card-title">{t("الجلسات")}</span>
+                <span className="rm-card-meta">{finished.length ? t("${} جلسة", finished.length) : t("لسه فاضي")}</span>
             </div>
             {finished.length === 0
-                ? <p className="rm-empty">أول ما تبدأ وتوقّف، الجلسة هتظهر هنا بالوقت اللي قعدته.</p>
+                ? <p className="rm-empty">{t("أول ما تبدأ وتوقّف، الجلسة هتظهر هنا بالوقت اللي قعدته.")}</p>
                 : <div className="rm-list">{finished.map((item, index) => <div className={index === finished.length - 1 ? 'rm-row-wrap is-last' : 'rm-row-wrap'} key={item.id}>
                     <div className="rm-session">
                         <span className="rm-session-range">
-                            <bdi>{(item.badge || '').slice(0, 10) === today ? 'النهاردة' : dayLabel(item.badge)}</bdi>
+                            <bdi>{(item.badge || '').slice(0, 10) === today ? t("النهاردة") : dayLabel(item.badge, lang)}</bdi>
                             <bdi className="rm-session-times" dir="ltr">{`${hourMinuteOf(item.start)} – ${hourMinuteOf(item.end)}`}</bdi>
                         </span>
-                        <span className="rm-session-dur">{fmtSpan(sessionSeconds(item))}</span>
+                        <span className="rm-session-dur">{fmtSpan(sessionSeconds(item), lang)}</span>
                     </div>
-                    {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                    {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
                 </div>)}</div>}
         </div>
 
         <div className="rm-card">
             <div className="rm-card-head">
-                <span className="rm-card-title">مجموع النهاردة</span>
-                <span className="rm-card-meta">{dayLabel(dayKey(new Date()))}</span>
+                <span className="rm-card-title">{t("مجموع النهاردة")}</span>
+                <span className="rm-card-meta">{dayLabel(dayKey(new Date()), lang)}</span>
             </div>
             <div className="rm-total-row">
                 <div className="rm-total">
-                    <span className="rm-total-value">{fmtSpan(todaySeconds)}</span>
-                    <span className="rm-label">{todaySessions.length ? `${todaySessions.length} جلسة` : 'مفيش جلسات'}</span>
+                    <span className="rm-total-value">{fmtSpan(todaySeconds, lang)}</span>
+                    <span className="rm-label">{todaySessions.length ? t("${} جلسة", todaySessions.length) : t("مفيش جلسات")}</span>
                 </div>
                 <Figure name="slow" className="rm-fig-total" />
             </div>
@@ -1511,13 +2025,14 @@ function StudyTimePage({ owner, sessions }: { owner: boolean; sessions: LiveItem
 /* ---------- lesson quiz ---------- */
 
 function Quiz({ lessonId, questions, answers, owner }: { lessonId: string; questions: LiveItem[]; answers: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const [open, setOpen] = React.useState(false);
     const mine = React.useMemo(() => {
         const map = new Map<string, LiveItem>();
         answers.forEach((item) => map.set(item.title || '', item));
         return map;
     }, [answers]);
-    if (questions.length === 0) return <span className="rm-quiz-state">الأسئلة لسه</span>;
+    if (questions.length === 0) return <span className="rm-quiz-state">{t("الأسئلة لسه")}</span>;
 
     const wrong = questions.filter((question) => mine.get(question.id)?.badge === 'wrong').length;
     const pick = (question: LiveItem, index: number) => {
@@ -1532,7 +2047,7 @@ function Quiz({ lessonId, questions, answers, owner }: { lessonId: string; quest
 
     return <div className="rm-quiz">
         <button type="button" className="rm-quiz-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
-            {`كويز · ${questions.length} سؤال${wrong ? ` · غلطت في ${wrong}` : ''}`}
+            {t("كويز · ${} سؤال${}", questions.length, wrong ? t(" · غلطت في ${}", wrong) : '')}
         </button>
         {open ? <div className="rm-quiz-body">
             {questions.map((question) => {
@@ -1548,10 +2063,10 @@ function Quiz({ lessonId, questions, answers, owner }: { lessonId: string; quest
                             return <button key={index} type="button" className={cls} disabled={!owner} onClick={() => pick(question, index)}>{opt}</button>;
                         })}
                     </div>
-                    {picked ? <span className="rm-quiz-state">{picked.badge === 'right' ? 'صح' : 'غلط — الصح متعلّم'}</span> : null}
+                    {picked ? <span className="rm-quiz-state">{picked.badge === 'right' ? t("صح") : t("غلط — الصح متعلّم")}</span> : null}
                 </div>;
             })}
-            <span className="rm-card-meta">{`درس ${lessonId}`}</span>
+            <span className="rm-card-meta">{t("درس ${}", lessonId)}</span>
         </div> : null}
     </div>;
 }
@@ -1565,6 +2080,8 @@ const DEFAULT_TARGETS: { key: string; label: string; target: number; days: numbe
 ];
 
 function Targets({ items, values, owner }: { items: LiveItem[]; values: Record<string, number>; owner: boolean }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const [editing, setEditing] = React.useState('');
     const [draft, setDraft] = React.useState<{ target: string; deadline: string }>({ target: '', deadline: '' });
     const recordOf = (key: string) => items.find((item) => item.title === key);
@@ -1592,27 +2109,27 @@ function Targets({ items, values, owner }: { items: LiveItem[]; values: Record<s
             const left = deadlineDay ? Math.max(0, Math.round((deadlineDay.getTime() - new Date().setHours(0, 0, 0, 0)) / 86400000)) : 0;
             return <div key={row.key} className="rm-target">
                 <div className="rm-track-head">
-                    <span className="rm-track-name">{row.label}</span>
-                    <span className="rm-track-value">{`${done} من ${target}`}</span>
+                    <span className="rm-track-name">{t(row.label)}</span>
+                    <span className="rm-track-value">{t("${} من ${}", done, target)}</span>
                 </div>
                 <div className="rm-bar"><span style={{ width: `${Math.round(share * 100)}%` }} /></div>
                 <div className="rm-target-foot">
-                    <span className="rm-card-meta">{`${left} يوم فاضل · لحد ${dayLabel(deadline)}`}</span>
+                    <span className="rm-card-meta">{t("${} يوم فاضل · لحد ${}", left, dayLabel(deadline, lang))}</span>
                     <button type="button" className="rm-link-btn" onClick={() => {
                         setEditing(editing === row.key ? '' : row.key);
                         setDraft({ target: String(target), deadline });
-                    }}>{editing === row.key ? 'إلغاء' : 'عدّل'}</button>
+                    }}>{editing === row.key ? t("إلغاء") : t("عدّل")}</button>
                 </div>
                 {editing === row.key ? <div className="rm-target-edit">
                     <label className="rm-field">
-                        <span className="rm-label">الهدف</span>
+                        <span className="rm-label">{t("الهدف")}</span>
                         <input className="rm-input" inputMode="numeric" value={draft.target} onChange={(event) => setDraft({ ...draft, target: event.target.value })} />
                     </label>
                     <label className="rm-field">
-                        <span className="rm-label">آخر ميعاد</span>
+                        <span className="rm-label">{t("آخر ميعاد")}</span>
                         <input className="rm-input" type="date" value={draft.deadline} onChange={(event) => setDraft({ ...draft, deadline: event.target.value })} />
                     </label>
-                    <button type="button" className="rm-save" onClick={() => save(row.key, row)} disabled={!owner}>حفظ الهدف</button>
+                    <button type="button" className="rm-save" onClick={() => save(row.key, row)} disabled={!owner}>{t("حفظ الهدف")}</button>
                 </div> : null}
             </div>;
         })}
@@ -1622,6 +2139,7 @@ function Targets({ items, values, owner }: { items: LiveItem[]; values: Record<s
 /* ---------- resources ---------- */
 
 function Resources({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const [track, setTrack] = React.useState('excel');
     const [title, setTitle] = React.useState('');
     const [url, setUrl] = React.useState('');
@@ -1647,13 +2165,13 @@ function Resources({ items, owner }: { items: LiveItem[]; owner: boolean }) {
 
     return <div className="rm-card">
         <label className="rm-field">
-            <span className="rm-label">المسار</span>
+            <span className="rm-label">{t("المسار")}</span>
             <select className="rm-input" value={track} onChange={(event) => setTrack(event.target.value)}>
-                {TRACKS.map((row) => <option key={row.key} value={row.key}>{row.name}</option>)}
+                {TRACKS.map((row) => <option key={row.key} value={row.key}>{t(row.name)}</option>)}
             </select>
         </label>
 
-        {mine.length === 0 ? <p className="rm-empty">مفيش حاجة محفوظة هنا لسه.</p> : <div className="rm-res">
+        {mine.length === 0 ? <p className="rm-empty">{t("مفيش حاجة محفوظة هنا لسه.")}</p> : <div className="rm-res">
             {mine.map((item) => <div key={item.id} className="rm-res-row">
                 <div className="rm-row-body">
                     {item.url && /^https?:\/\//.test(item.url)
@@ -1661,26 +2179,26 @@ function Resources({ items, owner }: { items: LiveItem[]; owner: boolean }) {
                         : <span className="rm-res-title">{item.title}</span>}
                     {item.note ? <span className="rm-meta">{item.note}</span> : null}
                 </div>
-                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
             </div>)}
         </div>}
 
         <div className="rm-form">
             <label className="rm-field">
-                <span className="rm-label">الاسم</span>
-                <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="كورس، ملف PDF، لينك" />
+                <span className="rm-label">{t("الاسم")}</span>
+                <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder={t("كورس، ملف PDF، لينك")} />
             </label>
             <label className="rm-field">
-                <span className="rm-label">لينك (اختياري)</span>
+                <span className="rm-label">{t("لينك (اختياري)")}</span>
                 <input className="rm-input" value={url} onChange={(event) => setUrl(event.target.value)} placeholder="https://" inputMode="url" />
             </label>
             <label className="rm-field">
-                <span className="rm-label">ملاحظة (اختياري)</span>
-                <input className="rm-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder="ليه محفوظ" />
+                <span className="rm-label">{t("ملاحظة (اختياري)")}</span>
+                <input className="rm-input" value={note} onChange={(event) => setNote(event.target.value)} placeholder={t("ليه محفوظ")} />
             </label>
             <div className="rm-actions">
-                <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف للمكتبة</button>
-                {status ? <span className="rm-status">{status}</span> : null}
+                <button type="button" className="rm-add" onClick={add} disabled={!owner}>{t("ضيف للمكتبة")}</button>
+                {status ? <span className="rm-status">{t(status)}</span> : null}
             </div>
         </div>
     </div>;
@@ -1822,14 +2340,15 @@ function usePoints(input: {
 }
 
 function PointsStrip({ earned, possible }: { earned: number; possible: number }) {
+    const t = useTranslator();
     const counted = useCountUp(earned);
     const share = possible > 0 ? Math.min(100, Math.round((earned / possible) * 100)) : 0;
     return <div className="rm-points-strip">
         <div className="rm-points-strip-head">
-            <span className="rm-points-strip-label">نقط النهاردة</span>
-            <span className="rm-points-strip-value">{earned > possible ? `${counted} نقط · خطة اليوم ${possible}` : `${counted} من ${possible}`}</span>
+            <span className="rm-points-strip-label">{t("نقط النهاردة")}</span>
+            <span className="rm-points-strip-value">{earned > possible ? t("${} نقط · خطة اليوم ${}", counted, possible) : t("${} من ${}", counted, possible)}</span>
         </div>
-        <span className="rm-points-bar" role="img" aria-label={`${earned} من ${possible} نقط`}>
+        <span className="rm-points-bar" role="img" aria-label={t("${} من ${} نقط", earned, possible)}>
             <span className="rm-points-fill" style={{ width: `${share}%` }} />
         </span>
         <Figure name="stack" className="rm-fig-points" />
@@ -1964,6 +2483,7 @@ const PRAYER_ROWS: { key: string; name: string; sunnah: { key: string; label: st
 ];
 
 function PrayersCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const times = usePrayerTimes();
     const today = dayKey(new Date());
     const record = log.find((item) => (item.badge || '').slice(0, 10) === today);
@@ -1994,8 +2514,8 @@ function PrayersCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
     const done = PRAYER_ROWS.filter((row) => read(row.key)).length;
     return <div className="rm-card rm-prayers">
         <div className="rm-card-head">
-            <span className="rm-card-title">مواقيت النهاردة</span>
-            <span className="rm-card-meta">طنطا · {done} من 5</span>
+            <span className="rm-card-title">{t("مواقيت النهاردة")}</span>
+            <span className="rm-card-meta">{t("طنطا · ")}{done}{t(" من 5")}</span>
         </div>
         <div className="rm-prayer-list">
             {PRAYER_ROWS.map((row) => {
@@ -2005,12 +2525,12 @@ function PrayersCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
                 return <div key={row.key} className={isNext ? 'rm-prayer is-next' : 'rm-prayer'}>
                     <div className="rm-prayer-main">
                         <div className="rm-prayer-name">
-                            <span className="rm-title">{row.name}</span>
-                            {isNext ? <span className="rm-next">الجاية</span> : null}
+                            <span className="rm-title">{t(row.name)}</span>
+                            {isNext ? <span className="rm-next">{t("الجاية")}</span> : null}
                         </div>
                         <span className="rm-prayer-time">{times ? times.label[row.key] : ''}</span>
-                        <span className="rm-prayer-worth">{worth} نقط</span>
-                        <div className="rm-seg" role="group" aria-label={row.name}>
+                        <span className="rm-prayer-worth">{worth}{t(" نقط")}</span>
+                        <div className="rm-seg" role="group" aria-label={t(row.name)}>
                             {PRAYER_SEGMENTS.map((segment) => <button
                                 key={segment.key || 'none'}
                                 type="button"
@@ -2018,7 +2538,7 @@ function PrayersCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
                                 aria-pressed={state === segment.key}
                                 disabled={!owner}
                                 onClick={() => write(row.key, state === segment.key ? '' : segment.key)}
-                            >{segment.label}</button>)}
+                            >{t(segment.label)}</button>)}
                         </div>
                     </div>
                     {row.sunnah.length ? <div className="rm-sunnah">
@@ -2029,29 +2549,29 @@ function PrayersCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
                             aria-pressed={read(sunnah.key) === '1'}
                             disabled={!owner}
                             onClick={() => write(sunnah.key, read(sunnah.key) === '1' ? '' : '1')}
-                        >{sunnah.prefix}{sunnah.label}<span className="rm-sun-worth">+{POINTS.sunnah}</span></button>)}
+                        >{t(sunnah.prefix)}{t(sunnah.label)}<span className="rm-sun-worth">+{POINTS.sunnah}</span></button>)}
                     </div> : null}
                 </div>;
             })}
             <div className="rm-prayer rm-witr">
                 <div className="rm-prayer-main">
                     <div className="rm-prayer-name">
-                        <span className="rm-title">الوتر</span>
-                        <span className="rm-meta">بعد العشاء</span>
+                        <span className="rm-title">{t("الوتر")}</span>
+                        <span className="rm-meta">{t("بعد العشاء")}</span>
                     </div>
                     <span className="rm-prayer-time" />
-                    <span className="rm-prayer-worth">{POINTS.witr} نقط</span>
+                    <span className="rm-prayer-worth">{POINTS.witr}{t(" نقط")}</span>
                     <button
                         type="button"
                         className={read('witr') === '1' ? 'rm-sun is-on' : 'rm-sun'}
                         aria-pressed={read('witr') === '1'}
                         disabled={!owner}
                         onClick={() => write('witr', read('witr') === '1' ? '' : '1')}
-                    >{read('witr') === '1' ? 'تم' : 'صلّيتها'}</button>
+                    >{read('witr') === '1' ? t("تم") : t("صلّيتها")}</button>
                 </div>
             </div>
         </div>
-        <div className="rm-prayer-foot">في الجامع: النهاردة {todayMosque} · الأسبوع {weekMosque}</div>
+        <div className="rm-prayer-foot">{t("في الجامع: النهاردة ")}{todayMosque}{t(" · الأسبوع ")}{weekMosque}</div>
     </div>;
 }
 
@@ -2111,6 +2631,7 @@ function surahName(number: number) {
 }
 
 function WirdPageView({ page }: { page: number }) {
+    const t = useTranslator();
     const ayahs = QURAN_PAGES[page - 1] || [];
     const ranges: { s: number; from: number; to: number }[] = [];
     ayahs.forEach((ayah) => {
@@ -2121,17 +2642,17 @@ function WirdPageView({ page }: { page: number }) {
     let previous = 0;
     return <div className="rm-wird-page">
         <div className="rm-wird-head">
-            <span className="rm-wird-num">صفحة {page}</span>
-            <span className="rm-card-meta">{ranges.map((range) => range.from === range.to
+            <span className="rm-wird-num">{t("صفحة ")}{page}</span>
+            <span className="rm-card-meta" lang="ar" dir="rtl">{ranges.map((range) => range.from === range.to
                 ? `${surahName(range.s)} ${arabicNumber(range.from)}`
                 : `${surahName(range.s)} ${arabicNumber(range.from)}–${arabicNumber(range.to)}`).join(' · ')}</span>
         </div>
-        <div className="rm-wird-text">
+        <div className="rm-wird-text" lang="ar" dir="rtl">
             {ayahs.map((ayah, index) => {
                 const start = ayah.s !== previous;
                 previous = ayah.s;
                 return <React.Fragment key={`${ayah.s}-${ayah.a}-${index}`}>
-                    {start ? <span className="rm-wird-surah">{`سورة ${surahName(ayah.s)}`}</span> : null}
+                    {start ? <span className="rm-wird-surah">{t("سورة ${}", surahName(ayah.s))}</span> : null}
                     {start && ayah.b === 1 ? <span className="rm-wird-basmala">{BASMALA}</span> : null}
                     <span className="rm-wird-ayah">{ayah.t}<span className="rm-wird-mark">{arabicNumber(ayah.a)}</span></span>
                 </React.Fragment>;
@@ -2141,6 +2662,7 @@ function WirdPageView({ page }: { page: number }) {
 }
 
 function WirdCard({ wird, log, owner }: { wird: LiveItem[]; log: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const record = wird[0];
     const rawPage = Number(record ? record.page : NaN);
     const rawPer = Number(record ? record.per : NaN);
@@ -2175,29 +2697,29 @@ function WirdCard({ wird, log, owner }: { wird: LiveItem[]; log: LiveItem[]; own
     }
     return <div className="rm-card rm-wird">
         <div className="rm-card-head">
-            <span className="rm-card-title">{`صفحة ${page} من ${WIRD_PAGES}`}</span>
-            <span className="rm-card-meta">{`باقي ${daysLeft} يوم · ${POINTS.wird} نقط`}</span>
+            <span className="rm-card-title">{t("صفحة ${} من ${}", page, WIRD_PAGES)}</span>
+            <span className="rm-card-meta">{t("باقي ${} يوم · ${} نقط", daysLeft, POINTS.wird)}</span>
         </div>
         {pages.map((value, index) => <React.Fragment key={value}>
-            {index > 0 ? <div className="rm-wird-break">{`نهاية صفحة ${value - 1}`}</div> : null}
+            {index > 0 ? <div className="rm-wird-break">{t("نهاية صفحة ${}", value - 1)}</div> : null}
             <WirdPageView page={value} />
         </React.Fragment>)}
         <div className="rm-actions">
             <button type="button" className={doneToday ? 'rm-save is-done' : 'rm-save'} onClick={finish} disabled={!owner || doneToday}>
-                {doneToday ? 'خلصت الورد النهاردة' : 'خلصت الورد'}
+                {doneToday ? t("خلصت الورد النهاردة") : t("خلصت الورد")}
             </button>
             <button type="button" className="rm-link" onClick={() => setEditing(!editing)} disabled={!owner}>
-                {editing ? 'إلغاء' : 'تعديل الورد'}
+                {editing ? t("إلغاء") : t("تعديل الورد")}
             </button>
         </div>
         {editing ? <div className="rm-form">
             <div className="rm-field-row">
                 <label className="rm-field">
-                    <span className="rm-label">صفحات في اليوم</span>
+                    <span className="rm-label">{t("صفحات في اليوم")}</span>
                     <input className="rm-input" inputMode="numeric" value={draftPer} onChange={(event) => setDraftPer(event.target.value)} />
                 </label>
                 <label className="rm-field">
-                    <span className="rm-label">ابدأ من صفحة</span>
+                    <span className="rm-label">{t("ابدأ من صفحة")}</span>
                     <input className="rm-input" inputMode="numeric" value={draftPage} onChange={(event) => setDraftPage(event.target.value)} />
                 </label>
             </div>
@@ -2212,7 +2734,7 @@ function WirdCard({ wird, log, owner }: { wird: LiveItem[]; log: LiveItem[]; own
                         save({ per: nextPer, page: nextPage });
                         setEditing(false);
                     }}
-                >حفظ</button>
+                >{t("حفظ")}</button>
             </div>
         </div> : null}
     </div>;
@@ -2222,6 +2744,8 @@ function WirdCard({ wird, log, owner }: { wird: LiveItem[]; log: LiveItem[]; own
 /* ---------- one line journal ---------- */
 
 function JournalCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const today = dayKey(new Date());
     const record = log.find((item) => String(item.badge ?? '').slice(0, 10) === today);
     const [draft, setDraft] = React.useState('');
@@ -2251,30 +2775,30 @@ function JournalCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
     };
     return <div className="rm-card rm-journal">
         <div className="rm-card-head">
-            <span className="rm-card-title">يوميات النهاردة</span>
-            <span className="rm-card-meta">{record ? 'متحفظ · تعديله النهاردة بس' : 'اكتب اللي تحبه، كام سطر'}</span>
+            <span className="rm-card-title">{t("يوميات النهاردة")}</span>
+            <span className="rm-card-meta">{record ? t("متحفظ · تعديله النهاردة بس") : t("اكتب اللي تحبه، كام سطر")}</span>
         </div>
         <textarea
             className="rm-input rm-journal-input"
             value={draft}
             rows={5}
             maxLength={1200}
-            placeholder="إيه اللي حصل النهاردة؟ إيه اللي اتعلمته، وإيه اللي وقف قدامك"
+            placeholder={t("إيه اللي حصل النهاردة؟ إيه اللي اتعلمته، وإيه اللي وقف قدامك")}
             onChange={(event) => { setDraft(event.target.value); setStatus(''); }}
             disabled={!owner}
         />
         <div className="rm-journal-row">
-            <button type="button" className="rm-save" onClick={save} disabled={!owner}>احفظ</button>
-            <span className="rm-card-meta">{`${draft.trim().length} حرف`}</span>
+            <button type="button" className="rm-save" onClick={save} disabled={!owner}>{t("احفظ")}</button>
+            <span className="rm-card-meta">{t("${} حرف", draft.trim().length)}</span>
         </div>
-        {status ? <span className="rm-status">{status}</span> : null}
+        {status ? <span className="rm-status">{t(status)}</span> : null}
         {past.length ? <div className="rm-journal-history">
             <button type="button" className="rm-link" onClick={() => setOpen(!open)} disabled={!owner}>
-                {open ? 'اقفل السجل' : `آخر ${past.length} يوم`}
+                {open ? t("اقفل السجل") : t("آخر ${} يوم", past.length)}
             </button>
             {open ? <div className="rm-journal-list">
                 {past.map((item) => <div key={item.id} className="rm-journal-line">
-                    <span className="rm-journal-date">{dayLabel(String(item.badge).slice(0, 10))}</span>
+                    <span className="rm-journal-date">{dayLabel(String(item.badge).slice(0, 10), lang)}</span>
                     <span className="rm-journal-text">{String(item.title ?? '')}</span>
                 </div>)}
             </div> : null}
@@ -2299,6 +2823,8 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
     points: Map<string, number>;
     owner: boolean;
 }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const [image, setImage] = React.useState('');
     const [busy, setBusy] = React.useState(false);
     const [error, setError] = React.useState('');
@@ -2336,7 +2862,7 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
         { value: String(minutes), label: arabicCount(minutes, 'دقيقة مذاكرة', 'دقيقتان مذاكرة', 'دقائق مذاكرة', 'دقيقة مذاكرة') },
         { value: String(earned), label: arabicCount(earned, 'نقطة', 'نقطتان', 'نقاط', 'نقطة') },
     ];
-    const range = `${dayLabel(from)} – ${dayLabel(to)}`;
+    const range = `${dayLabel(from, lang)} – ${dayLabel(to, lang)}`;
     const draw = async () => {
         setBusy(true);
         setError('');
@@ -2383,7 +2909,7 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
             ctx.fillText(range, 984, 190);
             ctx.fillStyle = slate;
             ctx.font = '400 34px "Plex Figures", "Plex Arabic", sans-serif';
-            ctx.fillText('آخر سبعة أيام', 984, 244);
+            ctx.fillText(t("آخر سبعة أيام"), 984, 244);
             ctx.strokeStyle = 'rgba(217,229,225,0.18)';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -2402,7 +2928,7 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
                 ctx.fillText(row.value, x, y + 130);
                 ctx.fillStyle = paper;
                 ctx.font = '500 38px "Plex Figures", "Plex Arabic", sans-serif';
-                ctx.fillText(row.label, x, y + 196);
+                ctx.fillText(t(row.label), x, y + 196);
             });
             ctx.strokeStyle = 'rgba(217,229,225,0.18)';
             ctx.beginPath();
@@ -2430,18 +2956,18 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
     };
     return <div className="rm-card rm-story">
         <div className="rm-card-head">
-            <span className="rm-card-title">صورة الأسبوع</span>
+            <span className="rm-card-title">{t("صورة الأسبوع")}</span>
             <span className="rm-card-meta">{range}</span>
         </div>
-        <p className="rm-story-note">الأرقام من سجلك لآخر سبعة أيام، والصورة بتتعمل على تليفونك مش على سيرفر.</p>
+        <p className="rm-story-note">{t("الأرقام من سجلك لآخر سبعة أيام، والصورة بتتعمل على تليفونك مش على سيرفر.")}</p>
         <div className="rm-actions">
             <button type="button" className="rm-save" onClick={draw} disabled={busy}>
-                {busy ? 'بستعد...' : image ? 'اعملها تاني' : 'اعمل الصورة'}
+                {busy ? t("بستعد...") : image ? t("اعملها تاني") : t("اعمل الصورة")}
             </button>
-            {image ? <a className="rm-download" href={image} download={`rm-week-${to}.png`}>نزّل الصورة</a> : null}
+            {image ? <a className="rm-download" href={image} download={`rm-week-${to}.png`}>{t("نزّل الصورة")}</a> : null}
         </div>
-        {error ? <span className="rm-status">{error}</span> : null}
-        {image ? <div className="rm-story-preview"><img src={image} alt="صورة الأسبوع" /></div> : null}
+        {error ? <span className="rm-status">{t(error)}</span> : null}
+        {image ? <div className="rm-story-preview"><img src={image} alt={t("صورة الأسبوع")} /></div> : null}
     </div>;
 }
 
@@ -2450,13 +2976,14 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
 
 
 function KahfText() {
+    const t = useTranslator();
     let previous = 0;
-    return <div className="rm-wird-text rm-kahf-text">
+    return <div className="rm-wird-text rm-kahf-text" lang="ar" dir="rtl">
         {KAHF_AYAHS.map((ayah, index) => {
             const start = ayah.s !== previous;
             previous = ayah.s;
             return <React.Fragment key={`${ayah.a}-${index}`}>
-                {start ? <span className="rm-wird-surah">{`سورة ${surahName(ayah.s)}`}</span> : null}
+                {start ? <span className="rm-wird-surah">{t("سورة ${}", surahName(ayah.s))}</span> : null}
                 {start && ayah.b === 1 ? <span className="rm-wird-basmala">{BASMALA}</span> : null}
                 <span className="rm-wird-ayah">{ayah.t}<span className="rm-wird-mark">{arabicNumber(ayah.a)}</span></span>
             </React.Fragment>;
@@ -2465,6 +2992,7 @@ function KahfText() {
 }
 
 function KahfCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const today = dayKey(new Date());
     const read = log.some((item) => String(item.badge ?? '').slice(0, 10) === today);
     const [open, setOpen] = React.useState(false);
@@ -2476,20 +3004,20 @@ function KahfCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
     if (read) {
         return <div className="rm-card rm-kahf is-read">
             <div className="rm-card-head">
-                <span className="rm-card-title">سورة الكهف</span>
-                <span className="rm-card-meta">{`قرأتها · ${POINTS.kahf} نقط`}</span>
+                <span className="rm-card-title">{t("سورة الكهف")}</span>
+                <span className="rm-card-meta">{t("قرأتها · ${} نقط", POINTS.kahf)}</span>
             </div>
         </div>;
     }
     return <div className="rm-card rm-kahf">
         <div className="rm-card-head">
-            <span className="rm-card-title">سورة الكهف</span>
-            <span className="rm-card-meta">{`${POINTS.kahf} نقط · الجمعة`}</span>
+            <span className="rm-card-title">{t("سورة الكهف")}</span>
+            <span className="rm-card-meta">{t("${} نقط · الجمعة", POINTS.kahf)}</span>
         </div>
         <div className="rm-actions">
-            <button type="button" className="rm-save" onClick={mark} disabled={!owner}>قرأتها</button>
+            <button type="button" className="rm-save" onClick={mark} disabled={!owner}>{t("قرأتها")}</button>
             <button type="button" className="rm-link" onClick={() => setOpen(!open)}>
-                {open ? 'اقفل السورة' : 'اقرأ السورة'}
+                {open ? t("اقفل السورة") : t("اقرأ السورة")}
             </button>
         </div>
         {open ? <KahfText /> : null}
@@ -2500,6 +3028,7 @@ function KahfCard({ log, owner }: { log: LiveItem[]; owner: boolean }) {
 /* ---------- azkar and the weekly family call ---------- */
 
 function FamilyCard({ familylog, owner }: { familylog: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const today = dayKey(new Date());
     const weekStart = weekStartOf(new Date());
     const familyDone = familylog.some((item) => {
@@ -2520,10 +3049,10 @@ function FamilyCard({ familylog, owner }: { familylog: LiveItem[]; owner: boolea
                     aria-pressed={familyDone}
                     disabled={!owner || familyDone}
                     onClick={callFamily}
-                >{familyDone ? 'تم' : 'خلصت'}</button>
+                >{familyDone ? t("تم") : t("خلصت")}</button>
                 <div className="rm-row-body">
-                    <span className="rm-title">اتصل بأهلك</span>
-                    <span className="rm-meta">{`مرة في الأسبوع · الجمعة · ${POINTS.family} نقط`}</span>
+                    <span className="rm-title">{t("اتصل بأهلك")}</span>
+                    <span className="rm-meta">{t("مرة في الأسبوع · الجمعة · ${} نقط", POINTS.family)}</span>
                 </div>
             </div> : null}
         </div>
@@ -2539,6 +3068,7 @@ const QUEUE_TRACKS = [
 ];
 
 function QueueCard({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const [track, setTrack] = React.useState('excel');
     const [draft, setDraft] = React.useState('');
     const list = React.useMemo(() => {
@@ -2584,32 +3114,32 @@ function QueueCard({ items, owner }: { items: LiveItem[]; owner: boolean }) {
                 type="button"
                 className={track === row.key ? 'rm-track-chip is-on' : 'rm-track-chip'}
                 onClick={() => setTrack(row.key)}
-            >{row.name}</button>)}
+            >{t(row.name)}</button>)}
         </div>
         {list.length ? <div className="rm-list">
             {list.map((entry, index) => {
                 const done = entry.item.done === true;
                 return <div key={entry.item.id} className={done ? 'rm-row is-done rm-queue-row' : 'rm-row rm-queue-row'}>
                     <div className="rm-queue-actions">
-                        <button type="button" className="rm-mini" onClick={() => move(index, -1)} disabled={!owner || index === 0} aria-label="فوق">↑</button>
-                        <button type="button" className="rm-mini" onClick={() => move(index, 1)} disabled={!owner || index === list.length - 1} aria-label="تحت">↓</button>
+                        <button type="button" className="rm-mini" onClick={() => move(index, -1)} disabled={!owner || index === 0} aria-label={t("فوق")}>↑</button>
+                        <button type="button" className="rm-mini" onClick={() => move(index, 1)} disabled={!owner || index === list.length - 1} aria-label={t("تحت")}>↓</button>
                     </div>
-                    <button type="button" className={done ? 'rm-chip is-done' : 'rm-chip'} aria-pressed={done} disabled={!owner} onClick={() => toggle(entry)}>{done ? 'تم' : 'خلصت'}</button>
+                    <button type="button" className={done ? 'rm-chip is-done' : 'rm-chip'} aria-pressed={done} disabled={!owner} onClick={() => toggle(entry)}>{done ? t("تم") : t("خلصت")}</button>
                     <div className="rm-row-body">
                         <span className="rm-title">{entry.item.title || ''}</span>
                     </div>
-                    <button type="button" className="rm-mini rm-mini-del" onClick={() => remove(entry.item.id)} disabled={!owner} aria-label="امسح">×</button>
+                    <button type="button" className="rm-mini rm-mini-del" onClick={() => remove(entry.item.id)} disabled={!owner} aria-label={t("امسح")}>×</button>
                 </div>;
             })}
-        </div> : <p className="rm-story-note">مفيش حاجة في الطابور هنا. ضيف اللي بعده.</p>}
+        </div> : <p className="rm-story-note">{t("مفيش حاجة في الطابور هنا. ضيف اللي بعده.")}</p>}
         <div className="rm-add-row">
             <input
                 className="rm-input"
                 value={draft}
-                placeholder="اللي بعده في المسار ده"
+                placeholder={t("اللي بعده في المسار ده")}
                 onChange={(event) => setDraft(event.target.value)}
             />
-            <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف</button>
+            <button type="button" className="rm-add" onClick={add} disabled={!owner}>{t("ضيف")}</button>
         </div>
     </div>;
 }
@@ -2618,6 +3148,7 @@ function QueueCard({ items, owner }: { items: LiveItem[]; owner: boolean }) {
 /* ---------- weekly exam ---------- */
 
 function WeeklyExam({ quiz, lessons, exam, owner }: { quiz: LiveItem[]; lessons: LiveItem[]; exam: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const weekKey = dayKey(weekStartOf(new Date()));
     const [picks, setPicks] = React.useState<Record<string, number>>({});
     const [submitted, setSubmitted] = React.useState(false);
@@ -2658,15 +3189,15 @@ function WeeklyExam({ quiz, lessons, exam, owner }: { quiz: LiveItem[]; lessons:
 
     if (lessonCount < 4) {
         return <div className="rm-card">
-            <p className="rm-story-note">{`الامتحان محتاج ٤ دروس عليها أسئلة من اللي خلصتهم في آخر أسبوع. عندك ${lessonCount}، والأسئلة لسه بتتكتب لبقية الدروس.`}</p>
+            <p className="rm-story-note">{t("الامتحان محتاج ٤ دروس عليها أسئلة من اللي خلصتهم في آخر أسبوع. عندك ${}، والأسئلة لسه بتتكتب لبقية الدروس.", lessonCount)}</p>
         </div>;
     }
     return <div className="rm-card rm-exam">
         <div className="rm-card-head">
-            <span className="rm-card-title">{record ? `نتيجتك: ${score} من ${total}` : `امتحان الأسبوع · ${questions.length} سؤال`}</span>
-            <span className="rm-card-meta">{`${POINTS.exam} نقطة لو عديت`}</span>
+            <span className="rm-card-title">{record ? t("نتيجتك: ${} من ${}", score, total) : t("امتحان الأسبوع · ${} سؤال", questions.length)}</span>
+            <span className="rm-card-meta">{t("${} نقطة لو عديت", POINTS.exam)}</span>
         </div>
-        {record && !submitted ? <p className="rm-story-note">{score >= Math.ceil(total * 0.7) ? 'عدّيت الأسبوع ده.' : 'لسه محتاج ٧ صح من ١٠. جرّب تاني.'}</p> : null}
+        {record && !submitted ? <p className="rm-story-note">{score >= Math.ceil(total * 0.7) ? t("عدّيت الأسبوع ده.") : t("لسه محتاج ٧ صح من ١٠. جرّب تاني.")}</p> : null}
         {!record || submitted ? <div className="rm-exam-body">
             {questions.map((question, index) => {
                 const opts = Array.isArray(question.opts) ? question.opts : [];
@@ -2687,8 +3218,8 @@ function WeeklyExam({ quiz, lessons, exam, owner }: { quiz: LiveItem[]; lessons:
                 </div>;
             })}
             <div className="rm-actions">
-                <button type="button" className="rm-save" onClick={submit} disabled={!owner || Object.keys(picks).length < questions.length}>سلّم الامتحان</button>
-                <span className="rm-card-meta">{`${Object.keys(picks).length} من ${questions.length}`}</span>
+                <button type="button" className="rm-save" onClick={submit} disabled={!owner || Object.keys(picks).length < questions.length}>{t("سلّم الامتحان")}</button>
+                <span className="rm-card-meta">{t("${} من ${}", Object.keys(picks).length, questions.length)}</span>
             </div>
         </div> : null}
     </div>;
@@ -2735,6 +3266,7 @@ const ROBOT_POSES: Record<string, string> = {
 };
 
 function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {}) {
+    const t = useTranslator();
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const [is3d, setIs3d] = React.useState(false);
 
@@ -2775,12 +3307,12 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
 
 
     if (pose) {
-        return <section className="rm-hero rm-hero-pose" aria-label="أهلاً">
+        return <section className="rm-hero rm-hero-pose" aria-label={t("أهلاً")}>
             <img className="rm-hero-pose-img" src={ROBOT_ART[pose] || ROBOT_ART.study} alt="" width={780} height={269} />
         </section>;
     }
 
-    return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "")} aria-label="أهلاً">
+    return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "")} aria-label={t("أهلاً")}>
         {full ? <p className="rm-hero-hi" dir="ltr">Hi Rabe3</p> : null}
         <div className="rm-hero-stage">
             <div className="rm-hero-3d" aria-hidden="true">
@@ -2797,6 +3329,7 @@ const ThemeContext = React.createContext({ dark: false, toggle: () => {} });
 const THEME_KEY = 'rm-theme';
 const THEME_CSS = `
 .rm-display-control { flex: none; display: grid; place-items: center; width: 40px; min-height: 40px; padding: 0; border: 1px solid var(--rm-mist); border-radius: 999px; background: var(--rm-card); color: var(--rm-ink); cursor: pointer; }
+.rm-hero-hi { white-space: nowrap; }
 .rm-display-control:hover { background: var(--rm-paper); }
 .rm-display-control:focus-visible { outline: 2px solid var(--rm-mint-deep); outline-offset: 2px; }
 :root[data-rm-theme="dark"] { color-scheme: dark; --rm-ink: #EFF5F3; --rm-slate: #AABFBA; --rm-mint: #68DABB; --rm-mint-deep: #7CE5C6; --rm-mist: #3C544E; --rm-paper: #202D2A; --rm-card: #131D1B; --rm-on-mint: #14221D; }
@@ -2807,15 +3340,22 @@ const THEME_CSS = `
 `;
 
 function StickyBar({ children, label }: { children: React.ReactNode; label: string }) {
+    const t = useTranslator();
     const { dark, toggle } = React.useContext(ThemeContext);
+    const { language, toggleLanguage } = React.useContext(LanguageContext);
     return <div className="rm-sticky-bar">
-        <nav className="rm-sticky-chips" aria-label={label}>{children}</nav>
-        <button type="button" className="rm-display-control rm-theme-toggle" aria-label="الوضع الداكن" aria-pressed={dark} title={dark ? 'الوضع الفاتح' : 'الوضع الداكن'} onClick={toggle}>
+        <nav className="rm-sticky-chips" aria-label={t(label)}>{children}</nav>
+        <button type="button" className="rm-display-control rm-theme-toggle" aria-label={t("الوضع الداكن")} aria-pressed={dark} title={dark ? t("الوضع الفاتح") : t("الوضع الداكن")} onClick={toggle}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></> : <path d="M20.8 15A8.8 8.8 0 0 1 9 3.2 8.8 8.8 0 1 0 20.8 15Z"/>}
             </svg>
         </button>
-        <NavLink to="/" end className="rm-home-chip">الرئيسية</NavLink>
+        <button type="button" className="rm-display-control rm-language-toggle" onClick={toggleLanguage} aria-label={language === 'ar' ? 'Switch to English' : 'التبديل للعربية'} title={language === 'ar' ? 'English' : 'العربية'} lang={language === 'ar' ? 'en' : 'ar'}>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+            </svg>
+        </button>
+        <NavLink to="/" end className="rm-home-chip">{t("الرئيسية")}</NavLink>
     </div>;
 }
 
@@ -2831,14 +3371,15 @@ const HOME_CARDS = [
 ];
 
 function HomePage({ streak }: { streak: { current: number; longest: number; activeToday: boolean } }) {
+    const t = useTranslator();
     return <>
         <SectionNav sticky />
-        <Header title="الرئيسية" fact={`${HOME_CARDS.length} أقسام`} intro="كل حاجة في مكان واحد. دوس على القسم اللي عايزه." />
+        <Header title={t("الرئيسية")} fact={t("${} أقسام", HOME_CARDS.length)} intro={t("كل حاجة في مكان واحد. دوس على القسم اللي عايزه.")} />
         <StreakCard {...streak} />
         <div className="rm-home-grid">
             {HOME_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
-                <span className="rm-home-card-title">{card.label}</span>
-                <span className="rm-home-card-note">{card.note}</span>
+                <span className="rm-home-card-title">{t(card.label)}</span>
+                <span className="rm-home-card-note">{t(card.note)}</span>
             </NavLink>)}
         </div>
     </>;
@@ -2855,31 +3396,33 @@ const STUDY_CARDS = [
 ];
 
 function StudyPage() {
+    const t = useTranslator();
     return <>
         <SectionNav sticky />
-        <Header title="Study" fact={`${STUDY_CARDS.length} أقسام`} intro="كل قسم في كارت. دوس على اللي عايزه." />
+        <Header title="Study" fact={t("${} أقسام", STUDY_CARDS.length)} intro={t("كل قسم في كارت. دوس على اللي عايزه.")} />
         <div className="rm-home-grid">
             {STUDY_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
-                <span className="rm-home-card-title">{card.label}</span>
-                <span className="rm-home-card-note">{card.note}</span>
+                <span className="rm-home-card-title">{t(card.label)}</span>
+                <span className="rm-home-card-note">{t(card.note)}</span>
             </NavLink>)}
         </div>
     </>;
 }
 
 function SectionNav({ sticky = false }: { sticky?: boolean } = {}) {
+    const t = useTranslator();
     if (sticky) {
-        return <StickyBar label="أقسام الموقع">
+        return <StickyBar label={t("أقسام الموقع")}>
             <NavLink to="/time">Study Time</NavLink>
-            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to}>{section.label}</NavLink>)}
+            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to}>{t(section.label)}</NavLink>)}
         </StickyBar>;
     }
     return <div className="rm-navs">
         <nav className="rm-jump rm-jump-top" aria-label="Study Time">
             <NavLink to="/time">Study Time</NavLink>
         </nav>
-        <nav className="rm-jump" aria-label="أقسام النهاردة">
-            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to}>{section.label}</NavLink>)}
+        <nav className="rm-jump" aria-label={t("أقسام النهاردة")}>
+            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to}>{t(section.label)}</NavLink>)}
         </nav>
     </div>;
 }
@@ -2903,13 +3446,15 @@ function TodayPage({ today, streak, owner, total, gym, sessions, cells, prayerlo
     queue: LiveItem[];
     planLessons: { item: LiveItem }[];
 }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const earned = today.filter((item) => item.done === true).reduce((sum, item) => sum + firstNumber(item.detail), 0);
     const possible = today.reduce((sum, item) => sum + firstNumber(item.detail), 0);
     const countedEarned = useCountUp(earned);
     return <>
         <SectionNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="النهاردة" fact={TODAY_LABEL.format(new Date())} intro="نقط النهاردة، يومياتك، وسلسلتك. كل قسم من فوق في صفحته." />
+            <Header title={t("النهاردة")} fact={(lang === 'en' ? EN_TODAY_LABEL : TODAY_LABEL).format(new Date())} intro={t("نقط النهاردة، يومياتك، وسلسلتك. كل قسم من فوق في صفحته.")} />
             <LoopMark className="rm-fig-spot" />
         </div>
         <PointsStrip earned={points.earned} possible={points.possible} />
@@ -2918,12 +3463,12 @@ function TodayPage({ today, streak, owner, total, gym, sessions, cells, prayerlo
         <StreakCard {...streak} />
         <Heatmap cells={cells} />
         <WeekStory lessons={allLessons} gym={gym} sessions={sessions} prayerlog={prayerlog} points={perDay} owner={owner} />
-        {today.length ? <Group label={`${countedEarned} من ${possible} نقطة`} heading="مهام اليوم">
+        {today.length ? <Group label={t("${} من ${} نقطة", countedEarned, possible)} heading={t("مهام اليوم")}>
             <div className="rm-list rm-anim">
                 {today.map((item) => <DoneRow key={item.id} collection="today" item={item} owner={owner} />)}
             </div>
         </Group> : null}
-        <Caption>الإجمالي: {total} نقطة، محسوب من اللي علّمته. النقط بتزيد لما تعلّم وبتنقص لو شلت العلامة.</Caption>
+        <Caption>{t("الإجمالي: ")}{total}{t(" نقطة، محسوب من اللي علّمته. النقط بتزيد لما تعلّم وبتنقص لو شلت العلامة.")}</Caption>
     </>;
 }
 
@@ -2933,6 +3478,7 @@ type Dhikr = { id: string; text: string; count: number };
 const ADHKAR = ADHKAR_DATA as { morning: Dhikr[]; evening: Dhikr[] };
 
 function AdhkarCard({ items, log, owner, slot, slotKey, title, window }: { items: LiveItem[]; log: LiveItem[]; owner: boolean; slot: 'morning' | 'evening'; slotKey: string; title: string; window: string }) {
+    const t = useTranslator();
     const [shown, setShown] = React.useState(false);
     const [expanded, setExpanded] = React.useState<Record<string, boolean>>({});
     const [optimistic, setOptimistic] = React.useState<Record<string, number>>({});
@@ -2999,8 +3545,8 @@ function AdhkarCard({ items, log, owner, slot, slotKey, title, window }: { items
             aria-pressed={azkarDone}
             disabled={!owner}
             onClick={toggleAzkar}
-        >{azkarDone ? 'تم' : 'خلصت'}</button>
-        <span className="rm-dh-points">{`${POINTS.azkar} نقط`}</span>
+        >{azkarDone ? t("تم") : t("خلصت")}</button>
+        <span className="rm-dh-points">{t("${} نقط", POINTS.azkar)}</span>
     </div>;
 
     const tap = (dhikr: Dhikr) => {
@@ -3025,11 +3571,11 @@ function AdhkarCard({ items, log, owner, slot, slotKey, title, window }: { items
         return <div className="rm-card">
             <div className="rm-card-head">
                 <span className="rm-card-title">{title}</span>
-                <span className="rm-card-meta">{`${doneCount} من ${list.length}`}</span>
+                <span className="rm-card-meta">{t("${} من ${}", doneCount, list.length)}</span>
             </div>
             <p className="rm-dh-window">{window}</p>
             <div className="rm-add-row">
-                <button type="button" className="rm-add" onClick={() => setShown(true)}>افتح الأذكار</button>
+                <button type="button" className="rm-add" onClick={() => setShown(true)}>{t("افتح الأذكار")}</button>
             </div>
             {doneFooter}
         </div>;
@@ -3038,7 +3584,7 @@ function AdhkarCard({ items, log, owner, slot, slotKey, title, window }: { items
     return <div className="rm-card">
         <div className="rm-card-head">
             <span className="rm-card-title">{title}</span>
-            <span className="rm-card-meta">{`${doneCount} من ${list.length}`}</span>
+            <span className="rm-card-meta">{t("${} من ${}", doneCount, list.length)}</span>
         </div>
         <p className="rm-dh-window">{window}</p>
         <div className="rm-dhikr-list">
@@ -3049,21 +3595,21 @@ function AdhkarCard({ items, log, owner, slot, slotKey, title, window }: { items
                 const long = dhikr.text.length > 230;
                 const isOpen = expanded[key] === true;
                 return <div className={done ? 'rm-dhikr is-done' : 'rm-dhikr'} key={key}>
-                    <p className={long && !isOpen ? 'rm-dhikr-text is-clamped' : 'rm-dhikr-text'}>{dhikr.text}</p>
+                    <p lang="ar" dir="rtl" className={long && !isOpen ? 'rm-dhikr-text is-clamped' : 'rm-dhikr-text'}>{dhikr.text}</p>
                     {long ? <button type="button" className="rm-dhikr-more" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !isOpen }))}>
-                        {isOpen ? 'اقفل' : 'اقرأ الباقي'}
+                        {isOpen ? t("اقفل") : t("اقرأ الباقي")}
                     </button> : null}
                     <div className="rm-dhikr-foot">
                         <button type="button" className={done ? 'rm-dhikr-btn is-done' : 'rm-dhikr-btn'} onClick={() => tap(dhikr)} disabled={!owner}>
-                            {done ? 'تم' : dhikr.count > 1 ? `${count} من ${dhikr.count}` : 'قلتها'}
+                            {done ? t("تم") : dhikr.count > 1 ? t("${} من ${}", count, dhikr.count) : t("قلتها")}
                         </button>
-                        {count > 0 && owner ? <button type="button" className="rm-del" onClick={() => reset(dhikr)} aria-label="ابدأ من الأول">↺</button> : null}
+                        {count > 0 && owner ? <button type="button" className="rm-del" onClick={() => reset(dhikr)} aria-label={t("ابدأ من الأول")}>↺</button> : null}
                     </div>
                 </div>;
             })}
         </div>
         <div className="rm-add-row">
-            <button type="button" className="rm-add" onClick={() => setShown(false)}>اقفل الأذكار</button>
+            <button type="button" className="rm-add" onClick={() => setShown(false)}>{t("اقفل الأذكار")}</button>
         </div>
         {doneFooter}
     </div>;
@@ -3078,24 +3624,25 @@ function ReligionPage({ owner, prayerlog, familylog, wird, wirdlog, kahflog, adh
     kahflog: LiveItem[];
     adhkar: LiveItem[];
 }) {
+    const t = useTranslator();
     const per = Math.min(10, Math.max(1, Math.round(Number(wird[0] ? wird[0].per : NaN) || 2)));
     const friday = new Date().getDay() === 5;
     return <>
         <SectionNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="أذكاري" fact="5 فروض + السنن · الأذكار · الورد" intro="الفروض والسنن، الأذكار، وورد القرآن." />
+            <Header title={t("أذكاري")} fact={t("5 فروض + السنن · الأذكار · الورد")} intro={t("الفروض والسنن، الأذكار، وورد القرآن.")} />
             <SectionMark name="moon-stars" color="#2F8C77" className="rm-fig-spot" />
         </div>
-        <SubHead title="الصلوات" meta="5 فروض + السنن" />
+        <SubHead title={t("الصلوات")} meta={t("5 فروض + السنن")} />
         <PrayersCard log={prayerlog} owner={owner} />
-        <SubHead title="الأذكار" meta={`${POINTS.azkar} نقط لكل واحد`} />
-        <AdhkarCard items={adhkar} log={prayerlog} owner={owner} slot="morning" slotKey="azkar-am" title="أذكار الصباح" window="من بعد الفجر لحد طلوع الشمس" />
-        <AdhkarCard items={adhkar} log={prayerlog} owner={owner} slot="evening" slotKey="azkar-pm" title="أذكار المساء" window="من بعد العصر لحد غروب الشمس" />
+        <SubHead title={t("الأذكار")} meta={t("${} نقط لكل واحد", POINTS.azkar)} />
+        <AdhkarCard items={adhkar} log={prayerlog} owner={owner} slot="morning" slotKey="azkar-am" title={t("أذكار الصباح")} window={t("من بعد الفجر لحد طلوع الشمس")} />
+        <AdhkarCard items={adhkar} log={prayerlog} owner={owner} slot="evening" slotKey="azkar-pm" title={t("أذكار المساء")} window={t("من بعد العصر لحد غروب الشمس")} />
         {friday ? <FamilyCard familylog={familylog} owner={owner} /> : null}
-        <SubHead title="ورد القرآن" meta={`${per} صفحة في اليوم`} />
+        <SubHead title={t("ورد القرآن")} meta={t("${} صفحة في اليوم", per)} />
         <WirdCard wird={wird} log={wirdlog} owner={owner} />
         {friday ? <>
-            <SubHead title="سورة الكهف" meta="الجمعة" />
+            <SubHead title={t("سورة الكهف")} meta={t("الجمعة")} />
             <KahfCard log={kahflog} owner={owner} />
         </> : null}
     </>;
@@ -3119,17 +3666,19 @@ function RedirectTo({ to }: { to: string }) {
 }
 
 function StudyNav({ sticky = false }: { sticky?: boolean } = {}) {
+    const t = useTranslator();
     if (sticky) {
-        return <StickyBar label="أقسام Study">
+        return <StickyBar label={t("أقسام Study")}>
             {STUDY_VIEWS.map((view) => <NavLink key={view.to} to={view.to} end={view.end}>{view.label}</NavLink>)}
         </StickyBar>;
     }
-    return <nav className="rm-jump rm-jump-sub rm-jump-four" aria-label="أقسام Study">
+    return <nav className="rm-jump rm-jump-sub rm-jump-four" aria-label={t("أقسام Study")}>
         {STUDY_VIEWS.map((view) => <NavLink key={view.to} to={view.to} end={view.end}>{view.label}</NavLink>)}
     </nav>;
 }
 
 function UniversityCard({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const [title, setTitle] = React.useState('');
     const [status, setStatus] = React.useState('');
     const add = () => {
@@ -3149,41 +3698,42 @@ function UniversityCard({ items, owner }: { items: LiveItem[]; owner: boolean })
 
     if (items.length === 0) {
         return <div className="rm-card rm-empty-state">
-            <span className="rm-card-title">لسه مفيش حاجة هنا</span>
-            <p className="rm-empty">ضيف أول مادة أو محاضرة أو تسك من الجامعة، وهتلاقيها هنا، وتعلّم عليها لما تخلصها.</p>
+            <span className="rm-card-title">{t("لسه مفيش حاجة هنا")}</span>
+            <p className="rm-empty">{t("ضيف أول مادة أو محاضرة أو تسك من الجامعة، وهتلاقيها هنا، وتعلّم عليها لما تخلصها.")}</p>
             <div className="rm-add-row">
-                <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="اسم المادة أو المحاضرة" />
-                <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف</button>
+                <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder={t("اسم المادة أو المحاضرة")} />
+                <button type="button" className="rm-add" onClick={add} disabled={!owner}>{t("ضيف")}</button>
             </div>
-            {status ? <span className="rm-status">{status}</span> : null}
+            {status ? <span className="rm-status">{t(status)}</span> : null}
         </div>;
     }
 
     return <div className="rm-card">
         <div className="rm-card-head">
-            <span className="rm-card-title">مواد الجامعة</span>
-            <span className="rm-card-meta">{`${done} من ${items.length}`}</span>
+            <span className="rm-card-title">{t("مواد الجامعة")}</span>
+            <span className="rm-card-meta">{t("${} من ${}", done, items.length)}</span>
         </div>
         <div className="rm-list">
             {items.map((item) => <div key={item.id} className="rm-row-wrap">
                 <DoneRow collection="university" item={item} owner={owner} hideDetail />
-                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
             </div>)}
         </div>
         <div className="rm-add-row">
-            <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="ضيف مادة أو محاضرة" />
-            <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف</button>
+            <input className="rm-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder={t("ضيف مادة أو محاضرة")} />
+            <button type="button" className="rm-add" onClick={add} disabled={!owner}>{t("ضيف")}</button>
         </div>
-        {status ? <span className="rm-status">{status}</span> : null}
+        {status ? <span className="rm-status">{t(status)}</span> : null}
     </div>;
 }
 
 function UniversityPage({ owner, items }: { owner: boolean; items: LiveItem[] }) {
+    const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
         <StudyNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="University" fact={items.length ? `${done} من ${items.length}` : 'لسه فاضي'} intro="موادك ومحاضراتك وتسكات الجامعة." />
+            <Header title="University" fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("موادك ومحاضراتك وتسكات الجامعة.")} />
             <SectionMark name="graduation-cap" color="#7A62C4" className="rm-fig-spot rm-fig-low" />
         </div>
         <UniversityCard items={items} owner={owner} />
@@ -3199,6 +3749,7 @@ function SubjectCard({ collection, items, owner, title, placeholder, emptyTitle,
     emptyTitle: string;
     emptyText: string;
 }) {
+    const t = useTranslator();
     const [name, setName] = React.useState('');
     const [status, setStatus] = React.useState('');
     const add = () => {
@@ -3222,28 +3773,28 @@ function SubjectCard({ collection, items, owner, title, placeholder, emptyTitle,
             <p className="rm-empty">{emptyText}</p>
             <div className="rm-add-row">
                 <input className="rm-input" value={name} onChange={(event) => setName(event.target.value)} placeholder={placeholder} />
-                <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف</button>
+                <button type="button" className="rm-add" onClick={add} disabled={!owner}>{t("ضيف")}</button>
             </div>
-            {status ? <span className="rm-status">{status}</span> : null}
+            {status ? <span className="rm-status">{t(status)}</span> : null}
         </div>;
     }
 
     return <div className="rm-card">
         <div className="rm-card-head">
             <span className="rm-card-title">{title}</span>
-            <span className="rm-card-meta">{`${done} من ${items.length}`}</span>
+            <span className="rm-card-meta">{t("${} من ${}", done, items.length)}</span>
         </div>
         <div className="rm-list">
             {items.map((item) => <div key={item.id} className="rm-row-wrap">
                 <DoneRow collection={collection} item={item} owner={owner} hideDetail />
-                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label="امسح">✕</button> : null}
+                {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
             </div>)}
         </div>
         <div className="rm-add-row">
             <input className="rm-input" value={name} onChange={(event) => setName(event.target.value)} placeholder={placeholder} />
-            <button type="button" className="rm-add" onClick={add} disabled={!owner}>ضيف</button>
+            <button type="button" className="rm-add" onClick={add} disabled={!owner}>{t("ضيف")}</button>
         </div>
-        {status ? <span className="rm-status">{status}</span> : null}
+        {status ? <span className="rm-status">{t(status)}</span> : null}
     </div>;
 }
 
@@ -3259,11 +3810,12 @@ function SubjectPage({ owner, items, collection, title, intro, placeholder, empt
     mark: SectionIconName;
     markColor: string;
 }) {
+    const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
         <StudyNav sticky />
         <div className="rm-spot-wrap">
-            <Header title={title} fact={items.length ? `${done} من ${items.length}` : 'لسه فاضي'} intro={intro} />
+            <Header title={title} fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={intro} />
             <SectionMark name={mark} color={markColor} className="rm-fig-spot rm-fig-low" />
         </div>
         <SubjectCard collection={collection} items={items} owner={owner} title={title} placeholder={placeholder} emptyTitle={emptyTitle} emptyText={emptyText} />
@@ -3275,6 +3827,7 @@ function EnglishPage({ owner, english, plan }: {
     english: LiveItem[];
     plan: LiveItem[];
 }) {
+    const t = useTranslator();
     const day = dayKey(new Date());
     const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
     const englishToday = english.filter((item) => (item.detail || '').slice(0, 10) === day);
@@ -3282,13 +3835,13 @@ function EnglishPage({ owner, english, plan }: {
     const doneSentences = sentences.filter((item) => item.done === true).length;
     return <>
         <SectionNav sticky />
-        <Header title="English" fact={sentences.length ? `${doneSentences} من ${sentences.length} جمل` : '5 جمل + فويس نوت'} intro="خمس جمل كل يوم، والفويس نوت بتاعك." />
-        <SubHead title="الجمل والصوت" meta="5 جمل + فويس نوت كل يوم" />
+        <Header title="English" fact={sentences.length ? t("${} من ${} جمل", doneSentences, sentences.length) : t("5 جمل + فويس نوت")} intro={t("خمس جمل كل يوم، والفويس نوت بتاعك.")} />
+        <SubHead title={t("الجمل والصوت")} meta={t("5 جمل + فويس نوت كل يوم")} />
         <div className="rm-list">
             <PlanRow
                 kind="english"
-                label="5 جمل إنجليزي"
-                meta={sentences.length ? `${doneSentences} من ${sentences.length} جملة مسجلة` : 'لسه مفيش جمل مسجلة النهاردة'}
+                label={t("5 جمل إنجليزي")}
+                meta={sentences.length ? t("${} من ${} جملة مسجلة", doneSentences, sentences.length) : t("لسه مفيش جمل مسجلة النهاردة")}
                 points={POINTS.englishSentences}
                 existing={todayPlan.find((item) => item.badge === 'english')}
                 owner={owner}
@@ -3390,6 +3943,7 @@ function readWeights(): Record<string, string> {
 }
 
 function WorkoutDayCard({ day }: { day: WorkoutDay }) {
+    const t = useTranslator();
     const [open, toggle] = usePlaceOpen(`gym-${day.id}`, day.id === 'day-1');
     const [weights, setWeights] = React.useState<Record<string, string>>(readWeights);
     const setWeight = (key: string, value: string) => {
@@ -3410,7 +3964,7 @@ function WorkoutDayCard({ day }: { day: WorkoutDay }) {
                 <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="rm-day-titles">
-                <span className="rm-day-title">{day.title}</span>
+                <span className="rm-day-title">{t(day.title)}</span>
                 <span className="rm-day-note" lang="en" dir="ltr">{day.note}</span>
             </span>
             <span className="rm-collapse-count">{day.exercises.length}</span>
@@ -3419,15 +3973,15 @@ function WorkoutDayCard({ day }: { day: WorkoutDay }) {
             {day.exercises.map((exercise, index) => <div key={exercise.name} className="rm-ex">
                 <span className="rm-ex-name"><bdi>{index + 1}. {exercise.name}</bdi></span>
                 <span className="rm-ex-tags">
-                    <span className="rm-ex-tag">تسخين <bdi dir="ltr">{exercise.warmup}</bdi></span>
-                    <span className="rm-ex-tag">شغل <bdi dir="ltr">{exercise.work}</bdi></span>
-                    <span className="rm-ex-tag">راحة <bdi dir="ltr">{exercise.rest}</bdi> د</span>
-                    <span className="rm-ex-tag rm-ex-tag-last">آخر وزن <input
+                    <span className="rm-ex-tag">{t("تسخين ")}<bdi dir="ltr">{exercise.warmup}</bdi></span>
+                    <span className="rm-ex-tag">{t("شغل ")}<bdi dir="ltr">{exercise.work}</bdi></span>
+                    <span className="rm-ex-tag">{t("راحة ")}<bdi dir="ltr">{exercise.rest}</bdi>{t(" د")}</span>
+                    <span className="rm-ex-tag rm-ex-tag-last">{t("آخر وزن ")}<input
                         className="rm-ex-weight"
                         style={{ width: '9ch', border: 0, background: 'transparent', padding: 0, font: 'inherit', color: 'inherit', textAlign: 'center' }}
                         value={weights[`${day.id}|${exercise.name}`] ?? (exercise.last === 'مفيش سجل' ? '' : exercise.last)}
-                        placeholder="مفيش سجل"
-                        aria-label={`آخر وزن ${exercise.name}`}
+                        placeholder={t("مفيش سجل")}
+                        aria-label={t("آخر وزن ${}", exercise.name)}
                         onChange={(event) => setWeight(`${day.id}|${exercise.name}`, event.target.value)}
                     /></span>
                 </span>
@@ -3441,33 +3995,34 @@ function GymPage({ owner, gym, plan }: {
     gym: LiveItem[];
     plan: LiveItem[];
 }) {
+    const t = useTranslator();
     const day = dayKey(new Date());
     const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
     const gymToday = isTrainingDay(gym, new Date());
     return <>
         <SectionNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="Gym" fact={gymToday ? 'يوم تمرين' : 'يوم راحة'} intro={gymToday ? 'تمرين النهاردة وسجل التمارين.' : undefined} />
+            <Header title="Gym" fact={gymToday ? t("يوم تمرين") : t("يوم راحة")} intro={gymToday ? t("تمرين النهاردة وسجل التمارين.") : undefined} />
             <SectionMark name="barbell" color="#D2703F" className="rm-fig-spot" />
         </div>
         {gymToday ? <>
-            <SubHead title="تمرين النهاردة" meta="سجّل التمارين بالأرقام" />
+            <SubHead title={t("تمرين النهاردة")} meta={t("سجّل التمارين بالأرقام")} />
             <div className="rm-list">
                 <PlanRow
                     kind="gym"
-                    label="الجيم النهاردة"
-                    meta="عدّ التمرين لما تخلصه"
+                    label={t("الجيم النهاردة")}
+                    meta={t("عدّ التمرين لما تخلصه")}
                     points={POINTS.gym}
                     existing={todayPlan.find((item) => item.badge === 'gym')}
                     owner={owner}
                 />
             </div>
             <GymLog items={gym} owner={owner} />
-        </> : <p className="rm-story-note">النهاردة يوم راحة، مفيش تمرين في الخطة.</p>}
+        </> : <p className="rm-story-note">{t("النهاردة يوم راحة، مفيش تمرين في الخطة.")}</p>}
 
-        <SubHead title="جدول التمرين" meta={`${WORKOUT_DAYS.length} أيام · ${WORKOUT_TOTAL} تمرين`} />
-        <Group label="الجدول كامل · 5 أيام" heading="جدول التمرين الكامل">
-            <Caption>سيب في التانك تكرار واحد أو صفر (<bdi dir="ltr">RIR 0-1</bdi>)، والإيقاع ثانية لثانية.</Caption>
+        <SubHead title={t("جدول التمرين")} meta={t("${} أيام · ${} تمرين", WORKOUT_DAYS.length, WORKOUT_TOTAL)} />
+        <Group label={t("الجدول كامل · 5 أيام")} heading={t("جدول التمرين الكامل")}>
+            <Caption>{t("سيب في التانك تكرار واحد أو صفر (")}<bdi dir="ltr">RIR 0-1</bdi>{t(")، والإيقاع ثانية لثانية.")}</Caption>
             <div className="rm-list rm-anim">
                 {WORKOUT_DAYS.map((day) => <WorkoutDayCard key={day.id} day={day} />)}
             </div>
@@ -3486,13 +4041,14 @@ const TRACK_PLACES = [
 /* One row of chips that jumps to each place inside داتا أناليسيس. Buttons, not
    hash links, because the page routes on the hash. */
 function PlaceJumps({ sticky = false }: { sticky?: boolean } = {}) {
+    const t = useTranslator();
     const jump = (id: string) => {
         const target = document.getElementById(id);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const chips = TRACK_PLACES.map((place) => <button key={place.id} type="button" onClick={() => jump(place.id)}>{place.label}</button>);
-    if (sticky) return <StickyBar label="أماكن المسار">{chips}</StickyBar>;
-    return <div className="rm-place-jumps" role="navigation" aria-label="أماكن المسار">{chips}</div>;
+    if (sticky) return <StickyBar label={t("أماكن المسار")}>{chips}</StickyBar>;
+    return <div className="rm-place-jumps" role="navigation" aria-label={t("أماكن المسار")}>{chips}</div>;
 }
 
 /* The five places of the data analysis track: Excel with its lessons, then
@@ -3530,6 +4086,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
     answers: LiveItem[];
     owner: boolean;
 }) {
+    const t = useTranslator();
     const lessonsWithPdf = excel.ordered.filter((item) => /^https?:\/\//.test(item.pdf || item.url || '')).length;
     const [excelOpen, toggleExcel] = usePlaceOpen('excel');
     const quizByLesson = React.useMemo(() => {
@@ -3546,25 +4103,23 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
 
     return <>
         <div className="rm-spot-wrap">
-            <Header title="Data Analysis" fact="5 أماكن" intro="خمس أماكن، وكل مكان له كورساته لوحده." />
+            <Header title="Data Analysis" fact={t("5 أماكن")} intro={t("خمس أماكن، وكل مكان له كورساته لوحده.")} />
             <SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" />
         </div>
 
         <PlaceJumps sticky />
-        <Group label="المسار كله · 5 أماكن">
-            <Paragraph>
-                المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: <bdi>Excel</bdi> ثم <bdi>Power BI</bdi> ثم <bdi>Tableau</bdi> (اختياري) ثم <bdi>SQL</bdi> ثم <bdi>Python</bdi>.
+        <Group label={t("المسار كله · 5 أماكن")}>
+            <Paragraph>{t("المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: ")}<bdi>Excel</bdi>{t(" ثم ")}<bdi>Power BI</bdi>{t(" ثم ")}<bdi>Tableau</bdi>{t(" (اختياري) ثم ")}<bdi>SQL</bdi>{t(" ثم ")}<bdi>Python</bdi>.
             </Paragraph>
-            <Caption>Excel هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.</Caption>
+            <Caption>{t("Excel هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.")}</Caption>
         </Group>
 
         <div id="place-excel" className="rm-anchor" />
-        <Group label="1 · فيه كورس كامل" heading="Excel">
-            <Paragraph>
-                الحلقات والمدة من صفحة الكورس على <bdi>Tera Courses</bdi>، والترتيب زي بلاي ليست يوتيوب. <TextLink href="https://www.youtube.com/playlist?list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-">افتح البلاي ليست</TextLink>
+        <Group label={t("1 · فيه كورس كامل")} heading="Excel">
+            <Paragraph>{t("الحلقات والمدة من صفحة الكورس على ")}<bdi>Tera Courses</bdi>{t("، والترتيب زي بلاي ليست يوتيوب. ")}<TextLink href="https://www.youtube.com/playlist?list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-">{t("افتح البلاي ليست")}</TextLink>
             </Paragraph>
-            <Caption>4 دروس في اليوم تخلص الكورس في 17 يوم. دوس "خلصت" على الدرس اللي خلصته.</Caption>
-            <Caption>{`PDF الدروس: ${lessonsWithPdf} من ${excel.total} متسجلين، والباقي لسه ناقص.`}</Caption>
+            <Caption>{t("4 دروس في اليوم تخلص الكورس في 17 يوم. دوس \"خلصت\" على الدرس اللي خلصته.")}</Caption>
+            <Caption>{t("PDF الدروس: ${} من ${} متسجلين، والباقي لسه ناقص.", lessonsWithPdf, excel.total)}</Caption>
             <button
                 type="button"
                 className="rm-collapse"
@@ -3584,7 +4139,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
             const items = excel.groups[index];
             const total = items.length || chapter.count;
             const pdfCount = items.filter((item) => /^https?:\/\//.test(item.pdf || item.url || '')).length;
-            return <Group key={chapter.id} label={`${countDone(items)} من ${total} · ${chapter.minutes} دقيقة · PDF ${pdfCount} من ${total}`} heading={chapter.name}>
+            return <Group key={chapter.id} label={t("${} من ${} · ${} دقيقة · PDF ${} من ${}", countDone(items), total, chapter.minutes, pdfCount, total)} heading={t(chapter.name)}>
                 <div className="rm-list rm-anim">
                     {items.map((item) => <DoneRow key={item.id} collection={chapter.id} item={item} owner={owner} pdfSlot>
                         <Quiz lessonId={item.id} questions={quizByLesson.get(item.id) || []} answers={answers} owner={owner} />
@@ -3595,34 +4150,34 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
         </div>
 
         <div id="place-pbi" className="rm-anchor" />
-        <Group label="2 · لسه ما بدأتش" heading="Power BI">
+        <Group label={t("2 · لسه ما بدأتش")} heading="Power BI">
             <div className="rm-card rm-empty-state">
-                <span className="rm-card-title">مكان كورسات Power BI</span>
-                <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
+                <span className="rm-card-title">{t("مكان كورسات Power BI")}</span>
+                <p className="rm-empty">{t("الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.")}</p>
             </div>
         </Group>
 
         <div id="place-tableau" className="rm-anchor" />
-        <Group label="3 · اختياري" heading="Tableau">
+        <Group label={t("3 · اختياري")} heading="Tableau">
             <div className="rm-card rm-empty-state">
-                <span className="rm-card-title">مكان كورسات Tableau · اختياري</span>
-                <p className="rm-empty">مش شرط تكملة المسار، بيتفتح لو احتاجه شغل بعينه.</p>
+                <span className="rm-card-title">{t("مكان كورسات Tableau · اختياري")}</span>
+                <p className="rm-empty">{t("مش شرط تكملة المسار، بيتفتح لو احتاجه شغل بعينه.")}</p>
             </div>
         </Group>
 
         <div id="place-sql" className="rm-anchor" />
-        <Group label="4 · لسه ما بدأتش" heading="SQL">
+        <Group label={t("4 · لسه ما بدأتش")} heading="SQL">
             <div className="rm-card rm-empty-state">
-                <span className="rm-card-title">مكان كورسات SQL</span>
-                <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
+                <span className="rm-card-title">{t("مكان كورسات SQL")}</span>
+                <p className="rm-empty">{t("الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.")}</p>
             </div>
         </Group>
 
         <div id="place-python" className="rm-anchor" />
-        <Group label="5 · لسه ما بدأتش" heading="Python">
+        <Group label={t("5 · لسه ما بدأتش")} heading="Python">
             <div className="rm-card rm-empty-state">
-                <span className="rm-card-title">مكان كورسات Python</span>
-                <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
+                <span className="rm-card-title">{t("مكان كورسات Python")}</span>
+                <p className="rm-empty">{t("الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.")}</p>
             </div>
         </Group>
     </>;
@@ -3646,6 +4201,8 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
     streak: { current: number; longest: number; activeToday: boolean };
     owner: boolean;
 }) {
+    const { language: lang } = React.useContext(LanguageContext);
+    const t = useTranslator();
     const englishDays = [...new Set(english.map((item) => (item.detail || '').slice(0, 10)).filter(isDay))].sort().reverse();
     const todayKey = dayKey(new Date());
     const days = englishDays.includes(todayKey) ? englishDays.slice(0, 3) : [todayKey, ...englishDays.slice(0, 2)];
@@ -3681,67 +4238,67 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
     return <>
         <SectionNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="مساراتي" fact="3 مسارات" intro="فين واصل في كل مسار، وإيه اللي بعده." />
+            <Header title={t("مساراتي")} fact={t("3 مسارات")} intro={t("فين واصل في كل مسار، وإيه اللي بعده.")} />
             <SectionMark name="path" color="#3F7CC4" className="rm-fig-spot" />
         </div>
-        <Group label="من فوق لتحت">
+        <Group label={t("من فوق لتحت")}>
             <div className="rm-tracks">
                 <Track
                     main
                     name="Excel"
-                    value={`${excel.done} من ${excel.total}`}
+                    value={t("${} من ${}", excel.done, excel.total)}
                     share={excel.done / excel.total}
-                    note={excel.nextTitle ? `الجاي: الحلقة ${excel.nextNumber} — ${excel.nextTitle}` : `الجاي: الحلقة ${excel.nextNumber}`}
+                    note={excel.nextTitle ? t("الجاي: الحلقة ${} — ${}", excel.nextNumber, excel.nextTitle) : t("الجاي: الحلقة ${}", excel.nextNumber)}
                     extra={<TrackTimer track="excel" sessions={sessions} owner={owner} {...minutes('excel')} />}
                 />
                 <Track
-                    name="إنجليزي"
-                    value={englishDays.length ? `${englishDays.length} يوم` : 'عادة يومية'}
-                    note={englishDays.length ? `آخر يوم: ${dayLabel(englishDays[0])}` : 'الجاي: 5 جمل النهاردة'}
+                    name={t("إنجليزي")}
+                    value={englishDays.length ? t("${} يوم", englishDays.length) : t("عادة يومية")}
+                    note={englishDays.length ? t("آخر يوم: ${}", dayLabel(englishDays[0], lang)) : t("الجاي: 5 جمل النهاردة")}
                     extra={<TrackTimer track="english" sessions={sessions} owner={owner} {...minutes('english')} />}
                 />
                 <Track
-                    name="جيم"
-                    value={gym.length ? `${gym.length} جلسة` : 'جلسة واحدة'}
-                    note={gym.length ? `آخر جلسة: ${dayLabel(gym[0].badge)}` : 'الجاي: نفس تمرين 21 نوفمبر، بوزن أعلى'}
+                    name={t("جيم")}
+                    value={gym.length ? t("${} جلسة", gym.length) : t("جلسة واحدة")}
+                    note={gym.length ? t("آخر جلسة: ${}", dayLabel(gym[0].badge, lang)) : t("الجاي: نفس تمرين 21 نوفمبر، بوزن أعلى")}
                     extra={<TrackTimer track="gym" sessions={sessions} owner={owner} {...minutes('gym')} />}
                 />
             </div>
         </Group>
 
-        <Group label="هدف لكل مسار" heading="هدف الشهر">
+        <Group label={t("هدف لكل مسار")} heading={t("هدف الشهر")}>
             <Targets items={targets} values={targetValues} owner={owner} />
         </Group>
 
-        <Group label="5 جمل + فويس نوت كل يوم" heading="English">
+        <Group label={t("5 جمل + فويس نوت كل يوم")} heading="English">
             {days.map((day) => <EnglishDay key={day} day={day} items={english.filter((item) => (item.detail || '').slice(0, 10) === day)} owner={owner} />)}
         </Group>
 
-        <Group label="سجل التمرين" heading="Gym">
+        <Group label={t("سجل التمرين")} heading="Gym">
             <GymLog items={gym} owner={owner} />
         </Group>
 
-        <Group label="اللي بعده إيه، بالترتيب" heading="طابور الكورسات">
+        <Group label={t("اللي بعده إيه، بالترتيب")} heading={t("طابور الكورسات")}>
             <QueueCard items={queue} owner={owner} />
         </Group>
 
-        <Group label="من دروس آخر أسبوع" heading="امتحان أسبوعي">
+        <Group label={t("من دروس آخر أسبوع")} heading={t("امتحان أسبوعي")}>
             <WeeklyExam quiz={quiz} lessons={excel.ordered} exam={exam} owner={owner} />
         </Group>
 
-        <Group label="لينكات وملفات كل مسار" heading="المكتبة">
+        <Group label={t("لينكات وملفات كل مسار")} heading={t("المكتبة")}>
             <Resources items={resources} owner={owner} />
         </Group>
 
-        <Group label={`من ${dayLabel(weekKey)}`} heading="مراجعة الأسبوع">
+        <Group label={t("من ${}", dayLabel(weekKey, lang))} heading={t("مراجعة الأسبوع")}>
             <WeeklyReview
                 items={review}
                 owner={owner}
                 numbers={[
-                    { label: 'دروس خلصت', value: String(lessonsThisWeek) },
-                    { label: 'جلسات جيم', value: String(gymThisWeek) },
-                    { label: 'أيام نشطة', value: String(activeThisWeek) },
-                    { label: 'إجمالي النقط', value: String(pointsTotal) },
+                    { label: t("دروس خلصت"), value: String(lessonsThisWeek) },
+                    { label: t("جلسات جيم"), value: String(gymThisWeek) },
+                    { label: t("أيام نشطة"), value: String(activeThisWeek) },
+                    { label: t("إجمالي النقط"), value: String(pointsTotal) },
                 ]}
             />
         </Group>
@@ -3752,6 +4309,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
    Lessons strip and the same per-lesson mark as the Excel place, one row per
    video in playlist order. Nothing assumes which lesson he is on. */
 function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }) {
+    const t = useTranslator();
     const [jsOpen, toggleJs] = usePlaceOpen('javascript');
     const minutes = items.reduce((sum, item) => {
         const raw = String(item.detail || '').split('·').pop() || '';
@@ -3763,10 +4321,9 @@ function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }
     return <>
         <div id="place-javascript" className="rm-anchor" />
         <Group label="Elzero Web School · Learn JavaScript in Arabic 2021" heading="JavaScript">
-            <Paragraph>
-                الكورس كامل بالترتيب، من الحلقة 1 لـ {items.length}. <TextLink href="https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv">افتح البلاي ليست</TextLink>
+            <Paragraph>{t("الكورس كامل بالترتيب، من الحلقة 1 لـ ")}{items.length}. <TextLink href="https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv">{t("افتح البلاي ليست")}</TextLink>
             </Paragraph>
-            <Caption>{`${items.length} حلقة · ${hours} ساعة تقريبًا. كل حلقة لها لينك، والمربع اللي جنبها بيتحفظ في المتصفح.`}</Caption>
+            <Caption>{t("${} حلقة · ${} ساعة تقريبًا. كل حلقة لها لينك، والمربع اللي جنبها بيتحفظ في المتصفح.", items.length, hours)}</Caption>
             <button
                 type="button"
                 className="rm-collapse"
@@ -3782,7 +4339,7 @@ function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }
             </button>
         </Group>
         <div id="place-javascript-lessons" className="rm-place-lessons" hidden={!jsOpen}>
-            <Group label={`من الحلقة 1 لـ ${items.length}`} heading="Elzero">
+            <Group label={t("من الحلقة 1 لـ ${}", items.length)} heading="Elzero">
                 <JsLessonList items={items} />
             </Group>
         </div>
@@ -3790,21 +4347,23 @@ function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }
 }
 
 function ProgrammingPage({ owner, items, jsItems }: { owner: boolean; items: LiveItem[]; jsItems: LiveItem[] }) {
+    const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
         <StudyNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="Programming" fact={items.length ? `${done} من ${items.length}` : 'لسه فاضي'} intro="البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل." />
+            <Header title="Programming" fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل.")} />
             <SectionMark name="code" color="#3E7A8C" className="rm-fig-spot rm-fig-low" />
         </div>
         <JavaScriptPlace items={jsItems} owner={owner} />
-        <SubjectCard collection="programming" items={items} owner={owner} title="كورسات وتمارين" placeholder="ضيف كورس أو تمرين" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو تمرين برمجة، وتعلّم عليه لما تخلصه." />
+        <SubjectCard collection="programming" items={items} owner={owner} title={t("كورسات وتمارين")} placeholder={t("ضيف كورس أو تمرين")} emptyTitle={t("لسه مفيش حاجة هنا")} emptyText={t("ضيف أول كورس أو تمرين برمجة، وتعلّم عليه لما تخلصه.")} />
     </>;
 }
 
 /* Points per day over the last two weeks, drawn from the same per-day map the
    total is summed from: nothing here is counted twice. */
 function PointsChart({ perDay }: { perDay: Map<string, number> }) {
+    const t = useTranslator();
     const host = React.useRef<HTMLDivElement | null>(null);
     const days = React.useMemo(() => {
         const out: { key: string; label: string; value: number }[] = [];
@@ -3828,11 +4387,11 @@ function PointsChart({ perDay }: { perDay: Map<string, number> }) {
                 animate: calmMotion() ? 0 : 1,
                 data: {
                     labels: days.map((day, index) => (index % 2 === 0 ? day.label : '')),
-                    datasets: [{ name: 'نقط', values: days.map((day) => day.value) }]
+                    datasets: [{ name: t("نقط"), values: days.map((day) => day.value) }]
                 },
                 axisOptions: { xAxisMode: 'tick', hideYAxis: true, xIsSeries: true, xAxisLabelRotation: 0 },
                 barOptions: { spaceRatio: 0.55 },
-                tooltipOptions: { formatTooltipY: (value: number) => `${value} نقطة` }
+                tooltipOptions: { formatTooltipY: (value: number) => t("${} نقطة", value) }
             });
         } catch (error) {
             chart = null;
@@ -3841,40 +4400,40 @@ function PointsChart({ perDay }: { perDay: Map<string, number> }) {
             try { chart?.destroy?.(); } catch (error) { /* nothing left to clean */ }
             element.innerHTML = '';
         };
-    }, [days]);
+    }, [days, t]);
     const sum = days.reduce((carry, day) => carry + day.value, 0);
-    return <Group label={`${sum} نقطة في 14 يوم`} heading="آخر أسبوعين">
+    return <Group label={t("${} نقطة في 14 يوم", sum)} heading={t("آخر أسبوعين")}>
         {sum > 0
             ? <div className="rm-chart" ref={host} />
-            : <Paragraph>لسه مفيش نقط مسجلة في آخر أسبوعين. أول ما تعلّم حاجة، عمود اليوم هيتحط هنا.</Paragraph>}
-        {sum > 0 ? <Caption>كل عمود يوم من آخر أسبوعين، وطوله نقط اليوم نفسه، محسوبة من اللي علّمته.</Caption> : null}
+            : <Paragraph>{t("لسه مفيش نقط مسجلة في آخر أسبوعين. أول ما تعلّم حاجة، عمود اليوم هيتحط هنا.")}</Paragraph>}
+        {sum > 0 ? <Caption>{t("كل عمود يوم من آخر أسبوعين، وطوله نقط اليوم نفسه، محسوبة من اللي علّمته.")}</Caption> : null}
     </Group>;
 }
 
 function PointsPage({ points, today, streak, earned, possible, total, perDay }: { points: LiveItem[]; today: LiveItem[]; streak: { current: number; longest: number }; earned: number; possible: number; total: number; perDay: Map<string, number> }) {
+    const t = useTranslator();
     const ledgerStreak = firstNumber(points.find((item) => item.id === 'p-streak')?.detail);
     const countedTotal = useCountUp(total);
     return <>
         <SectionNav sticky />
         <div className="rm-spot-wrap">
-            <Header title="نقطي" intro="إجمالي النقط، وأيام ورا بعض." />
+            <Header title={t("نقطي")} intro={t("إجمالي النقط، وأيام ورا بعض.")} />
             <SectionMark name="star" color="#C9922E" className="rm-fig-spot" />
         </div>
         <div className="rm-points">
             <div className="rm-points-item">
                 <span className="rm-points-number">{countedTotal}</span>
-                <span className="rm-points-label">إجمالي النقط</span>
+                <span className="rm-points-label">{t("إجمالي النقط")}</span>
             </div>
             <div className="rm-points-item">
                 <span className="rm-points-number">{Math.max(streak.current, ledgerStreak)}</span>
-                <span className="rm-points-label">أيام ورا بعض</span>
+                <span className="rm-points-label">{t("أيام ورا بعض")}</span>
             </div>
         </div>
-        <Group label="النهاردة">
-            <Paragraph>
-                نقط النهاردة: {earned} من {possible}.
+        <Group label={t("النهاردة")}>
+            <Paragraph>{t("نقط النهاردة: ")}{earned}{t(" من ")}{possible}.
             </Paragraph>
-            <Caption>النقط محسوبة من العلامات نفسها: بتزيد لما تعلّم وبتنقص لو شلت العلامة. جدول القيم في كود الصفحة.</Caption>
+            <Caption>{t("النقط محسوبة من العلامات نفسها: بتزيد لما تعلّم وبتنقص لو شلت العلامة. جدول القيم في كود الصفحة.")}</Caption>
         </Group>
         <PointsChart perDay={perDay} />
     </>;
@@ -3882,6 +4441,18 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
 
 
 function Dashboard() {
+    const [language, setLanguage] = React.useState<Language>(initialLanguage);
+    const t = (phrase: string, ...values: unknown[]) => ui(language, phrase, ...values);
+    const dir = language === 'en' ? 'ltr' : 'rtl';
+    const toggleLanguage = () => {
+        const next = language === 'en' ? 'ar' : 'en';
+        setLanguage(next);
+        try { localStorage.setItem(LANGUAGE_KEY, next); } catch { /* usable without storage */ }
+    };
+    React.useLayoutEffect(() => {
+        document.documentElement.lang = language;
+        document.documentElement.dir = dir;
+    }, [language, dir]);
     const [dark, setDark] = React.useState(() => {
         try { return window.localStorage.getItem(THEME_KEY) === 'dark'; } catch { return false; }
     });
@@ -3994,7 +4565,7 @@ function Dashboard() {
         return () => watcher.disconnect();
     }, []);
 
-    return <ThemeContext.Provider value={{ dark, toggle: toggleTheme }}><style>{THEME_CSS}</style><FileCard lang="ar" dir="rtl">
+    return <LanguageContext.Provider value={{ language, toggleLanguage }}><ThemeContext.Provider value={{ dark, toggle: toggleTheme }}><style>{THEME_CSS}</style><FileCard lang={language} dir={dir}>
         <div className="rm-id">
             <span className="rm-mark" aria-hidden="true">RM</span>
             <span className="rm-names">
@@ -4002,14 +4573,14 @@ function Dashboard() {
             </span>
         </div>
         <HeroRobot full={atHome} pose={atHome ? undefined : (ROBOT_POSES[path] || 'study')} />
-        <div className="rm-dedication">اللهم صلِّ وسلم وبارك على سيدنا محمد</div>
+        <div className="rm-dedication">{t("اللهم صلِّ وسلم وبارك على سيدنا محمد")}</div>
         <Routes>
             <Route path="/" element={<Page key="home" className="rm-home"><HomePage streak={streak} /></Page>} />
             <Route path="/today" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/app" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
             <Route path="/religion" element={<Page key="religion"><ReligionPage owner={owner} prayerlog={prayerlog} familylog={familylog} wird={wird} wirdlog={wirdlog} kahflog={kahflog} adhkar={adhkar} /></Page>} />
             <Route path="/study" element={<Page key="study"><StudyPage /></Page>} />
-            <Route path="/study/marketing" element={<Page key="study/marketing"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro="كورسات وشغل التسويق، خطوة خطوة." mark="megaphone" markColor="#C2586E" placeholder="ضيف كورس أو موضوع" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه." /></Page>} />
+            <Route path="/study/marketing" element={<Page key="study/marketing"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro={t("كورسات وشغل التسويق، خطوة خطوة.")} mark="megaphone" markColor="#C2586E" placeholder={t("ضيف كورس أو موضوع")} emptyTitle={t("لسه مفيش حاجة هنا")} emptyText={t("ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه.")} /></Page>} />
             <Route path="/study/university" element={<Page key="study/university"><UniversityPage owner={owner} items={university} /></Page>} />
             <Route path="/study/data-analysis" element={<Page key="study/data-analysis"><DataAnalysisPage excel={excel} quiz={quiz} answers={answers} owner={owner} /></Page>} />
             <Route path="/tracks" element={<Page key="tracks"><TracksPage excel={excel} english={english} gym={gym} review={review} points={points} plan={plan} sessions={sessions} quiz={quiz} answers={answers} targets={targets} resources={resources} queue={queue} exam={exam} streak={streak} owner={owner} /></Page>} />
@@ -4019,8 +4590,8 @@ function Dashboard() {
             <Route path="/points" element={<Page key="points"><PointsPage points={points} today={today} streak={streak} earned={ledger.earned} possible={ledger.possible} total={total} perDay={ledger.perDay} /></Page>} />
             <Route path="/time" element={<Page key="time"><StudyTimePage owner={owner} sessions={studytime} /></Page>} />
         </Routes>
-        <Closing>الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.</Closing>
-    </FileCard></ThemeContext.Provider>;
+        <Closing>{t("الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.")}</Closing>
+    </FileCard></ThemeContext.Provider></LanguageContext.Provider>;
 }
 
 
@@ -4029,4 +4600,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-               }
+                 }
