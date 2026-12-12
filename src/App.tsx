@@ -3361,15 +3361,20 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
                         _camera?: { position: { y: number; z: number }; updateProjectionMatrix?: () => void };
                         requestRender?: () => void;
                     };
+                    /* The scene animates its camera for the first seconds, so
+                       the pull-back is set from the scene's own starting
+                       values and applied again until the camera settles. */
+                    let base: { y: number; z: number } | null = null;
                     const frame = () => {
                         const camera = view._camera;
                         if (!camera) return;
-                        camera.position.y *= 0.5;
-                        camera.position.z *= 1.8;
+                        if (!base) base = { y: camera.position.y, z: camera.position.z };
+                        camera.position.y = base.y * 0.5;
+                        camera.position.z = base.z * 1.8;
                         camera.updateProjectionMatrix?.();
                         view.requestRender?.();
                     };
-                    frame();
+                    [0, 150, 500, 1000, 1800, 3000].forEach((delay) => window.setTimeout(frame, delay));
                     window.dispatchEvent(new Event('resize'));
                     setIs3d(true);
                 })
