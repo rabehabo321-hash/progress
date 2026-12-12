@@ -3361,22 +3361,21 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
                         _camera?: { position: { y: number; z: number }; updateProjectionMatrix?: () => void };
                         requestRender?: () => void;
                     };
-                    /* The scene animates its camera for the first seconds, so
-                       the pull-back is set from the scene's own starting
-                       values and applied again until the camera settles. */
-                    let base: { y: number; z: number } | null = null;
+                    /* The scene's own camera stands at y 147, z 1000 once its
+                       intro settles, and that framing cuts the figure at the
+                       knees. Half the height and 1.8 times the distance puts
+                       the whole figure and a strip of floor in the band. The
+                       intro keeps writing the camera for its first seconds,
+                       so the framing is held every frame until it settles. */
+                    const SCENE_CAMERA = { y: 73.5, z: 1800 };
                     const frame = () => {
                         const camera = view._camera;
                         if (!camera) return;
-                        if (!base) base = { y: camera.position.y, z: camera.position.z };
-                        camera.position.y = base.y * 0.5;
-                        camera.position.z = base.z * 1.8;
+                        camera.position.y = SCENE_CAMERA.y;
+                        camera.position.z = SCENE_CAMERA.z;
                         camera.updateProjectionMatrix?.();
                         view.requestRender?.();
                     };
-                    /* The scene's intro animation keeps writing the camera for
-                       its first seconds, so hold the pulled-back framing every
-                       frame until the scene settles. */
                     const until = Date.now() + 6000;
                     const hold = () => {
                         frame();
