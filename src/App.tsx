@@ -603,26 +603,37 @@ function LessonRow({ item, done, onToggle, children }: { item: LiveItem; done: b
     </div>;
 }
 
-type JsWeek = { week: number; from: number; to: number; items: LiveItem[] };
+type JsWeek = { week: number; name: string; from: number; to: number; items: LiveItem[] };
 
-/* One square per week in the box above the lessons. The boundaries are a
-   placeholder split of the 188 lessons into weeks of eight until the course's
-   own week split lands; changing JS_WEEK_SIZE (or replacing this with the real
-   ranges) keeps every tick, because ticks are keyed by lesson id. */
-const JS_WEEK_SIZE = 8;
+/* Elzero's own split of the 188 lessons into 22 weeks: the week names and the
+   lesson ranges are his, not ours. */
+const JS_WEEKS: { week: number; name: string; from: number; to: number }[] = [
+    { week: 1, name: 'الأسبوع الأول', from: 1, to: 9 },
+    { week: 2, name: 'الأسبوع الثاني', from: 10, to: 17 },
+    { week: 3, name: 'الأسبوع الثالث', from: 18, to: 22 },
+    { week: 4, name: 'الأسبوع الرابع', from: 23, to: 30 },
+    { week: 5, name: 'الأسبوع الخامس', from: 31, to: 39 },
+    { week: 6, name: 'الأسبوع السادس', from: 40, to: 47 },
+    { week: 7, name: 'الأسبوع السابع', from: 48, to: 56 },
+    { week: 8, name: 'الأسبوع الثامن', from: 57, to: 63 },
+    { week: 9, name: 'الأسبوع التاسع', from: 64, to: 70 },
+    { week: 10, name: 'الأسبوع العاشر', from: 71, to: 78 },
+    { week: 11, name: 'الأسبوع الحادي عشر', from: 79, to: 85 },
+    { week: 12, name: 'الأسبوع الثاني عشر', from: 86, to: 93 },
+    { week: 13, name: 'الأسبوع الثالث عشر', from: 94, to: 101 },
+    { week: 14, name: 'الأسبوع الرابع عشر', from: 102, to: 110 },
+    { week: 15, name: 'الأسبوع الخامس عشر', from: 111, to: 114 },
+    { week: 16, name: 'الأسبوع السادس عشر', from: 115, to: 122 },
+    { week: 17, name: 'الأسبوع السابع عشر', from: 123, to: 133 },
+    { week: 18, name: 'الأسبوع الثامن عشر', from: 134, to: 146 },
+    { week: 19, name: 'الأسبوع التاسع عشر', from: 147, to: 158 },
+    { week: 20, name: 'الأسبوع العشرين', from: 159, to: 168 },
+    { week: 21, name: 'الأسبوع الواحد والعشرين', from: 169, to: 178 },
+    { week: 22, name: 'الأسبوع الثاني والعشرين', from: 179, to: 188 },
+];
 
 function jsWeeks(items: LiveItem[]): JsWeek[] {
-    const weeks: JsWeek[] = [];
-    for (let start = 0; start < items.length; start += JS_WEEK_SIZE) {
-        const slice = items.slice(start, start + JS_WEEK_SIZE);
-        weeks.push({
-            week: weeks.length + 1,
-            from: start + 1,
-            to: start + slice.length,
-            items: slice
-        });
-    }
-    return weeks;
+    return JS_WEEKS.map((week) => ({ ...week, items: items.slice(week.from - 1, week.to) }));
 }
 
 function JsLessonList({ items }: { items: LiveItem[] }) {
@@ -696,11 +707,22 @@ function JsLessonList({ items }: { items: LiveItem[] }) {
                 })}
             </div>
         </div>
-        <div className="rm-list rm-anim">
-            {items.map((item) => <LessonRow key={item.id} item={item} done={ticks[item.id] === true} onToggle={() => setTick(item.id, ticks[item.id] !== true)}>
-                <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">الفيديو</a>
-            </LessonRow>)}
-        </div>
+        {weekList.map((week) => {
+            const ticked = week.items.filter((item) => ticks[item.id] === true).length;
+            const green = isGreen(week);
+            return <div key={week.week}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '18px 0 6px', borderTop: '1px solid var(--rm-mist)' }}>
+                    <span style={{ fontSize: 16, fontWeight: 600 }}>{week.name}</span>
+                    <span style={{ fontSize: 13, color: 'var(--rm-slate)' }}>الحلقات <bdi dir="ltr">{`${week.from}-${week.to}`}</bdi></span>
+                    <span style={{ marginInlineStart: 'auto', fontSize: 13, fontWeight: green ? 600 : 400, color: green ? 'var(--rm-mint-deep)' : 'var(--rm-slate)' }}>{`${ticked} / ${week.items.length}`}</span>
+                </div>
+                <div className="rm-list rm-anim">
+                    {week.items.map((item) => <LessonRow key={item.id} item={item} done={ticks[item.id] === true} onToggle={() => setTick(item.id, ticks[item.id] !== true)}>
+                        <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">الفيديو</a>
+                    </LessonRow>)}
+                </div>
+            </div>;
+        })}
     </>;
 }
 
