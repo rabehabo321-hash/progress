@@ -838,7 +838,7 @@ function DailyPlan({ lessons, english, gym, plan, owner }: {
             <PlanRow
                 kind="english"
                 label="5 جمل إنجليزي"
-                meta={sentences.length ? `${doneSentences} من ${sentences.length} جملة مسجلة` : 'الكارت تحت في مساراتي'}
+                meta={sentences.length ? `${doneSentences} من ${sentences.length} جملة مسجلة` : 'الكارت في صفحة English'}
                 points={POINTS.englishSentences}
                 existing={todayPlan.find((item) => item.badge === 'english')}
                 owner={owner}
@@ -846,7 +846,7 @@ function DailyPlan({ lessons, english, gym, plan, owner }: {
             {gymToday ? <PlanRow
                 kind="gym"
                 label="الجيم النهاردة"
-                meta="سجّل التمارين بالأرقام في مساراتي"
+                meta="سجّل التمارين بالأرقام في صفحة Gym"
                 points={POINTS.gym}
                 existing={todayPlan.find((item) => item.badge === 'gym')}
                 owner={owner}
@@ -2895,6 +2895,16 @@ const STUDY_VIEWS = [
     { to: '/study/programming', label: 'Programming', end: false }
 ];
 
+/* مساراتي is gone and its five places moved to /study/data-analysis. Anyone
+   still holding the old link lands there instead of on a blank page. */
+function RedirectTo({ to }: { to: string }) {
+    React.useEffect(() => {
+        window.location.hash = to;
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }, [to]);
+    return null;
+}
+
 function StudyNav() {
     return <nav className="rm-jump rm-jump-sub rm-jump-four" aria-label="أقسام Study">
         {STUDY_VIEWS.map((view) => <NavLink key={view.to} to={view.to} end={view.end}>{view.label}</NavLink>)}
@@ -3123,38 +3133,16 @@ function PlaceJumps() {
     </div>;
 }
 
-function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz, answers, targets, resources, queue, exam, streak, owner }: {
+/* The five places of the data analysis track: Excel with its lessons, then
+   Power BI, Tableau, SQL and Python. مساراتي was removed, so this page is the
+   one place they live. */
+function DataAnalysisPage({ excel, quiz, answers, owner }: {
     excel: ReturnType<typeof useExcel>;
-    english: LiveItem[];
-    gym: LiveItem[];
-    review: LiveItem[];
-    points: LiveItem[];
-    plan: LiveItem[];
-    sessions: LiveItem[];
     quiz: LiveItem[];
     answers: LiveItem[];
-    targets: LiveItem[];
-    resources: LiveItem[];
-    queue: LiveItem[];
-    project: LiveItem[];
-    exam: LiveItem[];
-    streak: { current: number; longest: number; activeToday: boolean };
     owner: boolean;
 }) {
-    const englishDays = [...new Set(english.map((item) => (item.detail || '').slice(0, 10)).filter(isDay))].sort().reverse();
-    const todayKey = dayKey(new Date());
-    const days = englishDays.includes(todayKey) ? englishDays.slice(0, 3) : [todayKey, ...englishDays.slice(0, 2)];
-    const weekStart = weekStartOf(new Date());
-    const weekKey = dayKey(weekStart);
-    const inWeek = (value?: string) => {
-        const day = dayOf(value);
-        return !!day && day >= weekStart && day <= new Date();
-    };
     const lessonsWithPdf = excel.ordered.filter((item) => /^https?:\/\//.test(item.pdf || item.url || '')).length;
-    const lessonsThisWeek = excel.items.filter((item) => item.done === true && inWeek(item.badge)).length;
-    const gymThisWeek = gym.filter((item) => inWeek(item.badge)).length;
-    const activeThisWeek = [...useActiveDays(excel.items, gym, english, plan)].filter((key) => inWeek(key)).length;
-    const pointsTotal = firstNumber(points.find((item) => item.id === 'p-total')?.detail);
     const quizByLesson = React.useMemo(() => {
         const map = new Map<string, LiveItem[]>();
         quiz.forEach((item) => {
@@ -3166,48 +3154,14 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
         });
         return map;
     }, [quiz]);
-    const sessionStats = useSessionStats(sessions);
-    const minutes = (track: string) => ({
-        minutesToday: sessionStats.todayByTrack.get(track) || 0,
-        minutesWeek: sessionStats.weekByTrack.get(track) || 0,
-    });
-    const targetValues: Record<string, number> = { excel: excel.done, english: englishDays.length, gym: gym.length };
 
     return <>
         <div className="rm-spot-wrap">
-            <Header title="مساراتي" fact="3 مسارات" intro="فين واصل في كل مسار، وإيه اللي بعده." />
-            <SectionMark name="path" color="#3F7CC4" className="rm-fig-spot" />
+            <Header title="Data Analysis" fact="5 أماكن" intro="خمس أماكن، وكل مكان له كورساته لوحده." />
+            <SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" />
         </div>
-        <Group label="من فوق لتحت">
-            <div className="rm-tracks">
-                <Track
-                    main
-                    name="Excel"
-                    value={`${excel.done} من ${excel.total}`}
-                    share={excel.done / excel.total}
-                    note={excel.nextTitle ? `الجاي: الحلقة ${excel.nextNumber} — ${excel.nextTitle}` : `الجاي: الحلقة ${excel.nextNumber}`}
-                    extra={<TrackTimer track="excel" sessions={sessions} owner={owner} {...minutes('excel')} />}
-                />
-                <Track
-                    name="إنجليزي"
-                    value={englishDays.length ? `${englishDays.length} يوم` : 'عادة يومية'}
-                    note={englishDays.length ? `آخر يوم: ${dayLabel(englishDays[0])}` : 'الجاي: 5 جمل النهاردة'}
-                    extra={<TrackTimer track="english" sessions={sessions} owner={owner} {...minutes('english')} />}
-                />
-                <Track
-                    name="جيم"
-                    value={gym.length ? `${gym.length} جلسة` : 'جلسة واحدة'}
-                    note={gym.length ? `آخر جلسة: ${dayLabel(gym[0].badge)}` : 'الجاي: نفس تمرين 21 نوفمبر، بوزن أعلى'}
-                    extra={<TrackTimer track="gym" sessions={sessions} owner={owner} {...minutes('gym')} />}
-                />
-            </div>
-        </Group>
 
-        <Group label="هدف لكل مسار" heading="هدف الشهر">
-            <Targets items={targets} values={targetValues} owner={owner} />
-        </Group>
-
-        <Group label="المسار كله · 5 أماكن" heading="داتا أناليسيس">
+        <Group label="المسار كله · 5 أماكن">
             <Paragraph>
                 المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: <bdi>Excel</bdi> ثم <bdi>Power BI</bdi> ثم <bdi>Tableau</bdi> (اختياري) ثم <bdi>SQL</bdi> ثم <bdi>Python</bdi>.
             </Paragraph>
@@ -3266,39 +3220,6 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
                 <span className="rm-card-title">مكان كورسات Python</span>
                 <p className="rm-empty">الكورسات اللي هتتحدد هتظهر هنا، وكل كورس هيتعلّم عليه لوحده.</p>
             </div>
-        </Group>
-
-        <Group label="5 جمل + فويس نوت كل يوم" heading="English">
-            {days.map((day) => <EnglishDay key={day} day={day} items={english.filter((item) => (item.detail || '').slice(0, 10) === day)} owner={owner} />)}
-        </Group>
-
-        <Group label="سجل التمرين" heading="Gym">
-            <GymLog items={gym} owner={owner} />
-        </Group>
-
-        <Group label="اللي بعده إيه، بالترتيب" heading="طابور الكورسات">
-            <QueueCard items={queue} owner={owner} />
-        </Group>
-
-        <Group label="من دروس آخر أسبوع" heading="امتحان أسبوعي">
-            <WeeklyExam quiz={quiz} lessons={excel.ordered} exam={exam} owner={owner} />
-        </Group>
-
-        <Group label="لينكات وملفات كل مسار" heading="المكتبة">
-            <Resources items={resources} owner={owner} />
-        </Group>
-
-        <Group label={`من ${dayLabel(weekKey)}`} heading="مراجعة الأسبوع">
-            <WeeklyReview
-                items={review}
-                owner={owner}
-                numbers={[
-                    { label: 'دروس خلصت', value: String(lessonsThisWeek) },
-                    { label: 'جلسات جيم', value: String(gymThisWeek) },
-                    { label: 'أيام نشطة', value: String(activeThisWeek) },
-                    { label: 'إجمالي النقط', value: String(pointsTotal) },
-                ]}
-            />
         </Group>
     </>;
 }
@@ -3484,7 +3405,6 @@ function Dashboard() {
         <div className="rm-dedication">اللهم صلِّ وسلم وبارك على سيدنا محمد</div>
         <nav className="file-nav" aria-label="الصفحات">
             <NavLink to="/" end>النهاردة</NavLink>
-            <NavLink to="/tracks">مساراتي</NavLink>
             <NavLink to="/points">نقطي</NavLink>
         </nav>
         <Routes>
@@ -3493,11 +3413,11 @@ function Dashboard() {
             <Route path="/religion" element={<Page key="religion"><ReligionPage owner={owner} prayerlog={prayerlog} familylog={familylog} wird={wird} wirdlog={wirdlog} kahflog={kahflog} adhkar={adhkar} /></Page>} />
             <Route path="/study" element={<Page key="study"><SubjectPage owner={owner} items={marketing} collection="marketing" title="Marketing" intro="كورسات وشغل التسويق، خطوة خطوة." mark="megaphone" markColor="#C2586E" placeholder="ضيف كورس أو موضوع" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه." /></Page>} />
             <Route path="/study/university" element={<Page key="study/university"><UniversityPage owner={owner} items={university} /></Page>} />
-            <Route path="/study/data-analysis" element={<Page key="study/data-analysis"><SubjectPage owner={owner} items={dataAnalysis} collection="dataanalysis" title="Data Analysis" intro="كورسات ومهارات تحليل البيانات، خطوة خطوة." mark="chart-line" markColor="#4B7BB5" placeholder="ضيف كورس أو مهارة" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو موضوع في تحليل البيانات، وتعلّم عليه لما تخلصه." /></Page>} />
+            <Route path="/study/data-analysis" element={<Page key="study/data-analysis"><DataAnalysisPage excel={excel} quiz={quiz} answers={answers} owner={owner} /></Page>} />
+            <Route path="/tracks" element={<RedirectTo to="#/study/data-analysis" />} />
             <Route path="/study/programming" element={<Page key="study/programming"><SubjectPage owner={owner} items={programming} collection="programming" title="Programming" intro="البرمجة: كورسات وتمارين ومشاريع." mark="code" markColor="#3E7A8C" placeholder="ضيف كورس أو تمرين" emptyTitle="لسه مفيش حاجة هنا" emptyText="ضيف أول كورس أو تمرين برمجة، وتعلّم عليه لما تخلصه." /></Page>} />
             <Route path="/english" element={<Page key="english"><EnglishPage owner={owner} english={english} plan={plan} /></Page>} />
             <Route path="/gym" element={<Page key="gym"><GymPage owner={owner} gym={gym} plan={plan} /></Page>} />
-            <Route path="/tracks" element={<Page key="tracks"><TracksPage excel={excel} english={english} gym={gym} review={review} points={points} plan={plan} sessions={sessions} quiz={quiz} answers={answers} targets={targets} resources={resources} queue={queue} exam={exam} streak={streak} owner={owner} /></Page>} />
             <Route path="/points" element={<Page key="points"><PointsPage points={points} today={today} streak={streak} earned={ledger.earned} possible={ledger.possible} total={total} perDay={ledger.perDay} /></Page>} />
             <Route path="/time" element={<Page key="time"><StudyTimePage owner={owner} sessions={studytime} /></Page>} />
         </Routes>
@@ -3511,4 +3431,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-               }
+                }
