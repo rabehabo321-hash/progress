@@ -1495,6 +1495,23 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     .rm-hero-3d { width: 320px; height: 176px; }
 }
 
+/* The robot on every page, not only الرئيسية: on a section page it is a short
+   band with no words of its own, because the page title sits right under it.
+   It costs about the height the old chips rows used to, so nothing moves down. */
+.rm-hero-compact {
+    padding: 6px 14px 0;
+    border-radius: 18px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.rm-hero-compact .rm-hero-stage { width: auto; margin-top: 0; }
+.rm-hero-compact .rm-hero-3d { width: 168px; height: 128px; }
+@media (min-width: 768px) {
+    .rm-hero-compact { padding: 10px 18px 0; border-radius: 22px; }
+    .rm-hero-compact .rm-hero-3d { width: 220px; height: 150px; }
+}
+
 /* ---- entry screen: the robot alone, the greeting, one way in ---- */
 .rm-entry {
     position: fixed;
