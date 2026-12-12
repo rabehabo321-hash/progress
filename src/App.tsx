@@ -3330,6 +3330,10 @@ const ROBOT_POSES: Record<string, string> = {
     '/points': 'points'
 };
 
+/* How far the scene camera is pulled back from its own framing, so the whole
+   figure and a little floor fit in the band. */
+const SCENE_ZOOM = 0.62;
+
 function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {}) {
     const t = useTranslator();
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
@@ -3347,12 +3351,23 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
             const runtimeUrl = new URL(base + 'spline/runtime.standalone.webgl.js', window.location.href).href;
             const sceneUrl = new URL(base + 'spline/scene.splinecode', window.location.href).href;
             import(/* @vite-ignore */ runtimeUrl)
-                .then(async (mod: { Application: new (canvas: HTMLCanvasElement) => { load: (url: string) => Promise<unknown> } }) => {
+                .then(async (mod: { Application: new (canvas: HTMLCanvasElement) => { load: (url: string) => Promise<unknown>; setZoom?: (n: number) => void } }) => {
                     const canvas = canvasRef.current;
                     if (!alive || !canvas) return;
                     const app = new mod.Application(canvas);
                     await app.load(sceneUrl);
                     if (!alive) return;
+                    /* The scene's camera sits close: the figure runs off the
+                       bottom of the band at its own framing. Pull it back so
+                       the feet and a strip of floor stay inside the box. */
+                    const frame = () => {
+                        try { app.setZoom?.(SCENE_ZOOM); } catch (error) { /* framing stays as the scene has it */ }
+                    };
+                    frame();
+                    window.setTimeout(frame, 350);
+                    window.setTimeout(frame, 1200);
+                    window.addEventListener('resize', frame);
+                    (window as unknown as { __rmScene?: unknown }).__rmScene = app;
                     window.dispatchEvent(new Event('resize'));
                     setIs3d(true);
                 })
