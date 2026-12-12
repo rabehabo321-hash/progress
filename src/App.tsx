@@ -1,5 +1,5 @@
 import React from 'react';
-import { ROBOT_ART } from './robotArt';
+import { robotArtSnapshot, loadRobotArt } from './robotArt';
 import { Callout, Caption, Closing, FileCard, Group, Header, List, NavLink, Paragraph, Route, Routes, TextLink, useLocation } from '@instinct/files';
 import { stack as hairlineStack, slow as hairlineSlow, rebuild as hairlineRebuild, sieve as hairlineSieve, rail as hairlineRail, branches as hairlineBranches } from './vendor/hairline.js';
 import { autoAnimate } from './vendor/autoanimate.js';
@@ -3334,6 +3334,16 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
     const t = useTranslator();
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const [is3d, setIs3d] = React.useState(false);
+    /* Only the poster pose ships in the first bundle. A section's own pose
+       arrives in a small extra chunk; the poster holds the frame until it does. */
+    const [art, setArt] = React.useState<Record<string, string>>(() => robotArtSnapshot());
+
+    React.useEffect(() => {
+        if (!pose) return;
+        let alive = true;
+        loadRobotArt().then(() => { if (alive) setArt(robotArtSnapshot()); });
+        return () => { alive = false; };
+    }, [pose]);
 
     /* The real scene: the Spline runtime and the scene file are served from this
        same site, so nothing is imported from another origin. It loads after the
@@ -3402,14 +3412,14 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
 
     if (pose) {
         return <section className="rm-hero rm-hero-pose" aria-label={t("أهلاً")}>
-            <img className="rm-hero-pose-img" src={ROBOT_ART[pose] || ROBOT_ART.study} alt="" width={2240} height={1077} />
+            <img className="rm-hero-pose-img" src={art[pose] || art.study} alt="" width={2240} height={1077} />
         </section>;
     }
 
     return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "")} aria-label={t("أهلاً")}>
         {full ? <p className="rm-hero-hi" dir="ltr">Hi Rabe3</p> : null}
         <div className="rm-hero-stage">
-            <img className="rm-hero-poster" src={ROBOT_ART.study} alt="" aria-hidden="true" />
+            <img className="rm-hero-poster" src={art.study} alt="" aria-hidden="true" />
             <div className="rm-hero-3d" aria-hidden="true">
                 <canvas className="rm-hero-canvas" ref={canvasRef} />
             </div>
