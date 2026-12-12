@@ -126,6 +126,10 @@ const ENGLISH_UI: Record<string, string> = {
   "${} يوم فيه نشاط في ${}": "{0} active days in {1}",
   "أقل": "Less",
   "أكتر": "More",
+  "خريطة السنة": "Year map",
+  "شوف شهور قبل كده": "Earlier months",
+  "شوف شهور بعد كده": "Later months",
+  "اسحب السنة كلها": "Drag to see the whole year",
   "وقّف · ${} د": "Stop · {0} min",
   "ابدأ": "Start",
   "النهاردة ${} د · الأسبوع ${} د": "Today {0} min · This week {1} min",
@@ -1619,6 +1623,26 @@ function Heatmap({ cells }: { cells: { key: string; level: number; future: boole
     const t = useTranslator();
     const active = cells.filter((cell) => cell.level > 0).length;
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
+    /* The year runs wider than any phone, so the card says so: a fade on the
+       side that still hides days, two buttons that move a screen at a time,
+       and a line of text. Without them the strip looked like a finished row
+       of squares and nothing suggested more of the year was off-screen. */
+    const [more, setMore] = React.useState({ left: false, right: false });
+    const measure = React.useCallback(() => {
+        const node = scrollRef.current;
+        if (!node) return;
+        const rtl = window.getComputedStyle(node).direction === 'rtl';
+        const span = Math.max(0, node.scrollWidth - node.clientWidth);
+        const pos = node.scrollLeft;
+        const hiddenLeft = rtl ? span + pos : pos;
+        const hiddenRight = rtl ? -pos : span - pos;
+        setMore({ left: hiddenLeft > 4, right: hiddenRight > 4 });
+    }, []);
+    const step = (direction: 1 | -1) => {
+        const node = scrollRef.current;
+        if (!node) return;
+        node.scrollBy({ left: direction * node.clientWidth * 0.85, behavior: 'smooth' });
+    };
     React.useEffect(() => {
         const node = scrollRef.current;
         if (!node) return;
@@ -1630,25 +1654,48 @@ function Heatmap({ cells }: { cells: { key: string; level: number; future: boole
         jump();
         const first = window.setTimeout(jump, 80);
         const second = window.setTimeout(jump, 400);
+        const third = window.setTimeout(measure, 500);
+        node.addEventListener('scroll', measure, { passive: true });
+        window.addEventListener('resize', measure);
         return () => {
             window.clearTimeout(first);
             window.clearTimeout(second);
+            window.clearTimeout(third);
+            node.removeEventListener('scroll', measure);
+            window.removeEventListener('resize', measure);
         };
-    }, [cells.length]);
+    }, [cells.length, measure]);
     return <div className="rm-heat">
         <div className="rm-card-head">
             <span className="rm-card-title">{t("السنة")}</span>
             <span className="rm-card-meta">{active}{t(" يوم فيه نشاط")}</span>
         </div>
-        <div className="rm-heat-scroll" ref={scrollRef}>
-            <div className="rm-heat-grid" role="img" aria-label={t("${} يوم فيه نشاط في ${}", active, new Date().getFullYear())}>
-                {cells.map((cell) => <span key={cell.key} className={`rm-heat-cell l${cell.level}${cell.future ? ' future' : ''}`} title={cell.key} />)}
+        <div className="rm-heat-wrap">
+            <div
+                className={'rm-heat-scroll' + (more.left ? ' is-more-left' : '') + (more.right ? ' is-more-right' : '')}
+                ref={scrollRef}
+                tabIndex={0}
+                role="group"
+                aria-label={t("خريطة السنة")}
+            >
+                <div className="rm-heat-grid" role="img" aria-label={t("${} يوم فيه نشاط في ${}", active, new Date().getFullYear())}>
+                    {cells.map((cell) => <span key={cell.key} className={`rm-heat-cell l${cell.level}${cell.future ? ' future' : ''}`} title={cell.key} />)}
+                </div>
             </div>
         </div>
         <div className="rm-heat-legend">
             <span className="rm-card-meta">{t("أقل")}</span>
             {[0, 1, 2, 3, 4].map((level) => <span key={level} className={`rm-heat-cell l${level}`} />)}
             <span className="rm-card-meta">{t("أكتر")}</span>
+            <span className="rm-heat-nav">
+                <button type="button" className="rm-heat-step" aria-label={t("شوف شهور قبل كده")} title={t("شوف شهور قبل كده")} onClick={() => step(-1)}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <span className="rm-heat-hint">{t("اسحب السنة كلها")}</span>
+                <button type="button" className="rm-heat-step" aria-label={t("شوف شهور بعد كده")} title={t("شوف شهور بعد كده")} onClick={() => step(1)}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </span>
         </div>
     </div>;
 }
@@ -2374,7 +2421,8 @@ const PRAYER_LAT = 30.7865;
 const PRAYER_LNG = 31.0004;
 const PRAYER_TZ = 'Africa/Cairo';
 
-const dsin = (deg: number) => Math.sin((deg * Math.PI) / 180);const dcos = (deg: number) => Math.cos((deg * Math.PI) / 180);
+const dsin = (deg: number) => Math.sin((deg * Math.PI) / 180);
+const dcos = (deg: number) => Math.cos((deg * Math.PI) / 180);
 const dtan = (deg: number) => Math.tan((deg * Math.PI) / 180);
 const darcsin = (x: number) => (Math.asin(x) * 180) / Math.PI;
 const darccos = (x: number) => (Math.acos(x) * 180) / Math.PI;
@@ -3248,10 +3296,15 @@ function SubHead({ title, meta }: { title: string; meta?: string }) {
     </div>;
 }
 
-const SECTIONS = [
-    { to: '/religion', label: 'أذكاري', labelAr: 'أذكاري' },
-    { to: '/study', label: 'Study', labelAr: 'المذاكرة' },
-    { to: '/gym', label: 'Gym', labelAr: 'الجيم' }
+/* Every page carries the same ways out, so النهاردة and مساراتي and نقطي are one
+   tap from anywhere, not only from the landing page. */
+const SITE_NAV = [
+    { to: '/today', label: 'النهاردة' },
+    { to: '/tracks', label: 'مساراتي' },
+    { to: '/study', label: 'Study' },
+    { to: '/points', label: 'نقطي' },
+    { to: '/religion', label: 'أذكاري' },
+    { to: '/gym', label: 'Gym' }
 ];
 
 /* The hero at the top of النهاردة: a glossy black robot with a chrome helmet,
@@ -3426,8 +3479,8 @@ function SectionNav({ sticky = false }: { sticky?: boolean } = {}) {
     const langDir = language === 'ar' ? 'rtl' : 'ltr';
     if (sticky) {
         return <StickyBar label={t("أقسام الموقع")}>
+            {SITE_NAV.map((item) => <NavLink key={item.to} to={item.to} dir={langDir}>{t(item.label)}</NavLink>)}
             <NavLink to="/time" dir={langDir}>Study Time</NavLink>
-            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to} dir={langDir}>{section.label}</NavLink>)}
         </StickyBar>;
     }
     return <div className="rm-navs">
@@ -3435,7 +3488,7 @@ function SectionNav({ sticky = false }: { sticky?: boolean } = {}) {
             <NavLink to="/time">Study Time</NavLink>
         </nav>
         <nav className="rm-jump" aria-label={t("أقسام النهاردة")}>
-            {SECTIONS.map((section) => <NavLink key={section.to} to={section.to}>{t(section.label)}</NavLink>)}
+            {SITE_NAV.map((section) => <NavLink key={section.to} to={section.to}>{t(section.label)}</NavLink>)}
         </nav>
     </div>;
 }
@@ -4556,8 +4609,8 @@ function Dashboard() {
             </span>
         </div>
         <HeroRobot full={atHome} pose={atHome ? undefined : (ROBOT_POSES[path] || 'study')} />
-        {['/study/marketing', '/study/university', '/study/programming'].includes(path)
-            ? <StudyNav sticky /> : <SectionNav sticky />}
+        <SectionNav sticky />
+        {['/study/marketing', '/study/university', '/study/programming'].includes(path) ? <StudyNav /> : null}
         <Routes>
             <Route path="/" element={<Page key="home" className="rm-home"><HomePage streak={streak} /></Page>} />
             <Route path="/today" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
