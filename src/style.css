@@ -1629,3 +1629,42 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 }
 .rm-place-jumps button:hover { border-color: var(--rm-slate); color: var(--rm-ink); }
 .rm-anchor { scroll-margin-top: 14px; }
+
+/* ---- one place collapses its lessons; the header, the PDF counter and the
+   quizzes stay where they are. The chevron is the tap target, so the whole
+   strip is a 44px button and turns over when the list is open. ---- */
+.rm-collapse {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--rm-mist);
+    border-radius: 14px;
+    background: var(--rm-card);
+    color: var(--rm-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+.rm-collapse:hover { border-color: var(--rm-slate); background: var(--rm-paper); }
+.rm-collapse:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 2px; }
+.rm-collapse-count { margin-inline-start: auto; font-size: 12px; font-weight: 500; color: var(--rm-slate); }
+.rm-collapse-chevron {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--rm-ink);
+    transition: transform 200ms ease;
+}
+.rm-collapse[aria-expanded="true"] .rm-collapse-chevron { transform: rotate(180deg); }
+.rm-place-lessons { display: grid; gap: 48px; }
+.rm-place-lessons[hidden] { display: none; }
+@media (min-width: 1024px) { .rm-place-lessons { gap: 22px; } }
+@media (prefers-reduced-motion: reduce) {
+    .rm-collapse, .rm-collapse-chevron { transition: none; }
+                }
