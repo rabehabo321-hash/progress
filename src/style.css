@@ -1928,9 +1928,16 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 /* Phones: seven chips have to sit in one row, so they shrink instead of
    wrapping to a second line that costs a third of the screen. */
 @media (max-width: 560px) {
-    .rm-sticky-chips > a { font-size: 11px; min-block-size: 24px; padding-inline: 4px; border-radius: 7px; }
-    .rm-sticky-chips:has(> a) { gap: 2px 3px; }
+    .rm-sticky-chips:has(> a) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .rm-sticky-chips:has(> a)::-webkit-scrollbar { display: none; }
     .rm-sticky-bar:has(.rm-sticky-chips > a) { row-gap: 4px; }
+}
+
+/* Below 430 the labels are at their longest (English "My Adhkar", "Study
+   Time"), so the chips tighten instead of dropping onto a second row. */
+@media (max-width: 430px) {
+    .rm-sticky-chips > a { font-size: 10px; min-block-size: 24px; padding-inline: 3px; border-radius: 7px; }
+    .rm-sticky-chips:has(> a) { gap: 2px; }
 }
 
 /* Small phones (360): the same seven chips need a little more room, so they
