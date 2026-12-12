@@ -3374,7 +3374,15 @@ function HeroRobot({ full = false, pose }: { full?: boolean; pose?: string } = {
                         camera.updateProjectionMatrix?.();
                         view.requestRender?.();
                     };
-                    [0, 150, 500, 1000, 1800, 3000].forEach((delay) => window.setTimeout(frame, delay));
+                    /* The scene's intro animation keeps writing the camera for
+                       its first seconds, so hold the pulled-back framing every
+                       frame until the scene settles. */
+                    const until = Date.now() + 6000;
+                    const hold = () => {
+                        frame();
+                        if (Date.now() < until) window.requestAnimationFrame(hold);
+                    };
+                    hold();
                     window.dispatchEvent(new Event('resize'));
                     setIs3d(true);
                 })
