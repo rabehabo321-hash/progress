@@ -117,6 +117,7 @@ const ENGLISH_UI: Record<string, string> = {
   "حفظ المراجعة": "Save review",
   "5 جمل إنجليزي": "5 English sentences",
   "${} من ${} جملة مسجلة": "{0} of {1} sentences logged",
+  "${} من ${} جملة اتقالت": "{0} of {1} sentences spoken",
   "الكارت في صفحة English": "This card is on the English page",
   "الجيم النهاردة": "Today's workout",
   "سجّل التمارين بالأرقام في صفحة Gym": "Record your workout numbers on the Gym page",
@@ -295,6 +296,8 @@ const ENGLISH_UI: Record<string, string> = {
   "لسه محتاج ٧ صح من ١٠. جرّب تاني.": "You need 7 out of 10 correct. Try again.",
   "سلّم الامتحان": "Submit exam",
   "أذكاري": "My Adhkar",
+  "المذاكرة": "Study",
+  "الجيم": "Gym",
   "أهلاً": "Welcome",
   "الوضع الداكن": "Dark mode",
   "الوضع الفاتح": "Light mode",
@@ -460,10 +463,11 @@ const ENGLISH_UI: Record<string, string> = {
   "إجمالي النقط، وأيام ورا بعض.": "Total points and consecutive days.",
   "أيام ورا بعض": "Consecutive days",
   "نقط النهاردة:": "Today's points:",
+  "نقط النهاردة: ${} من ${}.": "Today's points: {0} of {1}.",
   "النقط محسوبة من العلامات نفسها: بتزيد لما تعلّم وبتنقص لو شلت العلامة. جدول القيم في كود الصفحة.": "Points are based on the items you mark done. Unchecking an item removes its points.",
   "ضيف كورس أو موضوع": "Add a course or topic",
   "ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه.": "Add your first marketing course or topic, then mark it when you're done.",
-  "الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.": "The page saves your work automatically. Last reviewed December 10, 2026."
+  "الصفحة بتحفظ عملك لوحدها. اتراجعت في 12 ديسمبر 2026.\u200F": "The page saves your work automatically. Last reviewed December 12, 2026."
 };
 function initialLanguage(): Language {
     try { return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'ar'; } catch { return 'ar'; }
@@ -613,6 +617,17 @@ const CHAPTERS: Chapter[] = [
 
 const EXCEL_LESSONS = 67;
 const LESSON_IDS = Array.from({ length: EXCEL_LESSONS }, (_, index) => `l${String(index + 1).padStart(2, '0')}`);
+
+/* Lesson rows used to show the raw video title, which wraps to three lines on
+   a phone. Keep the part before a separator and cap it, so the row stays one
+   readable line. */
+function tidyTitle(title: string): string {
+    const raw = String(title || '').replace(/\s+/g, ' ').trim();
+    if (raw.length <= 58) return raw;
+    const head = raw.split(/\s+[|•]\s+|\s+[—–]\s+|\s+-\s+/)[0].trim();
+    const base = head.length >= 18 ? head : raw;
+    return base.length <= 58 ? base : base.slice(0, 57).trimEnd() + '…';
+}
 
 function countDone(items: LiveItem[]): number {
     return items.filter((item) => item.done === true).length;
@@ -1019,7 +1034,7 @@ function DoneRow({ collection, item, owner, openLabel = 'خلصت', doneLabel = 
             aria-label={`${item.title || ''} — ${done ? t("إلغاء") : t(openLabel)}`}
         >{t(done ? doneLabel : openLabel)}</button>
         <div className="rm-row-body">
-            <span className="rm-title">{item.title}</span>
+            <span className="rm-title">{tidyTitle(item.title)}</span>
             <span className="rm-meta">
                 {meta.join(' · ')}
                 {pdf && !pdfSlot ? <>{meta.length ? ' · ' : ''}<a className="rm-pdf" href={pdf} target="_blank" rel="noreferrer">PDF</a></> : null}
@@ -1094,7 +1109,7 @@ function LessonRow({ item, done, onToggle, children }: { item: LiveItem; done: b
     return <div className={done ? 'rm-row is-done' : 'rm-row'}>
         <TickBox done={done} label={`${item.title || ''} — ${done ? t("شيل العلامة") : t("علّم إن الحلقة خلصت")}`} onToggle={onToggle} />
         <div className="rm-row-body">
-            <span className="rm-title">{item.title}</span>
+            <span className="rm-title">{tidyTitle(item.title)}</span>
             {item.detail ? <span className="rm-meta">{lessonDetail(item.detail, language)}</span> : null}
             {children}
         </div>
@@ -1396,7 +1411,7 @@ function GymLog({ items, owner }: { items: LiveItem[]; owner: boolean }) {
             {history.slice(0, 10).map((item) => <div key={item.id} className="rm-hist-row">
                 <span className="rm-hist-date">{dayLabel(item.badge, lang)}</span>
                 <span className="rm-hist-body">
-                    <span className="rm-title">{item.title}</span>
+                    <span className="rm-title">{tidyTitle(item.title)}</span>
                     <span className="rm-meta">{item.detail}{item.note ? ` · ${item.note}` : ''}</span>
                 </span>
                 {owner ? <button type="button" className="rm-del" onClick={() => remove(item.id)} aria-label={t("امسح")}>✕</button> : null}
@@ -1441,7 +1456,7 @@ function EnglishDay({ day, items, owner }: { day: string; items: LiveItem[]; own
     return <div className="rm-card">
         <div className="rm-card-head">
             <span className="rm-card-title">{day === dayKey(new Date()) ? t("النهاردة") : dayLabel(day, lang)}</span>
-            <span className="rm-card-meta">{sentences.filter((item) => item.done === true).length}{t(" من ")}{sentences.length}{t(" جملة اتقالت")}</span>
+            <span className="rm-card-meta">{t("${} من ${} جملة اتقالت", sentences.filter((item) => item.done === true).length, sentences.length)}</span>
         </div>
 
         {sentences.length === 0 ? <p className="rm-empty">{t("لسه مفيش جمل لليوم ده.")}</p> : <div className="rm-sent">
@@ -2359,11 +2374,11 @@ const PRAYER_LAT = 30.7865;
 const PRAYER_LNG = 31.0004;
 const PRAYER_TZ = 'Africa/Cairo';
 
-const dsin = (deg: number) => Math.sin((deg * Math.PI) / 180);
-const dcos = (deg: number) => Math.cos((deg * Math.PI) / 180);
+const dsin = (deg: number) => Math.sin((deg * Math.PI) / 180);const dcos = (deg: number) => Math.cos((deg * Math.PI) / 180);
 const dtan = (deg: number) => Math.tan((deg * Math.PI) / 180);
 const darcsin = (x: number) => (Math.asin(x) * 180) / Math.PI;
-const darccos = (x: number) => (Math.acos(x) * 180) / Math.PI;const darctan2 = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
+const darccos = (x: number) => (Math.acos(x) * 180) / Math.PI;
+const darctan2 = (y: number, x: number) => (Math.atan2(y, x) * 180) / Math.PI;
 const fixAngle = (a: number) => ((a % 360) + 360) % 360;
 const fixHour = (a: number) => ((a % 24) + 24) % 24;
 
@@ -2624,7 +2639,9 @@ function arabicNumber(value: number) {
 }
 
 function surahName(number: number) {
-    return QURAN_SURAHS[number - 1] || '';
+    /* The surah list arrives with full diacritics; the page shows the plain
+       name, the way he asked for it. */
+    return (QURAN_SURAHS[number - 1] || '').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '').replace(/\u0671/g, '\u0627');
 }
 
 function WirdPageView({ page }: { page: number }) {
@@ -2853,7 +2870,7 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
     points.forEach((value, key) => { if (inside(key)) earned += value; });
     const rows: { value: string; label: string }[] = [
         { value: String(lessonsDone), label: arabicCount(lessonsDone, 'درس إكسل', 'درسان إكسل', 'دروس إكسل', 'درس إكسل') },
-        { value: String(activeDays.size), label: arabicCount(activeDays.size, 'يوم نشاط', 'يومان نشاط', 'أيام نشاط', 'يوم نشاط') },
+        { value: String(activeDays.size), label: arabicCount(activeDays.size, 'يوم نشاط', 'يومان نشاط', 'أيام نشاط', 'أيام نشاط') },
         { value: String(mosque), label: arabicCount(mosque, 'صلاة في الجامع', 'صلاتان في الجامع', 'صلوات في الجامع', 'صلاة في الجامع') },
         { value: String(gymSessions), label: arabicCount(gymSessions, 'جلسة جيم', 'جلستان جيم', 'جلسات جيم', 'جلسة جيم') },
         { value: String(minutes), label: arabicCount(minutes, 'دقيقة مذاكرة', 'دقيقتان مذاكرة', 'دقائق مذاكرة', 'دقيقة مذاكرة') },
@@ -3393,7 +3410,7 @@ const STUDY_CARDS = [
 function StudyPage() {
     const t = useTranslator();
     return <>
-        <Header title="Study" fact={t("${} أقسام", STUDY_CARDS.length)} intro={t("كل قسم في كارت. دوس على اللي عايزه.")} />
+        <Header title={t("المذاكرة")} fact={t("${} أقسام", STUDY_CARDS.length)} intro={t("كل قسم في كارت. دوس على اللي عايزه.")} />
         <div className="rm-home-grid">
             {STUDY_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
                 <span className="rm-home-card-title">{t(card.label)}</span>
@@ -3981,7 +3998,7 @@ function GymPage({ owner, gym, plan }: {
     const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
     const gymToday = isTrainingDay(gym, new Date());
     return <>
-        <Header title={<span className="rm-title-with-mark"><SectionMark name="barbell" color="#D2703F" className="rm-fig-spot" /><span>Gym</span></span>} fact={gymToday ? t("يوم تمرين") : t("يوم راحة")} intro={gymToday ? t("تمرين النهاردة وسجل التمارين.") : undefined} />
+        <Header title={<span className="rm-title-with-mark"><SectionMark name="barbell" color="#D2703F" className="rm-fig-spot" /><span>{t("الجيم")}</span></span>} fact={gymToday ? t("يوم تمرين") : t("يوم راحة")} intro={gymToday ? t("تمرين النهاردة وسجل التمارين.") : undefined} />
         {gymToday ? <>
             <SubHead title={t("تمرين النهاردة")} meta={t("سجّل التمارين بالأرقام")} />
             <div className="rm-list">
@@ -4118,7 +4135,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
             const pdfCount = items.filter((item) => /^https?:\/\//.test(item.pdf || item.url || '')).length;
             return <Group key={chapter.id} label={t("${} من ${} · ${} دقيقة · PDF ${} من ${}", countDone(items), total, chapter.minutes, pdfCount, total)} heading={t(chapter.name)}>
                 <div className="rm-list rm-anim">
-                    {items.map((item) => <DoneRow key={item.id} collection={chapter.id} item={item} owner={owner} pdfSlot>
+                    {[...items].sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1))).map((item) => <DoneRow key={item.id} collection={chapter.id} item={item} owner={owner} pdfSlot>
                         <Quiz lessonId={item.id} questions={quizByLesson.get(item.id) || []} answers={answers} owner={owner} />
                     </DoneRow>)}
                 </div>
@@ -4396,7 +4413,7 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
             </div>
         </div>
         <Group label={t("النهاردة")}>
-            <Paragraph>{t("نقط النهاردة: ")}{earned}{t(" من ")}{possible}.
+            <Paragraph>{t("نقط النهاردة: ${} من ${}.", earned, possible)}
             </Paragraph>
             <Caption>{t("النقط محسوبة من العلامات نفسها: بتزيد لما تعلّم وبتنقص لو شلت العلامة. جدول القيم في كود الصفحة.")}</Caption>
         </Group>
@@ -4557,7 +4574,7 @@ function Dashboard() {
             <Route path="/points" element={<Page key="points"><PointsPage points={points} today={today} streak={streak} earned={ledger.earned} possible={ledger.possible} total={total} perDay={ledger.perDay} /></Page>} />
             <Route path="/time" element={<Page key="time"><StudyTimePage owner={owner} sessions={studytime} /></Page>} />
         </Routes>
-        <Closing>{t("الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.")}</Closing>
+        <Closing>{t("الصفحة بتحفظ عملك لوحدها. اتراجعت في 12 ديسمبر 2026.\u200F")}</Closing>
     </FileCard></ThemeContext.Provider></LanguageContext.Provider>;
 }
 
