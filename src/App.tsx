@@ -1961,7 +1961,6 @@ function StudyTimePage({ owner, sessions }: { owner: boolean; sessions: LiveItem
     };
 
     return <>
-        <SectionNav sticky />
         <Header
             title="Study Time"
             fact={todaySeconds > 0 ? t("${} النهاردة", fmtSpan(todaySeconds, lang)) : t("لسه مفيش وقت النهاردة")}
@@ -3373,7 +3372,6 @@ const HOME_CARDS = [
 function HomePage({ streak }: { streak: { current: number; longest: number; activeToday: boolean } }) {
     const t = useTranslator();
     return <>
-        <SectionNav sticky />
         <Header title={t("الرئيسية")} fact={t("${} أقسام", HOME_CARDS.length)} intro={t("كل حاجة في مكان واحد. دوس على القسم اللي عايزه.")} />
         <StreakCard {...streak} />
         <div className="rm-home-grid">
@@ -3398,7 +3396,6 @@ const STUDY_CARDS = [
 function StudyPage() {
     const t = useTranslator();
     return <>
-        <SectionNav sticky />
         <Header title="Study" fact={t("${} أقسام", STUDY_CARDS.length)} intro={t("كل قسم في كارت. دوس على اللي عايزه.")} />
         <div className="rm-home-grid">
             {STUDY_CARDS.map((card) => <NavLink key={card.to} to={card.to} className="rm-home-card">
@@ -3452,7 +3449,6 @@ function TodayPage({ today, streak, owner, total, gym, sessions, cells, prayerlo
     const possible = today.reduce((sum, item) => sum + firstNumber(item.detail), 0);
     const countedEarned = useCountUp(earned);
     return <>
-        <SectionNav sticky />
         <div className="rm-spot-wrap">
             <Header title={t("النهاردة")} fact={(lang === 'en' ? EN_TODAY_LABEL : TODAY_LABEL).format(new Date())} intro={t("نقط النهاردة، يومياتك، وسلسلتك. كل قسم من فوق في صفحته.")} />
             <LoopMark className="rm-fig-spot" />
@@ -3628,7 +3624,6 @@ function ReligionPage({ owner, prayerlog, familylog, wird, wirdlog, kahflog, adh
     const per = Math.min(10, Math.max(1, Math.round(Number(wird[0] ? wird[0].per : NaN) || 2)));
     const friday = new Date().getDay() === 5;
     return <>
-        <SectionNav sticky />
         <div className="rm-spot-wrap">
             <Header title={t("أذكاري")} fact={t("5 فروض + السنن · الأذكار · الورد")} intro={t("الفروض والسنن، الأذكار، وورد القرآن.")} />
             <SectionMark name="moon-stars" color="#2F8C77" className="rm-fig-spot" />
@@ -3731,7 +3726,6 @@ function UniversityPage({ owner, items }: { owner: boolean; items: LiveItem[] })
     const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <StudyNav sticky />
         <div className="rm-spot-wrap">
             <Header title="University" fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("موادك ومحاضراتك وتسكات الجامعة.")} />
             <SectionMark name="graduation-cap" color="#7A62C4" className="rm-fig-spot rm-fig-low" />
@@ -3813,7 +3807,6 @@ function SubjectPage({ owner, items, collection, title, intro, placeholder, empt
     const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <StudyNav sticky />
         <div className="rm-spot-wrap">
             <Header title={title} fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={intro} />
             <SectionMark name={mark} color={markColor} className="rm-fig-spot rm-fig-low" />
@@ -3834,7 +3827,6 @@ function EnglishPage({ owner, english, plan }: {
     const sentences = englishToday.filter((item) => item.badge !== 'voice' && item.badge !== 'mistake');
     const doneSentences = sentences.filter((item) => item.done === true).length;
     return <>
-        <SectionNav sticky />
         <Header title="English" fact={sentences.length ? t("${} من ${} جمل", doneSentences, sentences.length) : t("5 جمل + فويس نوت")} intro={t("خمس جمل كل يوم، والفويس نوت بتاعك.")} />
         <SubHead title={t("الجمل والصوت")} meta={t("5 جمل + فويس نوت كل يوم")} />
         <div className="rm-list">
@@ -4000,7 +3992,6 @@ function GymPage({ owner, gym, plan }: {
     const todayPlan = plan.filter((item) => (item.detail || '').slice(0, 10) === day);
     const gymToday = isTrainingDay(gym, new Date());
     return <>
-        <SectionNav sticky />
         <div className="rm-spot-wrap">
             <Header title="Gym" fact={gymToday ? t("يوم تمرين") : t("يوم راحة")} intro={gymToday ? t("تمرين النهاردة وسجل التمارين.") : undefined} />
             <SectionMark name="barbell" color="#D2703F" className="rm-fig-spot" />
@@ -4038,17 +4029,20 @@ const TRACK_PLACES = [
     { id: 'place-python', label: 'Python' },
 ];
 
-/* One row of chips that jumps to each place inside داتا أناليسيس. Buttons, not
-   hash links, because the page routes on the hash. */
-function PlaceJumps({ sticky = false }: { sticky?: boolean } = {}) {
+/* Keep the five track shortcuts in the page, separate from site navigation. */
+function DataTrackCards() {
     const t = useTranslator();
     const jump = (id: string) => {
         const target = document.getElementById(id);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!target) return;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: calmMotion() ? 'auto' : 'smooth', block: 'start' });
     };
-    const chips = TRACK_PLACES.map((place) => <button key={place.id} type="button" onClick={() => jump(place.id)}>{place.label}</button>);
-    if (sticky) return <StickyBar label={t("أماكن المسار")}>{chips}</StickyBar>;
-    return <div className="rm-place-jumps" role="navigation" aria-label={t("أماكن المسار")}>{chips}</div>;
+    return <nav className="rm-data-track-grid" aria-label={t("أماكن المسار")}>
+        {TRACK_PLACES.map((place) => <button key={place.id} className="rm-home-card rm-data-track-card" type="button" onClick={() => jump(place.id)} aria-controls={place.id}>
+            <bdi>{place.label}</bdi>
+        </button>)}
+    </nav>;
 }
 
 /* The five places of the data analysis track: Excel with its lessons, then
@@ -4107,14 +4101,14 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
             <SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" />
         </div>
 
-        <PlaceJumps sticky />
+        <DataTrackCards />
         <Group label={t("المسار كله · 5 أماكن")}>
             <Paragraph>{t("المسار متقسّم خمس أماكن، وكل مكان له كورساته لوحده: ")}<bdi>Excel</bdi>{t(" ثم ")}<bdi>Power BI</bdi>{t(" ثم ")}<bdi>Tableau</bdi>{t(" (اختياري) ثم ")}<bdi>SQL</bdi>{t(" ثم ")}<bdi>Python</bdi>.
             </Paragraph>
             <Caption>{t("Excel هو اللي فيه كورس ومحتوى دلوقتي. الباقي جاهز يستقبل الكورسات اللي هتتحدد، وكل مكان هيفضل لوحده.")}</Caption>
         </Group>
 
-        <div id="place-excel" className="rm-anchor" />
+        <div id="place-excel" className="rm-anchor" tabIndex={-1} />
         <Group label={t("1 · فيه كورس كامل")} heading="Excel">
             <Paragraph>{t("الحلقات والمدة من صفحة الكورس على ")}<bdi>Tera Courses</bdi>{t("، والترتيب زي بلاي ليست يوتيوب. ")}<TextLink href="https://www.youtube.com/playlist?list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-">{t("افتح البلاي ليست")}</TextLink>
             </Paragraph>
@@ -4149,7 +4143,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
         })}
         </div>
 
-        <div id="place-pbi" className="rm-anchor" />
+        <div id="place-pbi" className="rm-anchor" tabIndex={-1} />
         <Group label={t("2 · لسه ما بدأتش")} heading="Power BI">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">{t("مكان كورسات Power BI")}</span>
@@ -4157,7 +4151,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
             </div>
         </Group>
 
-        <div id="place-tableau" className="rm-anchor" />
+        <div id="place-tableau" className="rm-anchor" tabIndex={-1} />
         <Group label={t("3 · اختياري")} heading="Tableau">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">{t("مكان كورسات Tableau · اختياري")}</span>
@@ -4165,7 +4159,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
             </div>
         </Group>
 
-        <div id="place-sql" className="rm-anchor" />
+        <div id="place-sql" className="rm-anchor" tabIndex={-1} />
         <Group label={t("4 · لسه ما بدأتش")} heading="SQL">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">{t("مكان كورسات SQL")}</span>
@@ -4173,7 +4167,7 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
             </div>
         </Group>
 
-        <div id="place-python" className="rm-anchor" />
+        <div id="place-python" className="rm-anchor" tabIndex={-1} />
         <Group label={t("5 · لسه ما بدأتش")} heading="Python">
             <div className="rm-card rm-empty-state">
                 <span className="rm-card-title">{t("مكان كورسات Python")}</span>
@@ -4236,7 +4230,6 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
     const targetValues: Record<string, number> = { excel: excel.done, english: englishDays.length, gym: gym.length };
 
     return <>
-        <SectionNav sticky />
         <div className="rm-spot-wrap">
             <Header title={t("مساراتي")} fact={t("3 مسارات")} intro={t("فين واصل في كل مسار، وإيه اللي بعده.")} />
             <SectionMark name="path" color="#3F7CC4" className="rm-fig-spot" />
@@ -4350,7 +4343,6 @@ function ProgrammingPage({ owner, items, jsItems }: { owner: boolean; items: Liv
     const t = useTranslator();
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <StudyNav sticky />
         <div className="rm-spot-wrap">
             <Header title="Programming" fact={items.length ? t("${} من ${}", done, items.length) : t("لسه فاضي")} intro={t("البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل.")} />
             <SectionMark name="code" color="#3E7A8C" className="rm-fig-spot rm-fig-low" />
@@ -4415,7 +4407,6 @@ function PointsPage({ points, today, streak, earned, possible, total, perDay }: 
     const ledgerStreak = firstNumber(points.find((item) => item.id === 'p-streak')?.detail);
     const countedTotal = useCountUp(total);
     return <>
-        <SectionNav sticky />
         <div className="rm-spot-wrap">
             <Header title={t("نقطي")} intro={t("إجمالي النقط، وأيام ورا بعض.")} />
             <SectionMark name="star" color="#C9922E" className="rm-fig-spot" />
@@ -4566,6 +4557,7 @@ function Dashboard() {
     }, []);
 
     return <LanguageContext.Provider value={{ language, toggleLanguage }}><ThemeContext.Provider value={{ dark, toggle: toggleTheme }}><style>{THEME_CSS}</style><FileCard lang={language} dir={dir}>
+        <div className="rm-dedication">{t("اللهم صلِّ وسلم وبارك على سيدنا محمد")}</div>
         <div className="rm-id">
             <span className="rm-mark" aria-hidden="true">RM</span>
             <span className="rm-names">
@@ -4573,7 +4565,8 @@ function Dashboard() {
             </span>
         </div>
         <HeroRobot full={atHome} pose={atHome ? undefined : (ROBOT_POSES[path] || 'study')} />
-        <div className="rm-dedication">{t("اللهم صلِّ وسلم وبارك على سيدنا محمد")}</div>
+        {['/study/marketing', '/study/university', '/study/programming'].includes(path)
+            ? <StudyNav sticky /> : <SectionNav sticky />}
         <Routes>
             <Route path="/" element={<Page key="home" className="rm-home"><HomePage streak={streak} /></Page>} />
             <Route path="/today" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
@@ -4600,4 +4593,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-                                          }
+          }
