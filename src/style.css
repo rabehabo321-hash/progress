@@ -1933,6 +1933,13 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     .rm-sticky-bar:has(.rm-sticky-chips > a) { row-gap: 4px; }
 }
 
+/* Small phones (360): the same seven chips need a little more room, so they
+   tighten further instead of dropping "Study Time" onto a second row. */
+@media (max-width: 380px) {
+    .rm-sticky-chips > a { font-size: 10px; padding-inline: 3px; min-block-size: 22px; }
+    .rm-sticky-chips:has(> a) { gap: 2px; }
+}
+
 /* Phones: the greeting and the scene share one row, so the scene gives up a
    little width and the greeting keeps its margin instead of being clipped. */
 @media (max-width: 560px) {
