@@ -1,0 +1,2455 @@
+{
+  "_updated": "2026-12-12",
+  "adhkar": [],
+  "answers": [],
+  "english": [],
+  "ex-basics": [
+    {
+      "id": "l01",
+      "detail": "الحلقة 1 · 15 دقيقة",
+      "title": "اتعلم اكسل من الصفر للمبتدئين- الحلقه 1 - EXCEL from scratch"
+    },
+    {
+      "id": "l02",
+      "detail": "الحلقة 2 · 10 دقيقة",
+      "title": "اتعلم اكسل من الصفر للمبتدئين - حلقه 2: ازاي تتعامل مع التاريخ في ال اكسل و تستخدم معادلات اساسيه"
+    },
+    {
+      "id": "l04",
+      "detail": "الحلقة 4 · 9 دقيقة",
+      "done": false,
+      "title": "Excel for Beginners حلقه 4 : اتعلم اكسل من الصفر للمبتدئين - عمليات حسابيه اساسيه"
+    }
+  ],
+  "ex-charts": [
+    {
+      "id": "l07",
+      "detail": "الحلقة 7 · 11 دقيقة",
+      "done": false,
+      "title": "حلقه 7 اتعلم اكسل: الرسوم البيانية Excel Charts"
+    },
+    {
+      "id": "l11",
+      "detail": "الحلقة 11 · 8 دقيقة",
+      "done": false,
+      "title": "اعمل احلي تنسيق لجدول في الاكسل - حلقه 11 اتعلم أكسل - Excel Conditional Formatting"
+    },
+    {
+      "id": "l26",
+      "detail": "الحلقة 26 · 5 دقيقة",
+      "title": "ازاي تحول قائمة الدخل الي رسم بياني في الاكسل"
+    },
+    {
+      "id": "l39",
+      "detail": "الحلقة 39 · 8 دقيقة",
+      "title": "ازاي تعمل خريطة رسم بياني بالاكسل - و ابهر المدير"
+    },
+    {
+      "id": "l48",
+      "detail": "الحلقة 48 · 11 دقيقة",
+      "title": "ازاي تعمل تقرير محترف برسم بياني داخل الخليه في الاكسل"
+    },
+    {
+      "id": "l58",
+      "detail": "الحلقة 58 · 6 دقيقة",
+      "title": "رسم بياني في الاكسل مهم جدا انت مش عارفه و هيغير حياتك"
+    },
+    {
+      "id": "l59",
+      "detail": "الحلقة 59 · 7 دقيقة",
+      "title": "غير حياتك و نظرتك للبيانات بالرسم البياني ده في الاكسل"
+    },
+    {
+      "id": "l60",
+      "detail": "الحلقة 60 · 6 دقيقة",
+      "title": "غير حياتك بالتنسيق الشرطي بال Icon Sets"
+    },
+    {
+      "id": "l65",
+      "detail": "الحلقة 65 · 9 دقيقة",
+      "title": "رسم بياني مش هتصدقه في الاكسل و هيغير تفكيرك"
+    },
+    {
+      "id": "l67",
+      "detail": "الحلقة 67 · 10 دقيقة",
+      "title": "عبر عن بياناتك بشكل مميز بال Area Chart في الاكسل"
+    }
+  ],
+  "ex-data": [
+    {
+      "id": "l05",
+      "detail": "الحلقة 5 · 8 دقيقة",
+      "done": false,
+      "title": "Excel for Beginners - Filters حلقه 5 : اتعلم اكسل من الصفر للمبتدئين - استخدم التنقية"
+    },
+    {
+      "id": "l06",
+      "detail": "الحلقة 6 · 8 دقيقة",
+      "done": false,
+      "title": "حلقه 6 اتعلم اكسل من الصفر- انسخ بيانات بدون تكرار Excel for Beginners"
+    },
+    {
+      "id": "l17",
+      "detail": "الحلقة 17 · 6 دقيقة",
+      "title": "اتعلم الترتيب في الاكسل- Excel Sorting - حلقه 17"
+    },
+    {
+      "id": "l29",
+      "detail": "الحلقة 29 · 7 دقيقة",
+      "title": "خليك صايع في الاكسل و استخدم Advanced Filters عشان توفر وقت"
+    },
+    {
+      "id": "l31",
+      "detail": "الحلقة 31 · 11 دقيقة",
+      "title": "ازاي تشيل التكرار ب 3 طرق مختلفه في الاكسل"
+    },
+    {
+      "id": "l33",
+      "detail": "الحلقة 33 · 6 دقيقة",
+      "title": "سيبك من ال Filters و استخدم الخاصيه دي احسن في الاكسل"
+    },
+    {
+      "id": "l34",
+      "detail": "الحلقة 34 · 16 دقيقة",
+      "title": "الجداول الديناميكيه في الاكسل هتغير حياتك"
+    }
+  ],
+  "ex-dates": [
+    {
+      "id": "l15",
+      "detail": "الحلقة 15 · 6 دقيقة",
+      "done": false,
+      "title": "اجمع و اطرح من التاريخ في الاكسل - حلقه 15 - اتعلم اكسل"
+    },
+    {
+      "id": "l32",
+      "detail": "الحلقة 32 · 7 دقيقة",
+      "title": "ازاي تحسب عدد الايام بين التاريخ"
+    },
+    {
+      "id": "l38",
+      "detail": "الحلقة 38 · 13 دقيقة",
+      "title": "طريقة الجمع بناءا علي فترة تاريخ في الاكسل مش هتصدق انها موجوده"
+    },
+    {
+      "id": "l36",
+      "detail": "الحلقة 36 · 9 دقيقة",
+      "title": "ازاي تربط النص بالارقام في الاكسل و كمان تعمل عليهم معادلات - Excel"
+    },
+    {
+      "id": "l66",
+      "detail": "الحلقة 66 · 9 دقيقة",
+      "title": "اهم 3 معادلات نصيه في الاكسل هتخسر كتير لو مش عارفهم"
+    }
+  ],
+  "ex-formulas": [
+    {
+      "id": "l09",
+      "detail": "الحلقة 9 · 8 دقيقة",
+      "done": false,
+      "title": "حلقة 9 اكسل معادلة Subtotal - Excel - اعمل كشف مختصر لأي حاجه بسهوله"
+    },
+    {
+      "id": "l21",
+      "detail": "الحلقة 21 · 6 دقيقة",
+      "title": "حل مشاكل الجمع في الاكسل بأستخدام معادلة Aggregate"
+    },
+    {
+      "id": "l43",
+      "detail": "الحلقة 43 · 14 دقيقة",
+      "title": "من اقوي معادلات الاكسل اللي مش هتصدق انها موجوده"
+    },
+    {
+      "id": "l49",
+      "detail": "الحلقة 49 · 9 دقيقة",
+      "title": "المعادلة السحريه في الاكسل لأستخراج البيانات"
+    },
+    {
+      "id": "l50",
+      "detail": "الحلقة 50 · 13 دقيقة",
+      "title": "معادلة العد الغير تكراري في الاكسل مش هتصدق انها موجوده"
+    },
+    {
+      "id": "l51",
+      "detail": "الحلقة 51 · 11 دقيقة",
+      "title": "المعادلة الاقوي في تاريخ الاكسل للعد الغير تكراري لأي حاجه"
+    },
+    {
+      "id": "l52",
+      "detail": "الحلقة 52 · 11 دقيقة",
+      "title": "معادلة Offset في الاكسل"
+    },
+    {
+      "id": "l55",
+      "detail": "الحلقة 55 · 5 دقيقة",
+      "title": "اعرف 3 معادلات مهمه للأستخدام اليومي في الاكسل"
+    },
+    {
+      "id": "l44",
+      "detail": "الحلقة 44 · 11 دقيقة",
+      "title": "خاصية تنبؤ البيانات في الاكسل رهيبه - انت مش عارفها"
+    },
+    {
+      "id": "l47",
+      "detail": "الحلقة 47 · 14 دقيقة",
+      "title": "اهم المعادلات الاحصائيه في الاكسل لتحليل البيانات"
+    },
+    {
+      "id": "l56",
+      "detail": "الحلقة 56 · 16 دقيقة",
+      "title": "أشهر 3 معادلات مهمه لو عايز تتعلم تحليل بيانات في 2022"
+    }
+  ],
+  "ex-hacks": [
+    {
+      "id": "l24",
+      "detail": "الحلقة 24 · 9 دقيقة",
+      "title": "اهم اختصارات الاكسل اللي هتنقذ حياتك"
+    },
+    {
+      "id": "l25",
+      "detail": "الحلقة 25 · 7 دقيقة",
+      "title": "ازاي تفتح شيت اكسل نسيت الباسورد بتاعته ؟ و من غير برامج"
+    },
+    {
+      "id": "l27",
+      "detail": "الحلقة 27 · 14 دقيقة",
+      "title": "حل مشاكل الطباعه في الاكسل"
+    },
+    {
+      "id": "l37",
+      "detail": "الحلقة 37 · 10 دقيقة",
+      "title": "3 خواص في الاكسل مهمه جدا انت متعرفش عنهم حاجه"
+    },
+    {
+      "id": "l40",
+      "detail": "الحلقة 40 · 9 دقيقة",
+      "title": "ازاي تقارن بين ورقتين في الاكسل"
+    },
+    {
+      "id": "l41",
+      "detail": "الحلقة 41 · 12 دقيقة",
+      "title": "ازاي تربط الاكسل بال ورد ب 3 طرق مختلفه"
+    },
+    {
+      "id": "l42",
+      "detail": "الحلقة 42 · 9 دقيقة",
+      "title": "اتعلم ازاي تدمج اكتر من صفحه او ملف في الاكسل و وفر وقتك"
+    },
+    {
+      "id": "l45",
+      "detail": "الحلقة 45 · 13 دقيقة",
+      "title": "أقوي 8 خصائص يستخدمها المحترفين في الاكسل"
+    },
+    {
+      "id": "l53",
+      "detail": "الحلقة 53 · 7 دقيقة",
+      "title": "احمي بياناتك بالخاصيه الرهيبه دي الاكسل"
+    },
+    {
+      "id": "l57",
+      "detail": "الحلقة 57 · 7 دقيقة",
+      "title": "اهم 9 اختصارات تبقي عارفهم في الاكسل"
+    }
+  ],
+  "ex-lookup": [
+    {
+      "id": "l03",
+      "detail": "الحلقة 3 · 4 دقيقة",
+      "title": "Excel Sumifs - حلقه 3 : اتعلم اكسل من الصفر معادلة"
+    },
+    {
+      "id": "l08",
+      "detail": "الحلقة 8 · 8 دقيقة",
+      "done": false,
+      "title": "حلقه 8 اتعلم اكسل معادلة Vlookup Excel"
+    },
+    {
+      "id": "l10",
+      "detail": "الحلقة 10 · 7 دقيقة",
+      "done": false,
+      "title": "حلقه 10 من اتعلم الاكسل - معادلة IF الشرطيه - Excel 2020"
+    },
+    {
+      "id": "l20",
+      "detail": "الحلقة 20 · 18 دقيقة",
+      "title": "معادلة iNDEX AND mATCH في الاكسل اسهل شرح"
+    },
+    {
+      "id": "l62",
+      "detail": "الحلقة 62 · 8 دقيقة",
+      "title": "معادلة Hlookup كما لم تراها من قبل"
+    },
+    {
+      "id": "l63",
+      "detail": "الحلقة 63 · 12 دقيقة",
+      "title": "سر استخدام معادلة Index & Match بشكل صحيح"
+    },
+    {
+      "id": "l64",
+      "detail": "الحلقة 64 · 12 دقيقة",
+      "title": "معادلة Xlookup في الاكسل"
+    }
+  ],
+  "ex-macros": [
+    {
+      "id": "l35",
+      "detail": "الحلقة 35 · 10 دقيقة",
+      "title": "ازاي تستخدم ال Macros في الاكسل عشان الاعمال التكراريه"
+    }
+  ],
+  "ex-pivot": [
+    {
+      "id": "l12",
+      "detail": "الحلقة 12 · 19 دقيقة",
+      "done": false,
+      "title": "احترف ال Pivot Tables في الاكسل - الجزء 1 - Excel : حلقه ١٢"
+    },
+    {
+      "id": "l13",
+      "detail": "الحلقة 13 · 16 دقيقة",
+      "done": false,
+      "title": "احترف ال Pivot Tables جزء 2 من تعليم الاكسل - حلقه 13"
+    },
+    {
+      "id": "l19",
+      "detail": "الحلقة 19 · 13 دقيقة",
+      "title": "7 مهارات احترافيه متعرفهمش في ال Pivot Tables في الاكسل"
+    },
+    {
+      "id": "l61",
+      "detail": "الحلقة 61 · 15 دقيقة",
+      "title": "ازاي تستخدم ال Pivot Tables صح في الاكسل"
+    }
+  ],
+  "ex-reports": [
+    {
+      "id": "l14",
+      "detail": "الحلقة 14 · 32 دقيقة",
+      "done": false,
+      "title": "اعمل لوحة تحكم احترافيه في الاكسل في نص ساعه - حلقه 14 من اتعلم الاكسل - Excel Dashboard"
+    },
+    {
+      "id": "l28",
+      "detail": "الحلقة 28 · 6 دقيقة",
+      "title": "ازاي تعمل تقرير محترف في الاكسل - باستخدام Progress Tracking Bar"
+    },
+    {
+      "id": "l54",
+      "detail": "الحلقة 54 · 10 دقيقة",
+      "title": "ازاي تعمل تقرير مختصر بناءا علي التاريخ في الاكسل بشكل احترافي"
+    },
+    {
+      "id": "l18",
+      "detail": "الحلقة 18 · 34 دقيقة",
+      "title": "تحدي رمضان مع الاكسل - هتحافظ علي الصلاه و القرأن بالاكسل - حلقه 18"
+    }
+  ],
+  "ex-tools": [
+    {
+      "id": "l16",
+      "detail": "الحلقة 16 · 3 دقيقة",
+      "title": "اتعلم تعمل قائمة منسدله - حلقة 16 اتعلم الاكسل Drop Down List - Excel"
+    },
+    {
+      "id": "l22",
+      "detail": "الحلقة 22 · 7 دقيقة",
+      "title": "نموزج ادخال بيانات في اكسل بسهوله و من غير برمجه"
+    },
+    {
+      "id": "l23",
+      "detail": "الحلقة 23 · 6 دقيقة",
+      "title": "طلع البيناتات اللي عايزها في لحظه بأستخدام ال Combo Box في الاكسل"
+    },
+    {
+      "id": "l30",
+      "detail": "الحلقة 30 · 11 دقيقة",
+      "title": "نظم بياناتك صح في الاكسل بأستخدام ال Check Box"
+    },
+    {
+      "id": "l46",
+      "detail": "الحلقة 46 · 16 دقيقة",
+      "title": "ازاي تعمل قائمة منسدلة معتمده علي قائمة منسدله تانيه"
+    }
+  ],
+  "exam": [],
+  "familylog": [],
+  "gym": [],
+  "javascript": [
+    {
+      "id": "js-topic",
+      "detail": "آخر حاجة اشتغلت عليها، 2 ديسمبر",
+      "title": "مكان الـ script والـ DOM"
+    }
+  ],
+  "journal": [],
+  "kahf": [],
+  "plan": [],
+  "points": [
+    {
+      "id": "p-total",
+      "detail": "0 نقطة",
+      "title": "إجمالي النقط"
+    },
+    {
+      "id": "p-streak",
+      "detail": "0 يوم",
+      "title": "أيام ورا بعض"
+    }
+  ],
+  "prayerlog": [],
+  "queue": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "answer": 0,
+      "detail": "l01",
+      "opts": [
+        "Ctrl+Shift+↓ بعد ما تحدد أول خلية",
+        "تكتب المدى بإيدك كل مرة",
+        "تستخدم Find"
+      ],
+      "title": "إيه أسرع طريقة تجمع بيها عمود كامل من غير ما تحدد آخر خلية؟"
+    },
+    {
+      "id": "q2",
+      "answer": 1,
+      "detail": "l01",
+      "opts": [
+        "A1",
+        "$A$1",
+        "A$1"
+      ],
+      "title": "لو عايز تثبّت الخلية A1 وانت بتسحب معادلة، بتكتبها إزاي؟"
+    },
+    {
+      "id": "q3",
+      "answer": 0,
+      "detail": "l02",
+      "opts": [
+        "تنسيق الخلية اتغيّر، والتاريخ في إكسل أصله رقم",
+        "التاريخ اتلغى من الملف",
+        "المعادلة اللي جنبه فيها غلط"
+      ],
+      "title": "لو خلية فيها تاريخ وظهرلك فيها رقم زي 45678، السبب إيه؟"
+    },
+    {
+      "id": "q4",
+      "answer": 0,
+      "detail": "l02",
+      "opts": [
+        "بتغيّر تنسيق الخلية لتنسيق تاريخ",
+        "بتكتب التاريخ بإيدك في خلية تانية",
+        "بتضيف معادلة SUM"
+      ],
+      "title": "إزاي تخلي إكسل يعرض رقم اليوم كتاريخ؟"
+    },
+    {
+      "id": "q5",
+      "answer": 0,
+      "detail": "l03",
+      "opts": [
+        "المدى اللي هنجمع أرقامه",
+        "الشرط الأول",
+        "اسم الشيت"
+      ],
+      "title": "أول حاجة بتكتبها في SUMIFS هي إيه؟"
+    },
+    {
+      "id": "q6",
+      "answer": 0,
+      "detail": "l03",
+      "opts": [
+        "بتجمع بس الخلايا اللي تنطبق عليها شروط",
+        "بتجمع أسرع من SUM",
+        "بتجمع عمود واحد بس"
+      ],
+      "title": "SUMIFS بتفرق عن SUM في إيه؟"
+    },
+    {
+      "id": "q7",
+      "answer": 0,
+      "detail": "l04",
+      "opts": [
+        "=",
+        "*",
+        "#"
+      ],
+      "title": "أي معادلة في إكسل لازم تبدأ بإيه؟"
+    },
+    {
+      "id": "q8",
+      "answer": 0,
+      "detail": "l04",
+      "opts": [
+        "14",
+        "20",
+        "24"
+      ],
+      "title": "ناتج =2+3*4 كام؟"
+    },
+    {
+      "id": "q9",
+      "answer": 0,
+      "detail": "l05",
+      "opts": [
+        "تخفي الصفوف اللي مش عايزها وتشوف اللي عايزه بس",
+        "تحذف الصفوف من الشيت خالص",
+        "تغيّر ترتيب الأعمدة"
+      ],
+      "title": "الفلاتر (Filter) في إكسل بتعمل إيه؟"
+    },
+    {
+      "id": "q10",
+      "answer": 1,
+      "detail": "l05",
+      "opts": [
+        "بتتشال من الشيت نهائي",
+        "بتفضل موجودة بس مش ظاهرة",
+        "بتتنقل لشيت جديد"
+      ],
+      "title": "الصفوف اللي اتخفت بالفلاتر، بتبقى إيه في الشيت؟"
+    },
+    {
+      "id": "q11",
+      "answer": 1,
+      "detail": "l06",
+      "opts": [
+        "Text to Columns",
+        "Remove Duplicates",
+        "Freeze Panes"
+      ],
+      "title": "عايز قايمة من غير تكرار، إكسل فيه أداة اسمها إيه؟"
+    },
+    {
+      "id": "q12",
+      "answer": 0,
+      "detail": "l06",
+      "opts": [
+        "نسخة واحدة بس",
+        "كل النسخ زي ما هي",
+        "آخر نسخة بس"
+      ],
+      "title": "لما تشيل التكرار، إكسل بيسيب من كل مجموعة مكررة إيه؟"
+    },
+    {
+      "id": "q13",
+      "answer": 2,
+      "detail": "l07",
+      "opts": [
+        "يعدّل الأرقام لوحده",
+        "يمسح البيانات القديمة",
+        "يوريك الأرقام على شكل صورة تقارن بيه بسرعة"
+      ],
+      "title": "الرسم البياني (Chart) في إكسل بيفيدك في إيه؟"
+    },
+    {
+      "id": "q14",
+      "answer": 0,
+      "detail": "l07",
+      "opts": [
+        "تحدد البيانات اللي هترسمها",
+        "تقفل الملف",
+        "تحوّل الأرقام نص"
+      ],
+      "title": "قبل ما تعمل Chart، أول حاجة تعملها إيه؟"
+    },
+    {
+      "id": "q15",
+      "answer": 0,
+      "detail": "l08",
+      "opts": [
+        "في أول عمود في الجدول وبترجع حاجة من عمود تاني",
+        "في أي ملف على الجهاز",
+        "في التعليقات بس"
+      ],
+      "title": "VLOOKUP بتدور على القيمة فين؟"
+    },
+    {
+      "id": "q16",
+      "answer": 1,
+      "detail": "l08",
+      "opts": [
+        "صفر",
+        "#N/A",
+        "TRUE"
+      ],
+      "title": "لو VLOOKUP ملقيتش القيمة، الغالب بتطلع إيه؟"
+    },
+    {
+      "id": "q17",
+      "answer": 2,
+      "detail": "l09",
+      "opts": [
+        "بتحسب أسرع",
+        "بتشتغل على عمود واحد بس",
+        "بتحسب اللي ظاهر بس بعد الفلتر"
+      ],
+      "title": "SUBTOTAL بتفرق عن SUM العادية في إيه؟"
+    },
+    {
+      "id": "q18",
+      "answer": 0,
+      "detail": "l09",
+      "opts": [
+        "بتفضل تحسب الصفوف المخفية زي الظاهرة",
+        "بتستثنيها لوحدها",
+        "بتطلع خطأ"
+      ],
+      "title": "لو خفيت صفوف بفلتر، SUM العادية بتعمل إيه؟"
+    },
+    {
+      "id": "q19",
+      "answer": 1,
+      "detail": "l10",
+      "opts": [
+        "نتيجة واحدة بس",
+        "نتيجة لو الشرط صح ونتيجة لو غلط",
+        "تلات نتايج دايمًا"
+      ],
+      "title": "معادلة IF بتاخد كام نتيجة؟"
+    },
+    {
+      "id": "q20",
+      "answer": 1,
+      "detail": "l10",
+      "opts": [
+        "كبير",
+        "صغير",
+        "خطأ"
+      ],
+      "title": "لو A1 فيها 7، و IF(A1>10,\"كبير\",\"صغير\") بتطلع إيه؟"
+    },
+    {
+      "id": "q21",
+      "answer": 0,
+      "detail": "l11",
+      "opts": [
+        "لما الشرط اللي إنت حددته يتحقق",
+        "لما تدوس عليها",
+        "دايمًا"
+      ],
+      "title": "التنسيق الشرطي (Conditional Formatting) بيلوّن الخلية امتى؟"
+    },
+    {
+      "id": "q22",
+      "answer": 2,
+      "detail": "l11",
+      "opts": [
+        "بيفضل زي ما هو",
+        "بيتشال للأبد",
+        "بيتحدّث لوحده"
+      ],
+      "title": "لو الرقم اتغير وبقى بره الشرط، التنسيق بيعمل إيه؟"
+    },
+    {
+      "id": "q23",
+      "answer": 1,
+      "detail": "l12",
+      "opts": [
+        "تغيّر ألوان الشيت",
+        "تلخّص كمية كبيرة من البيانات بسرعة",
+        "تطبع الورق"
+      ],
+      "title": "Pivot Table بتستخدمها عشان إيه؟"
+    },
+    {
+      "id": "q24",
+      "answer": 0,
+      "detail": "l12",
+      "opts": [
+        "المدينة في Rows والمبيعات في Values",
+        "المبيعات في Rows بس",
+        "الاتنين في Filter"
+      ],
+      "title": "عايز مجموع المبيعات لكل مدينة في Pivot، تحط المدينة والمبيعات فين؟"
+    },
+    {
+      "id": "q25",
+      "answer": 0,
+      "detail": "l13",
+      "opts": [
+        "تفاصيل أكتر جوه نفس الجدول: ترتيب وتجميع وفلترة",
+        "بيغيّر البرنامج نفسه",
+        "بيشتغل على الموبايل بس"
+      ],
+      "title": "الجزء التاني من Pivot بيكمّل إيه؟"
+    },
+    {
+      "id": "q26",
+      "answer": 1,
+      "detail": "l13",
+      "opts": [
+        "في شيت جديد",
+        "جوه Pivot Table نفسها",
+        "في إعدادات إكسل"
+      ],
+      "title": "عايز تقسّم الأرقام لمجموعات (Group) جوه Pivot، تعملها فين؟"
+    },
+    {
+      "id": "q27",
+      "answer": 2,
+      "detail": "l14",
+      "opts": [
+        "كل صفوف البيانات",
+        "المعادلات بس",
+        "أهم الأرقام والرسوم في شاشة واحدة"
+      ],
+      "title": "لوحة التحكم (Dashboard) في إكسل بتجمّع إيه؟"
+    },
+    {
+      "id": "q28",
+      "answer": 0,
+      "detail": "l14",
+      "opts": [
+        "لما البيانات اللي بتبني عليها تتغيّر",
+        "لما تعمل ملف جديد",
+        "لازم تحدّثها بإيدك كل مرة"
+      ],
+      "title": "لوحة التحكم بتتحدّث امتى؟"
+    },
+    {
+      "id": "q29",
+      "answer": 1,
+      "detail": "l15",
+      "opts": [
+        "تجمعهم",
+        "تطرح التاريخين من بعض",
+        "تكتبهم نص"
+      ],
+      "title": "عندك تاريخين وعايز عدد الأيام بينهم، تعمل إيه؟"
+    },
+    {
+      "id": "q30",
+      "answer": 0,
+      "detail": "l15",
+      "opts": [
+        "بتجمع 30 على خلية التاريخ جمع عادي",
+        "لازم تحسبها بإيدك",
+        "مش ممكن في إكسل"
+      ],
+      "title": "عايز تجيب التاريخ بعد ٣٠ يوم من تاريخ عندك، إكسل بيعملها إزاي؟"
+    }
+  ],
+  "resources": [],
+  "review": [],
+  "sessions": [],
+  "sql": [
+    {
+      "id": "sql-rami",
+      "detail": "الأساس: التصميم والـ SQL",
+      "title": "كورس م. رامي (ITI)"
+    },
+    {
+      "id": "sql-desouky",
+      "detail": "سماع خفيف في المواصلات",
+      "title": "الديسوقي (Database 1)"
+    }
+  ],
+  "studytime": [],
+  "targets": [],
+  "today": [],
+  "university": [],
+  "wird": [
+    {
+      "id": "item-mxhmal8zvo8p",
+      "page": 1,
+      "per": 4
+    }
+  ],
+  "wirdlog": [],
+  "js-elzero": [
+    {
+      "id": "js-001",
+      "title": "Introduction And What Is JavaScript ?",
+      "detail": "الحلقة 1 · 9:01",
+      "video": "https://www.youtube.com/watch?v=GM6dQBmc-Xg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=1",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-002",
+      "title": "How To Study The Course ?",
+      "detail": "الحلقة 2 · 7:26",
+      "video": "https://www.youtube.com/watch?v=MAauLwSHO6Y&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=2",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-003",
+      "title": "Setting Up Environment And Tools",
+      "detail": "الحلقة 3 · 6:29",
+      "video": "https://www.youtube.com/watch?v=5wAtDN_CLgI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=3",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-004",
+      "title": "Work With Chrome Developer Tools",
+      "detail": "الحلقة 4 · 5:34",
+      "video": "https://www.youtube.com/watch?v=ig_1bvufUPo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=4",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-005",
+      "title": "Where To Put The Code",
+      "detail": "الحلقة 5 · 4:45",
+      "video": "https://www.youtube.com/watch?v=XQCG-zf71Mk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=5",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-006",
+      "title": "Comments And Bad Practices",
+      "detail": "الحلقة 6 · 4:27",
+      "video": "https://www.youtube.com/watch?v=x6kJMXxqmNo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=6",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-007",
+      "title": "Output To Screen",
+      "detail": "الحلقة 7 · 6:32",
+      "video": "https://www.youtube.com/watch?v=FYRypqj4Epw&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=7",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-008",
+      "title": "Console Methods And Styling And WebAPI",
+      "detail": "الحلقة 8 · 6:19",
+      "video": "https://www.youtube.com/watch?v=g0SBnmqOvgQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=8",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-009",
+      "title": "What Is ECMAScript ?",
+      "detail": "الحلقة 9 · 6:41",
+      "video": "https://www.youtube.com/watch?v=6RLo08fmGXg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=9",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-010",
+      "title": "Data Types And Typeof Operator",
+      "detail": "الحلقة 10 · 10:13",
+      "video": "https://www.youtube.com/watch?v=WaMYDuohE1A&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=10",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-011",
+      "title": "Variables Introduction",
+      "detail": "الحلقة 11 · 6:31",
+      "video": "https://www.youtube.com/watch?v=NgLgguhL2to&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=11",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-012",
+      "title": "Identifiers Name Conventions And Rules",
+      "detail": "الحلقة 12 · 4:09",
+      "video": "https://www.youtube.com/watch?v=8ADaKFTeB3M&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=12",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-013",
+      "title": "Var, Let, Const Compare",
+      "detail": "الحلقة 13 · 7:18",
+      "video": "https://www.youtube.com/watch?v=gyWwPypW4OU&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=13",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-014",
+      "title": "String Syntax And Character Escape Sequences",
+      "detail": "الحلقة 14 · 7:34",
+      "video": "https://www.youtube.com/watch?v=TzWla9f9VCY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=14",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-015",
+      "title": "Concatenation",
+      "detail": "الحلقة 15 · 2:53",
+      "video": "https://www.youtube.com/watch?v=ikK5I2gcrag&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=15",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-016",
+      "title": "Template Literals Template Strings",
+      "detail": "الحلقة 16 · 8:16",
+      "video": "https://www.youtube.com/watch?v=8KjqKNlvVXk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=16",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-017",
+      "title": "Variable And Concatenation Challenge",
+      "detail": "الحلقة 17 · 3:02",
+      "video": "https://www.youtube.com/watch?v=rzmKwzHaETI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=17",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-018",
+      "title": "Arithmetic Operators",
+      "detail": "الحلقة 18 · 8:30",
+      "video": "https://www.youtube.com/watch?v=jhy86kqiSsk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=18",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-019",
+      "title": "Unary Plus And Negation Operators",
+      "detail": "الحلقة 19 · 5:24",
+      "video": "https://www.youtube.com/watch?v=liNl80DgHr8&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=19",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-020",
+      "title": "Type Coercion",
+      "detail": "الحلقة 20 · 5:57",
+      "video": "https://www.youtube.com/watch?v=YFUVqq68sZU&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=20",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-021",
+      "title": "Assignment Operators",
+      "detail": "الحلقة 21 · 3:15",
+      "video": "https://www.youtube.com/watch?v=n2BSsnzPr5c&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=21",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-022",
+      "title": "Operators Challenges",
+      "detail": "الحلقة 22 · 3:26",
+      "video": "https://www.youtube.com/watch?v=yCogS7sHyxk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=22",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-023",
+      "title": "Number",
+      "detail": "الحلقة 23 · 7:15",
+      "video": "https://www.youtube.com/watch?v=7dMp1Iwtf24&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=23",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-024",
+      "title": "Number Methods",
+      "detail": "الحلقة 24 · 8:19",
+      "video": "https://www.youtube.com/watch?v=ECs2mCrS8Sc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=24",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-025",
+      "title": "Math Object",
+      "detail": "الحلقة 25 · 5:01",
+      "video": "https://www.youtube.com/watch?v=xBNM5Zbnh8Q&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=25",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-026",
+      "title": "Number Challenge",
+      "detail": "الحلقة 26 · 2:27",
+      "video": "https://www.youtube.com/watch?v=bu9_Wx-vO44&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=26",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-027",
+      "title": "String Methods Part 1",
+      "detail": "الحلقة 27 · 8:29",
+      "video": "https://www.youtube.com/watch?v=GtmsTGAq64s&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=27",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-028",
+      "title": "String Methods Part 2",
+      "detail": "الحلقة 28 · 12:39",
+      "video": "https://www.youtube.com/watch?v=3h2FBrcNOMQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=28",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-029",
+      "title": "String Methods Part 3",
+      "detail": "الحلقة 29 · 12:58",
+      "video": "https://www.youtube.com/watch?v=_vg-kxWEubk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=29",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-030",
+      "title": "String Challenge",
+      "detail": "الحلقة 30 · 2:51",
+      "video": "https://www.youtube.com/watch?v=-m-XctesrVM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=30",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-031",
+      "title": "Comparison Operators",
+      "detail": "الحلقة 31 · 6:35",
+      "video": "https://www.youtube.com/watch?v=YmgGtaCDP9Q&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=31",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-032",
+      "title": "Logical Operators",
+      "detail": "الحلقة 32 · 4:45",
+      "video": "https://www.youtube.com/watch?v=SR3wFWdsEaM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=32",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-033",
+      "title": "If Conditions",
+      "detail": "الحلقة 33 · 8:51",
+      "video": "https://www.youtube.com/watch?v=rUa4NQQn7Zc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=33",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-034",
+      "title": "Nested If Condition",
+      "detail": "الحلقة 34 · 5:14",
+      "video": "https://www.youtube.com/watch?v=Innbt6DX64A&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=34",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-035",
+      "title": "Conditional Ternary Operator",
+      "detail": "الحلقة 35 · 7:17",
+      "video": "https://www.youtube.com/watch?v=zfBgIOaDBOM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=35",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-036",
+      "title": "Nullish Coalescing Operator And Logical Or",
+      "detail": "الحلقة 36 · 4:36",
+      "video": "https://www.youtube.com/watch?v=-VU6Gumxs4k&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=36",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-037",
+      "title": "If Condition Challenge",
+      "detail": "الحلقة 37 · 2:48",
+      "video": "https://www.youtube.com/watch?v=qQ8AOc69GEI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=37",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-038",
+      "title": "Switch Statement",
+      "detail": "الحلقة 38 · 6:05",
+      "video": "https://www.youtube.com/watch?v=1-5bIDFybDk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=38",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-039",
+      "title": "Switch And If Condition Challenge",
+      "detail": "الحلقة 39 · 3:30",
+      "video": "https://www.youtube.com/watch?v=UYOmHW-5vwQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=39",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-040",
+      "title": "Array Big Introduction",
+      "detail": "الحلقة 40 · 8:10",
+      "video": "https://www.youtube.com/watch?v=MLVJhya1CV0&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=40",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-041",
+      "title": "Using Length With Array",
+      "detail": "الحلقة 41 · 5:45",
+      "video": "https://www.youtube.com/watch?v=COMiJl7l6kw&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=41",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-042",
+      "title": "Add And Remove From Array",
+      "detail": "الحلقة 42 · 5:21",
+      "video": "https://www.youtube.com/watch?v=VvPxe6qj5XY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=42",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-043",
+      "title": "Searching Array",
+      "detail": "الحلقة 43 · 5:38",
+      "video": "https://www.youtube.com/watch?v=ss75DBXkZ4Y&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=43",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-044",
+      "title": "Sorting Arrays",
+      "detail": "الحلقة 44 · 3:16",
+      "video": "https://www.youtube.com/watch?v=1hOTVQKYtNY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=44",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-045",
+      "title": "Slicing Array",
+      "detail": "الحلقة 45 · 7:16",
+      "video": "https://www.youtube.com/watch?v=MLcZ-12YW0U&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=45",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-046",
+      "title": "Joining Arrays",
+      "detail": "الحلقة 46 · 3:43",
+      "video": "https://www.youtube.com/watch?v=gDgw2sobpdU&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=46",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-047",
+      "title": "Array Challenge",
+      "detail": "الحلقة 47 · 2:14",
+      "video": "https://www.youtube.com/watch?v=YSxfPXLfSQM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=47",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-048",
+      "title": "Loop - For And Concept Of Loop",
+      "detail": "الحلقة 48 · 8:07",
+      "video": "https://www.youtube.com/watch?v=NnR4sYnnBoI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=48",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-049",
+      "title": "Looping On Sequences",
+      "detail": "الحلقة 49 · 8:13",
+      "video": "https://www.youtube.com/watch?v=cgr2f_wmxmY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=49",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-050",
+      "title": "Nested Loops And Trainings",
+      "detail": "الحلقة 50 · 4:35",
+      "video": "https://www.youtube.com/watch?v=xPAk_2sed_M&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=50",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-051",
+      "title": "Loop Control - Break, Continue, Label",
+      "detail": "الحلقة 51 · 7:14",
+      "video": "https://www.youtube.com/watch?v=Z3fF7MrBPXc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=51",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-052",
+      "title": "Loop - For Advanced Example",
+      "detail": "الحلقة 52 · 4:39",
+      "video": "https://www.youtube.com/watch?v=2bK3u5qbzik&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=52",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-053",
+      "title": "Practice - Add Products To Page",
+      "detail": "الحلقة 53 · 6:56",
+      "video": "https://www.youtube.com/watch?v=5kD2LeFKPzE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=53",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-054",
+      "title": "Loop - While",
+      "detail": "الحلقة 54 · 5:03",
+      "video": "https://www.youtube.com/watch?v=CkTIcjLufCE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=54",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-055",
+      "title": "Loop - Do While",
+      "detail": "الحلقة 55 · 3:32",
+      "video": "https://www.youtube.com/watch?v=STs3tI1kDzM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=55",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-056",
+      "title": "Loop - Challenge",
+      "detail": "الحلقة 56 · 3:31",
+      "video": "https://www.youtube.com/watch?v=Db2QlMCFOIY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=56",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-057",
+      "title": "Function Intro And Basic Usage",
+      "detail": "الحلقة 57 · 8:14",
+      "video": "https://www.youtube.com/watch?v=wJ7hjluDQHI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=57",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-058",
+      "title": "Function Advanced Examples",
+      "detail": "الحلقة 58 · 6:22",
+      "video": "https://www.youtube.com/watch?v=zIy3YMFhy-o&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=58",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-059",
+      "title": "Function Return And Use Cases",
+      "detail": "الحلقة 59 · 7:22",
+      "video": "https://www.youtube.com/watch?v=QuO3APKjP7o&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=59",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-060",
+      "title": "Function Default Parameters",
+      "detail": "الحلقة 60 · 4:42",
+      "video": "https://www.youtube.com/watch?v=J_2BRSluV7U&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=60",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-061",
+      "title": "Function Rest Parameters",
+      "detail": "الحلقة 61 · 7:04",
+      "video": "https://www.youtube.com/watch?v=XTZVhG90lM0&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=61",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-062",
+      "title": "Function Ultimate Practice",
+      "detail": "الحلقة 62 · 11:39",
+      "video": "https://www.youtube.com/watch?v=fx7IxbfDEFY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=62",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-063",
+      "title": "Random Arguments Function Challenge",
+      "detail": "الحلقة 63 · 3:21",
+      "video": "https://www.youtube.com/watch?v=rLbr9bPrNcg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=63",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-064",
+      "title": "Anonymous Function And Practice",
+      "detail": "الحلقة 64 · 8:44",
+      "video": "https://www.youtube.com/watch?v=p2tjvCWSAfE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=64",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-065",
+      "title": "Return Nested Function",
+      "detail": "الحلقة 65 · 6:34",
+      "video": "https://www.youtube.com/watch?v=N2skhUPDWjw&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=65",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-066",
+      "title": "Arrow Function Syntax",
+      "detail": "الحلقة 66 · 6:12",
+      "video": "https://www.youtube.com/watch?v=UdCzA_upIbw&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=66",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-067",
+      "title": "Scope - Global And Local",
+      "detail": "الحلقة 67 · 6:10",
+      "video": "https://www.youtube.com/watch?v=y1J61Ho_e4g&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=67",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-068",
+      "title": "Scope - Block",
+      "detail": "الحلقة 68 · 4:54",
+      "video": "https://www.youtube.com/watch?v=MPJSE3lNkD4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=68",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-069",
+      "title": "Scope - Lexical (Static)",
+      "detail": "الحلقة 69 · 5:17",
+      "video": "https://www.youtube.com/watch?v=mM8U1qOq2hg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=69",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-070",
+      "title": "Arrow Function Challenge",
+      "detail": "الحلقة 70 · 2:48",
+      "video": "https://www.youtube.com/watch?v=JHOaa3dmMSU&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=70",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-071",
+      "title": "Higher Order Functions - Map",
+      "detail": "الحلقة 71 · 8:46",
+      "video": "https://www.youtube.com/watch?v=hTUsHXxEvHc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=71",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-072",
+      "title": "Higher Order Functions - Map Practice",
+      "detail": "الحلقة 72 · 8:53",
+      "video": "https://www.youtube.com/watch?v=T3rJ5JMxvgE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=72",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-073",
+      "title": "Higher Order Functions - Filter",
+      "detail": "الحلقة 73 · 6:44",
+      "video": "https://www.youtube.com/watch?v=Np6AzHRR38s&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=73",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-074",
+      "title": "Higher Order Functions - Filter Practice",
+      "detail": "الحلقة 74 · 5:36",
+      "video": "https://www.youtube.com/watch?v=-7UzTnJeUL8&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=74",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-075",
+      "title": "Higher Order Functions - Reduce",
+      "detail": "الحلقة 75 · 7:39",
+      "video": "https://www.youtube.com/watch?v=F2dIgixMePE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=75",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-076",
+      "title": "Higher Order Functions - Reduce Practice",
+      "detail": "الحلقة 76 · 5:47",
+      "video": "https://www.youtube.com/watch?v=EvZdtTz4KAs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=76",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-077",
+      "title": "Higher Order Functions - ForEach And Practice",
+      "detail": "الحلقة 77 · 12:02",
+      "video": "https://www.youtube.com/watch?v=O1Fq0xZThAg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=77",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-078",
+      "title": "Higher Order Functions - Challenge",
+      "detail": "الحلقة 78 · 2:23",
+      "video": "https://www.youtube.com/watch?v=Wn-JbwQLAlA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=78",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-079",
+      "title": "Object - Introduction",
+      "detail": "الحلقة 79 · 7:44",
+      "video": "https://www.youtube.com/watch?v=9dkSSPWu_qY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=79",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-080",
+      "title": "Dot Notation vs Bracket Notation",
+      "detail": "الحلقة 80 · 6:23",
+      "video": "https://www.youtube.com/watch?v=C9AWlPyd9lo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=80",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-081",
+      "title": "Nested Object And Advanced Trainings",
+      "detail": "الحلقة 81 · 8:43",
+      "video": "https://www.youtube.com/watch?v=PbWkJcPrA1g&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=81",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-082",
+      "title": "Create Object With New Keyword",
+      "detail": "الحلقة 82 · 4:25",
+      "video": "https://www.youtube.com/watch?v=OIu_q4Ekg3w&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=82",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-083",
+      "title": "This Keyword",
+      "detail": "الحلقة 83 · 5:31",
+      "video": "https://www.youtube.com/watch?v=XnK3JYPtAJI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=83",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-084",
+      "title": "Create Object With Create Method",
+      "detail": "الحلقة 84 · 6:36",
+      "video": "https://www.youtube.com/watch?v=pCT0ukMWqcQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=84",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-085",
+      "title": "Create Object With Assign Method",
+      "detail": "الحلقة 85 · 4:22",
+      "video": "https://www.youtube.com/watch?v=3DCEt5quosE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=85",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-086",
+      "title": "What Is DOM And Select Elements",
+      "detail": "الحلقة 86 · 11:37",
+      "video": "https://www.youtube.com/watch?v=AOabnOI4vOQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=86",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-087",
+      "title": "Get Set Elements Content And Attributes",
+      "detail": "الحلقة 87 · 9:44",
+      "video": "https://www.youtube.com/watch?v=9j9XvUnWndI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=87",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-088",
+      "title": "Check Attributes And Examples",
+      "detail": "الحلقة 88 · 7:40",
+      "video": "https://www.youtube.com/watch?v=H6KTmUWx9A0&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=88",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-089",
+      "title": "Create And Append Elements",
+      "detail": "الحلقة 89 · 7:16",
+      "video": "https://www.youtube.com/watch?v=JNCu3XIjluk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=89",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-090",
+      "title": "Product With Title And Description Practice",
+      "detail": "الحلقة 90 · 5:58",
+      "video": "https://www.youtube.com/watch?v=QQ6g0Yryh_s&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=90",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-091",
+      "title": "Deal With Children's",
+      "detail": "الحلقة 91 · 5:23",
+      "video": "https://www.youtube.com/watch?v=DA3zF8Pm9Tc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=91",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-092",
+      "title": "DOM Events",
+      "detail": "الحلقة 92 · 8:59",
+      "video": "https://www.youtube.com/watch?v=BFd05UsHP48&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=92",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-093",
+      "title": "Validate Form And Prevent Default",
+      "detail": "الحلقة 93 · 10:06",
+      "video": "https://www.youtube.com/watch?v=Iq0K54HzdGs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=93",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-094",
+      "title": "Event Simulation - Click Focus Blur",
+      "detail": "الحلقة 94 · 4:40",
+      "video": "https://www.youtube.com/watch?v=XY7GjH0DwYM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=94",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-095",
+      "title": "Class List Object And Methods",
+      "detail": "الحلقة 95 · 5:49",
+      "video": "https://www.youtube.com/watch?v=ShSLbgFu4gg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=95",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-096",
+      "title": "CSS Styling And Stylesheets",
+      "detail": "الحلقة 96 · 6:53",
+      "video": "https://www.youtube.com/watch?v=GELiBxWNdmo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=96",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-097",
+      "title": "Before, After, Prepend, Append, Remove",
+      "detail": "الحلقة 97 · 4:45",
+      "video": "https://www.youtube.com/watch?v=5dTV-28Z868&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=97",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-098",
+      "title": "DOM Traversing",
+      "detail": "الحلقة 98 · 5:06",
+      "video": "https://www.youtube.com/watch?v=oTvOBJO5KHQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=98",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-099",
+      "title": "DOM Cloning",
+      "detail": "الحلقة 99 · 3:57",
+      "video": "https://www.youtube.com/watch?v=b3YxfLUzaFc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=99",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-100",
+      "title": "AddEventListener",
+      "detail": "الحلقة 100 · 9:38",
+      "video": "https://www.youtube.com/watch?v=OsrT0kxQCvA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=100",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-101",
+      "title": "DOM Challenge",
+      "detail": "الحلقة 101 · 3:35",
+      "video": "https://www.youtube.com/watch?v=mGhGjzIKEqk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=101",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-102",
+      "title": "What Is BOM?",
+      "detail": "الحلقة 102 · 4:24",
+      "video": "https://www.youtube.com/watch?v=KxhIRUjcdxQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=102",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-103",
+      "title": "Alert, Confirm, Prompt",
+      "detail": "الحلقة 103 · 9:12",
+      "video": "https://www.youtube.com/watch?v=bRvu4_3uubQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=103",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-104",
+      "title": "setTimeout and clearTimeout",
+      "detail": "الحلقة 104 · 7:07",
+      "video": "https://www.youtube.com/watch?v=vwERdirszK4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=104",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-105",
+      "title": "setInterval and clearInterval",
+      "detail": "الحلقة 105 · 4:35",
+      "video": "https://www.youtube.com/watch?v=-4tIbTx55nQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=105",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-106",
+      "title": "Window Location Object",
+      "detail": "الحلقة 106 · 12:24",
+      "video": "https://www.youtube.com/watch?v=6UZIhbPEUGg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=106",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-107",
+      "title": "Window Open And Close",
+      "detail": "الحلقة 107 · 6:07",
+      "video": "https://www.youtube.com/watch?v=M7LO4aTXW_I&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=107",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-108",
+      "title": "Window History Object",
+      "detail": "الحلقة 108 · 3:41",
+      "video": "https://www.youtube.com/watch?v=UhQ0RIdCB3M&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=108",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-109",
+      "title": "Scroll, ScrollTo, ScrollBy, Focus, Print, Stop",
+      "detail": "الحلقة 109 · 8:01",
+      "video": "https://www.youtube.com/watch?v=kJslAJD39Nk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=109",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-110",
+      "title": "Scroll To Top Using Y Practice",
+      "detail": "الحلقة 110 · 5:55",
+      "video": "https://www.youtube.com/watch?v=TkAgnDT3ZjM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=110",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-111",
+      "title": "Local Storage",
+      "detail": "الحلقة 111 · 9:49",
+      "video": "https://www.youtube.com/watch?v=n64yffJXsHY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=111",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-112",
+      "title": "Local Storage Color Application Practice",
+      "detail": "الحلقة 112 · 10:10",
+      "video": "https://www.youtube.com/watch?v=QsGN8B8g8QE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=112",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-113",
+      "title": "Session Storage And Use Cases",
+      "detail": "الحلقة 113 · 6:56",
+      "video": "https://www.youtube.com/watch?v=lT-hZqsKfu4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=113",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-114",
+      "title": "BOM Challenge",
+      "detail": "الحلقة 114 · 2:44",
+      "video": "https://www.youtube.com/watch?v=LzKt8GaoFMs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=114",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-115",
+      "title": "Destructuring Arrays Part 1",
+      "detail": "الحلقة 115 · 6:23",
+      "video": "https://www.youtube.com/watch?v=tR6VARwdmzA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=115",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-116",
+      "title": "Destructuring Arrays Part 2",
+      "detail": "الحلقة 116 · 4:29",
+      "video": "https://www.youtube.com/watch?v=cv3LaTelG3I&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=116",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-117",
+      "title": "Destructuring Arrays Part 3 - Swap Variables",
+      "detail": "الحلقة 117 · 3:43",
+      "video": "https://www.youtube.com/watch?v=NnTQs7dYVf0&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=117",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-118",
+      "title": "Destructuring Objects Part 1",
+      "detail": "الحلقة 118 · 5:09",
+      "video": "https://www.youtube.com/watch?v=4_McBh1NcAk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=118",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-119",
+      "title": "Destructuring Objects Part 2",
+      "detail": "الحلقة 119 · 6:01",
+      "video": "https://www.youtube.com/watch?v=zq-ErjysJ84&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=119",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-120",
+      "title": "Destructuring Function Parameters",
+      "detail": "الحلقة 120 · 3:08",
+      "video": "https://www.youtube.com/watch?v=2WtdhvOkgcs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=120",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-121",
+      "title": "Destructuring Mixed Content",
+      "detail": "الحلقة 121 · 4:17",
+      "video": "https://www.youtube.com/watch?v=I6mI4GW6Du4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=121",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-122",
+      "title": "Destructuring Challenge",
+      "detail": "الحلقة 122 · 2:49",
+      "video": "https://www.youtube.com/watch?v=n21fO9TER7c&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=122",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-123",
+      "title": "Set Data Types And Methods",
+      "detail": "الحلقة 123 · 8:40",
+      "video": "https://www.youtube.com/watch?v=lsirOGbdWYA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=123",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-124",
+      "title": "Set vs WeakSet And Garbage Collector",
+      "detail": "الحلقة 124 · 10:57",
+      "video": "https://www.youtube.com/watch?v=umjMxxzvYsI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=124",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-125",
+      "title": "Map Data Type Vs Object",
+      "detail": "الحلقة 125 · 10:15",
+      "video": "https://www.youtube.com/watch?v=VN8btoo2DII&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=125",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-126",
+      "title": "Map Methods",
+      "detail": "الحلقة 126 · 5:33",
+      "video": "https://www.youtube.com/watch?v=xLfjINocEok&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=126",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-127",
+      "title": "Map Vs WeakMap",
+      "detail": "الحلقة 127 · 6:52",
+      "video": "https://www.youtube.com/watch?v=kA3Xjh3WQlA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=127",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-128",
+      "title": "Array.from Method",
+      "detail": "الحلقة 128 · 7:28",
+      "video": "https://www.youtube.com/watch?v=gaesHQz41oc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=128",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-129",
+      "title": "Array.copyWithin Method",
+      "detail": "الحلقة 129 · 8:13",
+      "video": "https://www.youtube.com/watch?v=M5aiQTPJQ10&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=129",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-130",
+      "title": "Array.some Method",
+      "detail": "الحلقة 130 · 9:40",
+      "video": "https://www.youtube.com/watch?v=nrmA_yGlG0g&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=130",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-131",
+      "title": "Array.every Method",
+      "detail": "الحلقة 131 · 4:38",
+      "video": "https://www.youtube.com/watch?v=A-Tb2nY1Kfo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=131",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-132",
+      "title": "Spread Syntax And Use Cases",
+      "detail": "الحلقة 132 · 7:33",
+      "video": "https://www.youtube.com/watch?v=D9UdBHoAOzg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=132",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-133",
+      "title": "Map And Set Challenge",
+      "detail": "الحلقة 133 · 3:37",
+      "video": "https://www.youtube.com/watch?v=SuxyO5je5XY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=133",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-134",
+      "title": "Intro And What Is Regular Expression",
+      "detail": "الحلقة 134 · 8:26",
+      "video": "https://www.youtube.com/watch?v=V-8vs_teVlo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=134",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-135",
+      "title": "Regular Expressions - Modifiers",
+      "detail": "الحلقة 135 · 5:20",
+      "video": "https://www.youtube.com/watch?v=c5ZyMM0CKzk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=135",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-136",
+      "title": "Regular Expressions - Ranges Part 1",
+      "detail": "الحلقة 136 · 10:19",
+      "video": "https://www.youtube.com/watch?v=HcVBlbDHbFA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=136",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-137",
+      "title": "Regular Expressions - Ranges Part 2",
+      "detail": "الحلقة 137 · 6:16",
+      "video": "https://www.youtube.com/watch?v=3f30hJMi4jI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=137",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-138",
+      "title": "Regular Expressions - Character Classes Part 1",
+      "detail": "الحلقة 138 · 6:26",
+      "video": "https://www.youtube.com/watch?v=gYB66iXxKlM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=138",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-139",
+      "title": "Regular Expressions - Character Classes Part 2",
+      "detail": "الحلقة 139 · 5:42",
+      "video": "https://www.youtube.com/watch?v=jrg1p3Xv6E0&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=139",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-140",
+      "title": "Regular Expressions - Quantifiers Part 1",
+      "detail": "الحلقة 140 · 9:07",
+      "video": "https://www.youtube.com/watch?v=n_E9It_E2eo&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=140",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-141",
+      "title": "Regular Expressions - Quantifiers Part 2",
+      "detail": "الحلقة 141 · 2:43",
+      "video": "https://www.youtube.com/watch?v=f1DBhT9YKvI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=141",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-142",
+      "title": "Regular Expressions - Quantifiers Part 3",
+      "detail": "الحلقة 142 · 5:16",
+      "video": "https://www.youtube.com/watch?v=k0JeghEiRBg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=142",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-143",
+      "title": "Regular Expressions - Replace With Pattern",
+      "detail": "الحلقة 143 · 3:23",
+      "video": "https://www.youtube.com/watch?v=08ny8Udc4Ug&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=143",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-144",
+      "title": "Regular Expressions - Form Validation",
+      "detail": "الحلقة 144 · 4:48",
+      "video": "https://www.youtube.com/watch?v=tFtDqOzD1g0&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=144",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-145",
+      "title": "Test Your Regular Expressions And Discussions",
+      "detail": "الحلقة 145 · 4:07",
+      "video": "https://www.youtube.com/watch?v=aTBNZ3jKHpA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=145",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-146",
+      "title": "Regular Expressions - Challenge",
+      "detail": "الحلقة 146 · 2:08",
+      "video": "https://www.youtube.com/watch?v=_n_oiZRqH_k&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=146",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-147",
+      "title": "OOP Introduction",
+      "detail": "الحلقة 147 · 6:59",
+      "video": "https://www.youtube.com/watch?v=uv5OULDiCXg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=147",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-148",
+      "title": "Constructor Function Introduction",
+      "detail": "الحلقة 148 · 8:23",
+      "video": "https://www.youtube.com/watch?v=_zBImgVB3Pk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=148",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-149",
+      "title": "Constructor Function New Syntax",
+      "detail": "الحلقة 149 · 4:07",
+      "video": "https://www.youtube.com/watch?v=QvE2IJxF2H4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=149",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-150",
+      "title": "Deal With Properties And Methods",
+      "detail": "الحلقة 150 · 5:07",
+      "video": "https://www.youtube.com/watch?v=tMvXS98_KgI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=150",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-151",
+      "title": "Update Properties And Built In Constructors",
+      "detail": "الحلقة 151 · 5:25",
+      "video": "https://www.youtube.com/watch?v=vBqlMWCejSA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=151",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-152",
+      "title": "Class Static Properties And Methods",
+      "detail": "الحلقة 152 · 4:59",
+      "video": "https://www.youtube.com/watch?v=xFCh7Whz5gw&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=152",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-153",
+      "title": "Class Inheritance",
+      "detail": "الحلقة 153 · 7:29",
+      "video": "https://www.youtube.com/watch?v=Rhjht0ATx-4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=153",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-154",
+      "title": "Class Encapsulation",
+      "detail": "الحلقة 154 · 7:44",
+      "video": "https://www.youtube.com/watch?v=EPp4KTSpVFY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=154",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-155",
+      "title": "Prototype Introduction",
+      "detail": "الحلقة 155 · 3:18",
+      "video": "https://www.youtube.com/watch?v=iKEunMHFmVc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=155",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-156",
+      "title": "Add To Prototype Chain And Extend Constructors Features",
+      "detail": "الحلقة 156 · 7:10",
+      "video": "https://www.youtube.com/watch?v=boUkOH37_tM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=156",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-157",
+      "title": "Object Meta Data And Descriptor Part 1",
+      "detail": "الحلقة 157 · 6:18",
+      "video": "https://www.youtube.com/watch?v=Fn33wjewamg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=157",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-158",
+      "title": "Object Meta Data And Descriptor Part 2",
+      "detail": "الحلقة 158 · 2:43",
+      "video": "https://www.youtube.com/watch?v=IMy3si0WJkE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=158",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-159",
+      "title": "Date And Time Introduction",
+      "detail": "الحلقة 159 · 7:27",
+      "video": "https://www.youtube.com/watch?v=G5Ql9pQFxJA&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=159",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-160",
+      "title": "Get Date And Time",
+      "detail": "الحلقة 160 · 5:40",
+      "video": "https://www.youtube.com/watch?v=lljWW6UEEhI&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=160",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-161",
+      "title": "Set Date And Time",
+      "detail": "الحلقة 161 · 6:31",
+      "video": "https://www.youtube.com/watch?v=rahCIVgxc50&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=161",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-162",
+      "title": "Formatting Date And Time",
+      "detail": "الحلقة 162 · 5:22",
+      "video": "https://www.youtube.com/watch?v=N4aYazqnvYQ&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=162",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-163",
+      "title": "Tracking Operations Time",
+      "detail": "الحلقة 163 · 3:36",
+      "video": "https://www.youtube.com/watch?v=YhOuTEAImyk&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=163",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-164",
+      "title": "Generator Function Introduction",
+      "detail": "الحلقة 164 · 7:00",
+      "video": "https://www.youtube.com/watch?v=6t4YL6aa2XU&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=164",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-165",
+      "title": "Delegate Generator Function",
+      "detail": "الحلقة 165 · 3:43",
+      "video": "https://www.youtube.com/watch?v=lYb4pnr1nYM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=165",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-166",
+      "title": "Generate Infinite Numbers",
+      "detail": "الحلقة 166 · 3:08",
+      "video": "https://www.youtube.com/watch?v=zjANdEj6QSs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=166",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-167",
+      "title": "Modules Import And Export",
+      "detail": "الحلقة 167 · 4:25",
+      "video": "https://www.youtube.com/watch?v=3NZEb3uPLtM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=167",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-168",
+      "title": "Named vs Default Export And Import All",
+      "detail": "الحلقة 168 · 4:21",
+      "video": "https://www.youtube.com/watch?v=xbW_gX9KIak&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=168",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-169",
+      "title": "What Is JSON",
+      "detail": "الحلقة 169 · 3:43",
+      "video": "https://www.youtube.com/watch?v=VA_AROETZ58&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=169",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-170",
+      "title": "JSON Syntax And Compare With JS Object",
+      "detail": "الحلقة 170 · 3:39",
+      "video": "https://www.youtube.com/watch?v=mCAe4RZSLrM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=170",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-171",
+      "title": "What Is API",
+      "detail": "الحلقة 171 · 8:35",
+      "video": "https://www.youtube.com/watch?v=J8_DaHkqw5o&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=171",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-172",
+      "title": "Parse And Stringify",
+      "detail": "الحلقة 172 · 3:56",
+      "video": "https://www.youtube.com/watch?v=Hoj5Kkn5tSU&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=172",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-173",
+      "title": "Asynchronous vs Synchronous Programming",
+      "detail": "الحلقة 173 · 6:00",
+      "video": "https://www.youtube.com/watch?v=qsncfaOUpyg&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=173",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-174",
+      "title": "Call Stack And Web API",
+      "detail": "الحلقة 174 · 6:30",
+      "video": "https://www.youtube.com/watch?v=AzBaH0wNEos&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=174",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-175",
+      "title": "Event Loop And Callback Queue",
+      "detail": "الحلقة 175 · 7:56",
+      "video": "https://www.youtube.com/watch?v=e-oSGQz7eT8&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=175",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-176",
+      "title": "What Is AJAX And Network Information",
+      "detail": "الحلقة 176 · 5:08",
+      "video": "https://www.youtube.com/watch?v=X-RkZHyzidc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=176",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-177",
+      "title": "Request And Response From Real API",
+      "detail": "الحلقة 177 · 5:44",
+      "video": "https://www.youtube.com/watch?v=-RmWQYMGeIs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=177",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-178",
+      "title": "Loop On Data",
+      "detail": "الحلقة 178 · 4:12",
+      "video": "https://www.youtube.com/watch?v=26ZkK1JcSgE&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=178",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-179",
+      "title": "Callback Hell Or Pyramid Of Doom",
+      "detail": "الحلقة 179 · 6:24",
+      "video": "https://www.youtube.com/watch?v=vZjHCcZJMi4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=179",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-180",
+      "title": "Promise Intro And Syntax",
+      "detail": "الحلقة 180 · 8:30",
+      "video": "https://www.youtube.com/watch?v=UXmqduAHxzY&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=180",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-181",
+      "title": "Promise - Then, Catch And Finally",
+      "detail": "الحلقة 181 · 9:32",
+      "video": "https://www.youtube.com/watch?v=EOysmTtZzzc&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=181",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-182",
+      "title": "Promise And XHR",
+      "detail": "الحلقة 182 · 5:09",
+      "video": "https://www.youtube.com/watch?v=QvzH9Y8dw2s&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=182",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-183",
+      "title": "Fetch API",
+      "detail": "الحلقة 183 · 5:56",
+      "video": "https://www.youtube.com/watch?v=oO0a7tQcGps&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=183",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-184",
+      "title": "Promise All And All Settled And Race",
+      "detail": "الحلقة 184 · 8:09",
+      "video": "https://www.youtube.com/watch?v=OipVzp0R7zs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=184",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-185",
+      "title": "Async And Training",
+      "detail": "الحلقة 185 · 7:28",
+      "video": "https://www.youtube.com/watch?v=PI2zuNkELTs&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=185",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-186",
+      "title": "Await And Training",
+      "detail": "الحلقة 186 · 4:58",
+      "video": "https://www.youtube.com/watch?v=5iLxtN4POts&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=186",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-187",
+      "title": "Try, Catch And Finally With Fetch",
+      "detail": "الحلقة 187 · 4:34",
+      "video": "https://www.youtube.com/watch?v=nb3Hh-gAbM4&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=187",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    },
+    {
+      "id": "js-188",
+      "title": "The End And Advices",
+      "detail": "الحلقة 188 · 3:09",
+      "video": "https://www.youtube.com/watch?v=P2M11Inc6EM&list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv&index=188",
+      "pdf": "",
+      "done": false,
+      "badge": null
+    }
+  ]
+}
