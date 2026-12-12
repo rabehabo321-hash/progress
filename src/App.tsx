@@ -3255,7 +3255,7 @@ const ROBOT_POSES: Record<string, string> = {
     '/tracks': 'tracks',
     '/study': 'study',
     '/study/marketing': 'study',
-    '/study/university': 'study',
+    '/study/university': 'university',
     '/study/data-analysis': 'study',
     '/study/programming': 'study',
     '/english': 'study',
@@ -4600,4 +4600,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-                 }
+                                          }
