@@ -952,7 +952,7 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 .rm-prayer.is-next .rm-prayer-time { color: var(--rm-ink); font-weight: 600; }
 .rm-next { flex: none; padding: 1px 5px; border-radius: 999px; background: var(--rm-mint); color: var(--rm-ink); font-size: 9px; white-space: nowrap; }
 .rm-seg { display: flex; flex: none; margin-inline-start: auto; border: 1px solid var(--rm-mist); border-radius: 9px; overflow: hidden; }
-.rm-seg-btn { min-height: 32px; padding: 0 6px; border: 0; background: var(--rm-card); color: var(--rm-slate); font-size: 11px; font-family: inherit; }
+.rm-seg-btn { min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; background: var(--rm-card); color: var(--rm-slate); font-size: 12px; font-family: inherit; }
 .rm-seg-btn + .rm-seg-btn { border-inline-start: 1px solid var(--rm-mist); }
 .rm-seg-btn.is-on.is-none { background: var(--rm-card); color: var(--rm-slate); font-weight: 500; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rm-slate) 45%, transparent); }
 .rm-seg-btn.is-on.is-home { background: var(--rm-mint); color: var(--rm-ink); font-weight: 600; }
@@ -1499,7 +1499,7 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     border-radius: 18px;
     pointer-events: none;
@@ -1673,6 +1673,25 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
        column that pushes the page content down on a narrow screen. */
     .file-nav { flex-direction: row; flex-wrap: wrap; width: auto; align-self: flex-start; gap: 8px; }
     .file-nav a { min-height: 38px; padding: 0 14px; font-size: 14px; }
+}
+
+/* A laptop used to give the scene the whole width, which blew the robot up and
+   cut its arms and legs, and pushed النهاردة under the fold. The wide screen now
+   mirrors the phone: the greeting beside a capped stage, so the whole robot
+   fits and the first cards stay in the first screen. */
+@media (min-width: 1024px) {
+    .rm-hero-full { flex-direction: row; align-items: center; justify-content: center; gap: 28px; padding: 10px 24px; }
+    .rm-hero-full .rm-hero-stage { width: auto; margin-top: 0; }
+    .rm-hero-full .rm-hero-3d { width: 370px; height: 278px; }
+    /* On a laptop the band is much wider than the still, so the still sits in
+       the same box as the scene instead of letterboxing across the band. */
+    .rm-hero-stage { position: relative; }
+    .rm-hero-poster { inset: 0; width: 100%; height: 100%; border-radius: 14px; object-fit: cover; }
+    /* Tighten the home page so the first cards sit inside a 900px laptop
+       screen instead of under the fold. */
+    .file-card:has(.rm-page.rm-home) { gap: 18px; }
+    .rm-page.rm-home { gap: 16px; }
+    .rm-page.rm-home .file-header .file-title { font-size: 38px; }
 }
 
 @media (min-width: 640px) { .rm-home-grid { grid-template-columns: 1fr 1fr; } }
@@ -1883,4 +1902,4 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 @media (min-width: 1024px) { .rm-place-lessons { gap: 22px; } }
 @media (prefers-reduced-motion: reduce) {
     .rm-collapse, .rm-collapse-chevron { transition: none; }
-}
+  }
