@@ -2663,7 +2663,7 @@ const SECTIONS = [
    runtime that needs its whole wasm build served beside it, which would cost a
    phone more than the whole rest of this page. The rig leans toward the
    pointer, floats while it rests, and drops in once when the page opens. */
-function HeroRobot({ full = false }: { full?: boolean } = {}) {
+function HeroRobot({ full = false, compact = false }: { full?: boolean; compact?: boolean } = {}) {
     const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
     const [is3d, setIs3d] = React.useState(false);
 
@@ -2703,8 +2703,8 @@ function HeroRobot({ full = false }: { full?: boolean } = {}) {
     }, []);
 
 
-    return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "")} aria-label="أهلاً">
-        <p className="rm-hero-hi" dir="ltr">Hi Rabe3</p>
+    return <section className={(is3d ? "rm-hero is-3d" : "rm-hero") + (full ? " rm-hero-full" : "") + (compact ? " rm-hero-compact" : "")} aria-label="أهلاً">
+        {full ? <p className="rm-hero-hi" dir="ltr">Hi Rabe3</p> : null}
         <div className="rm-hero-stage">
             <div className="rm-hero-3d" aria-hidden="true">
                 <canvas className="rm-hero-canvas" ref={canvasRef} />
@@ -3084,7 +3084,6 @@ function UniversityCard({ items, owner }: { items: LiveItem[]; owner: boolean })
 function UniversityPage({ owner, items }: { owner: boolean; items: LiveItem[] }) {
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <SectionNav />
         <StudyNav sticky />
         <div className="rm-spot-wrap">
             <Header title="University" fact={items.length ? `${done} من ${items.length}` : 'لسه فاضي'} intro="موادك ومحاضراتك وتسكات الجامعة." />
@@ -3165,7 +3164,6 @@ function SubjectPage({ owner, items, collection, title, intro, placeholder, empt
 }) {
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <SectionNav />
         <StudyNav sticky />
         <div className="rm-spot-wrap">
             <Header title={title} fact={items.length ? `${done} من ${items.length}` : 'لسه فاضي'} intro={intro} />
@@ -3450,8 +3448,6 @@ function DataAnalysisPage({ excel, quiz, answers, owner }: {
     }, [quiz]);
 
     return <>
-        <SectionNav />
-        <StudyNav />
         <div className="rm-spot-wrap">
             <Header title="Data Analysis" fact="5 أماكن" intro="خمس أماكن، وكل مكان له كورساته لوحده." />
             <SectionMark name="chart-line" color="#4B7BB5" className="rm-fig-spot" />
@@ -3699,7 +3695,6 @@ function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }
 function ProgrammingPage({ owner, items, jsItems }: { owner: boolean; items: LiveItem[]; jsItems: LiveItem[] }) {
     const done = items.filter((item) => item.done === true).length;
     return <>
-        <SectionNav />
         <StudyNav sticky />
         <div className="rm-spot-wrap">
             <Header title="Programming" fact={items.length ? `${done} من ${items.length}` : 'لسه فاضي'} intro="البرمجة: الكورسات والتمارين، وكورس الجافاسكريبت كامل." />
@@ -3889,14 +3884,8 @@ function Dashboard() {
                 <span className="rm-name-lat" lang="en">Rabea Mahmoud</span>
             </span>
         </div>
-        {atHome ? <HeroRobot full /> : null}
+        <HeroRobot full={atHome} compact={!atHome} />
         <div className="rm-dedication">اللهم صلِّ وسلم وبارك على سيدنا محمد</div>
-        {atHome ? null : <nav className="file-nav" aria-label="الصفحات">
-            <NavLink to="/today">النهاردة</NavLink>
-            <NavLink to="/tracks">مساراتي</NavLink>
-            <NavLink to="/study">Study</NavLink>
-            <NavLink to="/points">نقطي</NavLink>
-        </nav>}
         <Routes>
             <Route path="/" element={<Page key="home" className="rm-home"><HomePage /></Page>} />
             <Route path="/today" element={<Page key="today" className="rm-today"><TodayPage today={today} streak={streak} owner={owner} total={total} gym={gym} sessions={sessions} cells={cells} prayerlog={prayerlog} journal={journal} allLessons={allLessons} points={ledger} perDay={ledger.perDay} excel={excel} english={english} studytime={studytime} queue={queue} planLessons={planLessons} /></Page>} />
