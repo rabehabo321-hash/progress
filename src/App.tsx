@@ -461,7 +461,6 @@ const ENGLISH_UI: Record<string, string> = {
   "أيام ورا بعض": "Consecutive days",
   "نقط النهاردة:": "Today's points:",
   "النقط محسوبة من العلامات نفسها: بتزيد لما تعلّم وبتنقص لو شلت العلامة. جدول القيم في كود الصفحة.": "Points are based on the items you mark done. Unchecking an item removes its points.",
-  "اللهم صلِّ وسلم وبارك على سيدنا محمد": "May Allah bless our Prophet Muhammad and grant him peace.",
   "ضيف كورس أو موضوع": "Add a course or topic",
   "ضيف أول كورس أو موضوع في التسويق، وتعلّم عليه لما تخلصه.": "Add your first marketing course or topic, then mark it when you're done.",
   "الصفحة بتحفظ عملك لوحدها. اتراجعت في 10 ديسمبر 2026.": "The page saves your work automatically. Last reviewed December 10, 2026."
@@ -2646,12 +2645,12 @@ function WirdPageView({ page }: { page: number }) {
                 ? `${surahName(range.s)} ${arabicNumber(range.from)}`
                 : `${surahName(range.s)} ${arabicNumber(range.from)}–${arabicNumber(range.to)}`).join(' · ')}</span>
         </div>
-        <div className="rm-wird-text" lang="ar" dir="rtl">
+        <div className="rm-wird-text" lang="ar" dir="rtl" translate="no">
             {ayahs.map((ayah, index) => {
                 const start = ayah.s !== previous;
                 previous = ayah.s;
                 return <React.Fragment key={`${ayah.s}-${ayah.a}-${index}`}>
-                    {start ? <span className="rm-wird-surah">{t("سورة ${}", surahName(ayah.s))}</span> : null}
+                    {start ? <span className="rm-wird-surah">سورة {surahName(ayah.s)}</span> : null}
                     {start && ayah.b === 1 ? <span className="rm-wird-basmala">{BASMALA}</span> : null}
                     <span className="rm-wird-ayah">{ayah.t}<span className="rm-wird-mark">{arabicNumber(ayah.a)}</span></span>
                 </React.Fragment>;
@@ -2977,12 +2976,12 @@ function WeekStory({ lessons, gym, sessions, prayerlog, points, owner }: {
 function KahfText() {
     const t = useTranslator();
     let previous = 0;
-    return <div className="rm-wird-text rm-kahf-text" lang="ar" dir="rtl">
+    return <div className="rm-wird-text rm-kahf-text" lang="ar" dir="rtl" translate="no">
         {KAHF_AYAHS.map((ayah, index) => {
             const start = ayah.s !== previous;
             previous = ayah.s;
             return <React.Fragment key={`${ayah.a}-${index}`}>
-                {start ? <span className="rm-wird-surah">{t("سورة ${}", surahName(ayah.s))}</span> : null}
+                {start ? <span className="rm-wird-surah">سورة {surahName(ayah.s)}</span> : null}
                 {start && ayah.b === 1 ? <span className="rm-wird-basmala">{BASMALA}</span> : null}
                 <span className="rm-wird-ayah">{ayah.t}<span className="rm-wird-mark">{arabicNumber(ayah.a)}</span></span>
             </React.Fragment>;
@@ -3591,7 +3590,7 @@ function AdhkarCard({ items, log, owner, slot, slotKey, title, window }: { items
                 const long = dhikr.text.length > 230;
                 const isOpen = expanded[key] === true;
                 return <div className={done ? 'rm-dhikr is-done' : 'rm-dhikr'} key={key}>
-                    <p lang="ar" dir="rtl" className={long && !isOpen ? 'rm-dhikr-text is-clamped' : 'rm-dhikr-text'}>{dhikr.text}</p>
+                    <p lang="ar" dir="rtl" translate="no" className={long && !isOpen ? 'rm-dhikr-text is-clamped' : 'rm-dhikr-text'}>{dhikr.text}</p>
                     {long ? <button type="button" className="rm-dhikr-more" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !isOpen }))}>
                         {isOpen ? t("اقفل") : t("اقرأ الباقي")}
                     </button> : null}
@@ -4557,7 +4556,7 @@ function Dashboard() {
     }, []);
 
     return <LanguageContext.Provider value={{ language, toggleLanguage }}><ThemeContext.Provider value={{ dark, toggle: toggleTheme }}><style>{THEME_CSS}</style><FileCard lang={language} dir={dir}>
-        <div className="rm-dedication">{t("اللهم صلِّ وسلم وبارك على سيدنا محمد")}</div>
+        <div className="rm-dedication" lang="ar" dir="rtl" translate="no">اللهم صلِّ وسلِّم وبارك على سيدنا محمد</div>
         <div className="rm-id">
             <span className="rm-mark" aria-hidden="true">RM</span>
             <span className="rm-names">
@@ -4593,4 +4592,4 @@ function Dashboard() {
    with the drawn robot standing in until the scene is ready. */
 export function App() {
     return <Dashboard />;
-          }
+    }
