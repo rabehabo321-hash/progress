@@ -1593,7 +1593,7 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
        the feet exactly on the bottom edge and reads as a cut. The canvas sits
        a little shorter than its box, and the fade below turns its edge into
        floor shadow instead. */
-    height: 84%;
+    height: 84% !important;
     width: 100%;
     max-width: none;
 }
