@@ -860,7 +860,8 @@ body { background: var(--rm-card); font-family: var(--rm-font); color: var(--rm-
 .rm-heat-scroll:focus-visible { outline: 2px solid var(--rm-ink); outline-offset: 2px; }
 /* The year is wider than the card on every screen, so the card says so: a
    fade over the side that still hides days, plus a hint and two step buttons. */
-.rm-heat-wrap { position: relative; }
+.rm-heat { min-width: 0; }
+.rm-heat-wrap { position: relative; min-width: 0; }
 .rm-heat-wrap::before,
 .rm-heat-wrap::after { content: ""; position: absolute; top: 0; bottom: 8px; width: 26px; pointer-events: none; opacity: 0; transition: opacity 120ms linear; z-index: 1; }
 .rm-heat-wrap::before { inset-inline-start: 0; background: linear-gradient(to right, var(--rm-paper), transparent); }
@@ -1685,7 +1686,7 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
         padding: 8px 16px;
     }
     .rm-hero-full .rm-hero-stage { width: auto; margin-top: 0; }
-    .rm-hero-full .rm-hero-3d { width: 240px; height: 128px; }
+    .rm-hero-full .rm-hero-3d { width: 200px; height: 107px; }
     .rm-page.rm-home { gap: 16px; }
     .rm-page.rm-home > .file-header .file-title { font-size: 34px; }
     /* The four page links become one wrapping row of chips instead of a tall
@@ -1810,6 +1811,10 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
 /* Keep every navigation label intact on small phones. The section links
    wrap inside the one sticky bar, independently of its three fixed controls. */
 .rm-sticky-chips:has(> a) { gap: 3px 4px; }
+@media (max-width: 560px) {
+    .rm-sticky-chips > a { font-size: 11px; min-block-size: 24px; padding-inline: 4px; border-radius: 7px; }
+    .rm-sticky-chips:has(> a) { gap: 2px 3px; }
+}
 .rm-sticky-chips > a {
     display: inline-flex;
     align-items: center;
