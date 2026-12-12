@@ -537,6 +537,173 @@ function DoneRow({ collection, item, owner, openLabel = 'خلصت', doneLabel = 
     </div>;
 }
 
+/* Ticks on the JavaScript lessons. Each lesson has a finger-sized box, and
+   each week has one too: the week box turns green on its own once every lesson
+   in it is ticked, and tapping it marks (or clears) the whole week. Everything
+   is kept in this browser, keyed by the lesson's own id and the week number, so
+   it survives the list being grouped into weeks. */
+const JS_TICK_KEY = 'rm-js-done';
+const JS_WEEK_KEY = 'rm-js-week';
+
+function readStore(key: string): Record<string, boolean> {
+    try {
+        const raw = window.localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && typeof parsed === 'object' ? parsed as Record<string, boolean> : {};
+    } catch {
+        return {};
+    }
+}
+
+function writeStore(key: string, value: Record<string, boolean>) {
+    try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        /* private mode or a full store: the tick still shows for this visit */
+    }
+}
+
+function TickBox({ done, label, onToggle }: { done: boolean; label: string; onToggle: () => void }) {
+    return <button
+        type="button"
+        role="checkbox"
+        aria-checked={done}
+        aria-label={label}
+        onClick={onToggle}
+        style={{
+            order: 2,
+            flex: 'none',
+            display: 'grid',
+            placeItems: 'center',
+            width: 44,
+            height: 44,
+            padding: 0,
+            borderRadius: 12,
+            border: `1.5px solid ${done ? 'var(--rm-mint)' : 'var(--rm-mist)'}`,
+            background: done ? 'var(--rm-mint)' : 'var(--rm-card)',
+            color: done ? 'var(--rm-ink)' : 'transparent',
+            cursor: 'pointer',
+            transition: 'background 160ms ease, border-color 160ms ease'
+        }}
+    >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    </button>;
+}
+
+function LessonRow({ item, done, onToggle, children }: { item: LiveItem; done: boolean; onToggle: () => void; children?: React.ReactNode }) {
+    return <div className={done ? 'rm-row is-done' : 'rm-row'}>
+        <TickBox done={done} label={`${item.title || ''} — ${done ? 'شيل العلامة' : 'علّم إن الحلقة خلصت'}`} onToggle={onToggle} />
+        <div className="rm-row-body">
+            <span className="rm-title">{item.title}</span>
+            {item.detail ? <span className="rm-meta">{item.detail}</span> : null}
+            {children}
+        </div>
+    </div>;
+}
+
+type JsWeek = { week: number; from: number; to: number; items: LiveItem[] };
+
+/* One square per week in the box above the lessons. The boundaries are a
+   placeholder split of the 188 lessons into weeks of eight until the course's
+   own week split lands; changing JS_WEEK_SIZE (or replacing this with the real
+   ranges) keeps every tick, because ticks are keyed by lesson id. */
+const JS_WEEK_SIZE = 8;
+
+function jsWeeks(items: LiveItem[]): JsWeek[] {
+    const weeks: JsWeek[] = [];
+    for (let start = 0; start < items.length; start += JS_WEEK_SIZE) {
+        const slice = items.slice(start, start + JS_WEEK_SIZE);
+        weeks.push({
+            week: weeks.length + 1,
+            from: start + 1,
+            to: start + slice.length,
+            items: slice
+        });
+    }
+    return weeks;
+}
+
+function JsLessonList({ items }: { items: LiveItem[] }) {
+    const [ticks, setTicks] = React.useState<Record<string, boolean>>(() => {
+        const saved = readStore(JS_TICK_KEY);
+        const out: Record<string, boolean> = {};
+        items.forEach((item) => { if (item.done === true || saved[item.id] === true) out[item.id] = true; });
+        return out;
+    });
+    const [weeks, setWeeks] = React.useState<Record<string, boolean>>(() => readStore(JS_WEEK_KEY));
+    const weekList = React.useMemo(() => jsWeeks(items), [items]);
+
+    const setTick = (id: string, on: boolean) => setTicks((current) => {
+        const next = { ...current };
+        if (on) next[id] = true;
+        else delete next[id];
+        writeStore(JS_TICK_KEY, next);
+        return next;
+    });
+
+    const setWeek = (week: JsWeek, on: boolean) => {
+        setWeeks((current) => {
+            const next = { ...current };
+            if (on) next[String(week.week)] = true;
+            else delete next[String(week.week)];
+            writeStore(JS_WEEK_KEY, next);
+            return next;
+        });
+        setTicks((current) => {
+            const next = { ...current };
+            week.items.forEach((item) => {
+                if (on) next[item.id] = true;
+                else delete next[item.id];
+            });
+            writeStore(JS_TICK_KEY, next);
+            return next;
+        });
+    };
+
+    const isGreen = (week: JsWeek) => week.items.length > 0
+        && (weeks[String(week.week)] === true || week.items.every((item) => ticks[item.id] === true));
+
+    return <>
+        <div style={{ border: '1px solid var(--rm-mist)', borderRadius: 16, background: 'var(--rm-card)', padding: 12, marginBottom: 14 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {weekList.map((week) => {
+                    const green = isGreen(week);
+                    return <button
+                        key={week.week}
+                        type="button"
+                        role="checkbox"
+                        aria-checked={green}
+                        title={`الأسبوع ${week.week} · من الحلقة ${week.from} لـ ${week.to}`}
+                        aria-label={`الأسبوع ${week.week}، من الحلقة ${week.from} لـ ${week.to} — ${green ? 'خلص' : 'لسه'}`}
+                        onClick={() => setWeek(week, !green)}
+                        style={{
+                            width: 44,
+                            height: 44,
+                            padding: 0,
+                            borderRadius: 10,
+                            border: `1.5px solid ${green ? 'var(--rm-mint)' : 'var(--rm-mist)'}`,
+                            background: green ? 'var(--rm-mint)' : 'var(--rm-paper)',
+                            color: green ? 'var(--rm-ink)' : 'var(--rm-slate)',
+                            font: 'inherit',
+                            fontSize: 15,
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            transition: 'background 160ms ease, border-color 160ms ease'
+                        }}
+                    >{week.week}</button>;
+                })}
+            </div>
+        </div>
+        <div className="rm-list rm-anim">
+            {items.map((item) => <LessonRow key={item.id} item={item} done={ticks[item.id] === true} onToggle={() => setTick(item.id, ticks[item.id] !== true)}>
+                <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">الفيديو</a>
+            </LessonRow>)}
+        </div>
+    </>;
+}
+
 /* ---------- streak card ---------- */
 
 function StreakCard({ current, longest, activeToday }: { current: number; longest: number; activeToday: boolean }) {
@@ -3484,7 +3651,7 @@ function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }
             <Paragraph>
                 الكورس كامل بالترتيب، من الحلقة 1 لـ {items.length}. <TextLink href="https://www.youtube.com/playlist?list=PLDoPjvoNmBAx3kiplQR_oeDqLDBUDYwVv">افتح البلاي ليست</TextLink>
             </Paragraph>
-            <Caption>{`${items.length} حلقة · ${hours} ساعة تقريبًا. كل حلقة لها لينك، وعلامة "خلصت" بتتحفظ في المتصفح.`}</Caption>
+            <Caption>{`${items.length} حلقة · ${hours} ساعة تقريبًا. كل حلقة لها لينك، والمربع اللي جنبها بيتحفظ في المتصفح.`}</Caption>
             <button
                 type="button"
                 className="rm-collapse"
@@ -3501,11 +3668,7 @@ function JavaScriptPlace({ items, owner }: { items: LiveItem[]; owner: boolean }
         </Group>
         <div id="place-javascript-lessons" className="rm-place-lessons" hidden={!jsOpen}>
             <Group label={`من الحلقة 1 لـ ${items.length}`} heading="Elzero">
-                <div className="rm-list rm-anim">
-                    {items.map((item) => <DoneRow key={item.id} collection="js-elzero" item={item} owner={owner} pdfSlot>
-                        <a className="rm-pdf" href={String(item.video || '')} target="_blank" rel="noreferrer">الفيديو</a>
-                    </DoneRow>)}
-                </div>
+                <JsLessonList items={items} />
             </Group>
         </div>
     </>;
