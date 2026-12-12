@@ -1504,8 +1504,13 @@ a.rm-res-title { color: var(--rm-mint-deep); text-underline-offset: 2px; }
     border-radius: 18px;
     pointer-events: none;
     transition: opacity 560ms ease;
+    z-index: 0;
 }
 .rm-hero.is-3d .rm-hero-poster { opacity: 0; }
+/* The still covers the whole band, so a slow load looks like the finished
+   hero instead of a picture inside it. */
+.rm-hero-stage { position: static; }
+.rm-hero-hi { position: relative; z-index: 2; }
 
 /* The robot on every page, not only الرئيسية: a section page gets a still of
    the same character in a pose that fits the page, so the band costs a 6 KB
