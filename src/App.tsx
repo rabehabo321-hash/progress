@@ -633,6 +633,13 @@ function tidyTitle(title: string): string {
     return base.length <= 58 ? base : base.slice(0, 57).trimEnd() + '…';
 }
 
+/* An Arabic lesson title inside an English sentence used to come out scrambled,
+   because the browser reordered the mixed run around the brackets. The isolate
+   characters make it read as one Arabic phrase in place. */
+function isolate(value: string): string {
+    return '\u2068' + value + '\u2069';
+}
+
 function countDone(items: LiveItem[]): number {
     return items.filter((item) => item.done === true).length;
 }
@@ -1939,8 +1946,8 @@ function AssistantCard({ excel, english, gym, studytime, queue, streak, points, 
     };
 
     const nextText = () => {
-        const lines: string[] = [t("إيه الجاي: الحلقة ${}${}.", excel.nextNumber, excel.nextTitle ? ` — ${excel.nextTitle}` : '')];
-        if (queued.length) lines.push(t("وفي الطابور: ${}.", queued.map(([track, title]) => `${title} (${t(TRACKS.find((row) => row.key === track)?.name || track)})`).join(t("، "))));
+        const lines: string[] = [t("إيه الجاي: الحلقة ${}${}.", excel.nextNumber, excel.nextTitle ? ` — ${isolate(excel.nextTitle)}` : '')];
+        if (queued.length) lines.push(t("وفي الطابور: ${}.", queued.map(([track, title]) => `${isolate(title)} (${t(TRACKS.find((row) => row.key === track)?.name || track)})`).join(t("، "))));
         if (planLessons.length > 1) lines.push(t("وبعدها الحلقة ${}.", planLessons.slice(1, 3).map((entry) => Number(String(entry.item.id).slice(1))).join(t(" والحلقة "))));
         if (hours === 0) lines.push(t("وأول حاجة تعملها: ابدأ مؤقت Study Time."));
         return lines.join(' ');
@@ -4330,7 +4337,7 @@ function TracksPage({ excel, english, gym, review, points, plan, sessions, quiz,
                     name="Excel"
                     value={t("${} من ${}", excel.done, excel.total)}
                     share={excel.done / excel.total}
-                    note={excel.nextTitle ? t("الجاي: الحلقة ${} — ${}", excel.nextNumber, excel.nextTitle) : t("الجاي: الحلقة ${}", excel.nextNumber)}
+                    note={excel.nextTitle ? t("الجاي: الحلقة ${} — ${}", excel.nextNumber, isolate(excel.nextTitle)) : t("الجاي: الحلقة ${}", excel.nextNumber)}
                     extra={<TrackTimer track="excel" sessions={sessions} owner={owner} {...minutes('excel')} />}
                 />
                 <Track
