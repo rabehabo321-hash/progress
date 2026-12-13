@@ -169,7 +169,7 @@ const ENGLISH_UI: Record<string, string> = {
   "خطط يومي": "Plan my day",
   "راجع تقدمي": "Review my progress",
   "إيه الجاي": "What's next",
-  "اسأل فرايدي": "Ask Friday",
+  "افتح فرايدي في التطبيق": "Open Friday in the app",
   "اكتب: خطط يومي / راجع تقدمي / إيه الجاي": "Try: Plan my day / Review my progress / What's next",
   "اسأل": "Ask",
   "دوس زرار أو اكتب سؤالك، والجواب هيتحسب من اللي على الصفحة.": "Choose a button or type a question. The answer uses the data on this page.",
@@ -1973,7 +1973,7 @@ function AssistantCard({ excel, english, gym, studytime, queue, streak, points, 
             <button type="button" className="rm-track-chip" onClick={() => ask('خطط يومي')}>{t("خطط يومي")}</button>
             <button type="button" className="rm-track-chip" onClick={() => ask('راجع تقدمي')}>{t("راجع تقدمي")}</button>
             <button type="button" className="rm-track-chip" onClick={() => ask('إيه الجاي')}>{t("إيه الجاي")}</button>
-            <a className="rm-friday" href="https://wa.me/16508702892" target="_blank" rel="noopener noreferrer">{t("اسأل فرايدي")}</a>
+            <a className="rm-friday" href="https://play.google.com/store/apps/details?id=co.instinct.mobile" target="_blank" rel="noopener noreferrer">{t("افتح فرايدي في التطبيق")}</a>
         </div>
         <div className="rm-add-row">
             <input
